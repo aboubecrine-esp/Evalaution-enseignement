@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="tamplate1">
+<head>
+<meta charset="utf-8" />
+<title>Evaluation des enseignements</title>
+<link rel="stylesheet" type="text/css"
+	href="../static/css/bootstrap.min.css"
+	th:href="@{/css/bootstrap.min.css}" />
+<link rel="stylesheet" type="text/css" href="../static/css/style.css"
+	th:href="@{/css/style.css}" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<style media="all">
+	h1{ color: #b0e0e6;}
+</style>
+<style media="all">
+
+table {
+    background-color: #FFFAFA;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    overflow-x: hidden;
+}
+</style>
+ <style media="all">
+	h1{ 
+	
+	border-width:5px; 
+		 	/* border-style:solid; 
+		 	background-color: #b0e0e6 	;*/
+	color: #00008b;
+	 /* color: #b0e0e6  */
+	/* background-color:#ffffff; */
+	/* width:600px; */
+	
+	}
+</style>
+<style media="all">
+filterable {
+    margin-top: 15px;
+}
+</style>
+ <style media="all">
+filterable .panel-heading .pull-right {
+    margin-top: -20px;
+}
+</style>
+ <style media="all">
+filterable .filters input[disabled] {
+    background-color: transparent;
+    border: none;
+    cursor: auto;
+    box-shadow: none;
+    padding: 0;
+    height: auto;
+}
+</style>
+ <style media="all">
+filterable .filters input[disabled]::-webkit-input-placeholder {
+    color: #333;
+}
+</style>
+ <style media="all">
+filterable .filters input[disabled]::-moz-placeholder {
+    color: #333;
+}
+</style>
+ <style media="all">
+filterable .filters input[disabled]:-ms-input-placeholder {
+    color: #333;
+}
+</style>
+ <style media="all">
+body { background-color: #ffffff; background-size: cover; background-attachment: fixed;}
+</style>
+<script src = "https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>  
+<script src = "https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>  
+<script src = "https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>  
+<script src = "https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.7.14/js/bootstrap-datetimepicker.min.js"></script>   
+<link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">  
+<link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.7.14/css/bootstrap-datetimepicker.min.css">
+<script type="text/javascript">
+    //function clearSearch() {
+       // window.location = "[[@{/Admin/Em/IndexEM}]]";}
+    $(document).ready(function(){
+    $('.filterable .btn-filter').click(function(){
+        var $panel = $(this).parents('.filterable'),
+        $filters = $panel.find('.filters input'),
+        $tbody = $panel.find('.table tbody');
+        if ($filters.prop('disabled') == true) {
+            $filters.prop('disabled', false);
+            $filters.first().focus();
+        } else {
+            $filters.val('').prop('disabled', true);
+            $tbody.find('.no-result').remove();
+            $tbody.find('tr').show();
+        }
+    });
+
+    $('.filterable .filters input').keyup(function(e){
+        /* Ignore tab key */
+        var code = e.keyCode || e.which;
+        if (code == '9') return;
+        /* Useful DOM data and selectors */
+        var $input = $(this),
+        inputContent = $input.val().toLowerCase(),
+        $panel = $input.parents('.filterable'),
+        column = $panel.find('.filters th').index($input.parents('th')),
+        $table = $panel.find('.table'),
+        $rows = $table.find('tbody tr');
+        var $filteredRows = $rows.filter(function(){
+            var value = $(this).find('td').eq(column).text().toLowerCase();
+            return value.indexOf(inputContent) === -1;
+        });
+        /* Clean previous no-result if exist */
+        $table.find('tbody .no-result').remove();
+        /* Show all rows, hide filtered ones (never do that outside of a demo ! xD) */
+        $rows.show();
+        $filteredRows.hide();
+        /* Prepend no-result row if all rows are filtered */
+        if ($filteredRows.length === $rows.length) {
+            $table.find('tbody').prepend($('<tr class="no-result text-center"><td colspan="'+ $table.find('.filters th').length +'">No result found</td></tr>'));
+        }
+    });
+});
+    </script>
+    <script>  
+    $(document).ready(function () {
+  	  $('#datetimepicker1').datetimepicker();  
+    });
+    
+	</script>
+
+<body>
+<div layout:fragment="pageContent">
+<div class="container spacer" >
+	
+	<div class="alert alert-info">
+	<h1 scope="col" >Liste des reponses par element module :</h1>  </div>
+	
+	<p th:if="${pole==false}"> <button type="button" class="btn btn-danger">
+	
+							<a style="color:#ffffff;"
+								th:href="@{'/Admin/annulelancementtout/'+${codedep}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+  <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+</svg>Annule le lancement de tout</a>
+						</button> 
+						<button type="button" class="btn btn-success">
+							<a style="color:#ffffff;"
+								th:href="@{'/Admin/lancetout/'+${codedep}}">lance tout</a>
+						</button>
+						
+						<button type="button" class="btn btn-success">
+							<a style="color:#ffffff;"
+								th:href="@{'/Admin/BilanquestionParEm/graphes/'+${codedep}}">Les Histogrammes</a>
+						</button>
+						
+						
+						
+						
+						
+						  <button type="button" class="btn btn-info">
+	 
+	 <a style="color:#ffffff;" th:href="@{'/Admin/download/scores.xlsx/'+${codedep}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+  <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+  <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+</svg>Export les scores des Elements des modules par axe</a></button>  
+						
+					<div>	
+					<input type="date"  id="student-birth-date"/>
+						</div>
+						
+						
+		
+				
+				
+				
+						
+						
+					</p>
+				
+						
+						
+	
+						
+						
+						
+						
+	<!-- Transversal    -------------->
+		<p th:if="${pole==true}"> <button type="button" class="btn btn-danger">
+							<a style="color:#ffffff;"
+								th:href="@{'/Admin/annulelancementtout/trans/'+${semes}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+  <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+</svg>Annuler le lancement de tout</a>
+						</button> 
+						<button type="button" class="btn btn-success">
+							<a style="color:#ffffff;"
+								th:href="@{'/Admin/lancetout/trans/'+${semes}}">lancer tout</a>
+						</button>
+						
+						<button type="button" class="btn btn-success">
+							<a style="color:#ffffff;"
+								th:href="@{'/Admin/BilanquestionParEm/histo/'+${semes}}">Les Histogrammes</a>
+						</button>
+						
+						 <button type="button" class="btn btn-info">
+	 
+	 <a style="color:#ffffff;" th:href="@{'/Admin/download/scoresTc.xlsx/'+${semes}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+  <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+  <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+</svg>Export les scores des Elements des modules par axe</a></button>  
+						
+						
+						</p>				
+ 
+	
+  <br>
+  <div class="row">
+        <div class="panel panel-primary filterable">
+            <div class="panel-heading">
+                <h3 class="panel-title">Elements des modules</h3>
+                <div class="pull-right">
+                    <button class="btn btn-default btn-xs btn-filter"><span class="glyphicon glyphicon-filter"></span> Filter</button>
+                </div>
+            </div>
+            
+            <table class="table table-striped">
+                <thead>
+                    <tr class="filters">
+                        <th><input type="text" class="form-control" placeholder="code" disabled></th>
+                        <th><input type="text" class="form-control" placeholder="titre" disabled></th>
+                        
+                    </tr>
+                </thead>
+		
+			
+			<tbody>
+				<tr  th:each=em:${listeEM}>
+					 <td th:text=${em.codeEm}></td>
+					<td th:text=${em.titreEM}></td>
+					 <td><button type="button" class="btn btn-info">
+							<a  style="color:#ffffff;"
+								th:href="@{'/Admin/EtudiantsNonEvaluer/'+${em.codeEm}}"> Liste des etudiants n'ont pas évalué  </a>
+								
+						</button></td>
+					
+						<td><button type="button"  class="btn btn-info">
+							<a  style="color:#ffffff;" 
+							th:href="@{'/Admin/BilanquestionParEm/'+${em.codeEm}}">Bilan </a>
+								
+						</button></td>
+						
+						
+						<td><button type="button"  class="btn btn-info">
+							<a  style="color:#ffffff;" 
+							th:href="@{'/Admin/BilanquestionParEm/Radar/'+${em.codeEm}}">Le Radar </a>
+								
+						</button></td>
+						
+						
+						<td th:if="${em.lance==true}" ><button type="button" class="btn btn-danger">
+							<a  style="color:#ffffff;" 
+							th:href="@{'/Admin/annulelancement/'+${em.codeEm}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+  <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+</svg>Annuler le lancement </a>
+							
+						</button></td>
+						<td th:if="${em.lance==false}" ><button type="button" class="btn btn-success">
+							<a  style="color:#ffffff;" 
+							th:href="@{'/Admin/lance/'+${em.codeEm}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16">
+  <path d="M13.485 1.431a1.473 1.473 0 0 1 2.104 2.062l-7.84 9.801a1.473 1.473 0 0 1-2.12.04L.431 8.138a1.473 1.473 0 0 1 2.084-2.083l4.111 4.112 6.82-8.69a.486.486 0 0 1 .04-.045z"/>
+</svg>lancer </a>
+							
+						</button></td>
+						
+						<td >
+						
+				<form th:action="@{'/Admin/timeDate/'+${em.codeEm}}"   id="form" method="post" >
+										
+		<div class="form-group mt-3">
+			<input type="Date" class="form-control"  id="dateId" required th:name="date" placeholder="date">
+			<input type="time" class="form-control" id="timeId"  required th:name="time" placeholder="time" > 
+			<span >
+			<button type="submit" 	class="form-control btn btn-primary rounded submit">regler le lancement </button>
+			</span>
+		</div>
+									
+</form>
+					
+			</td>
+				<td> <button>hhhh</button></td>		
+
+				</tr>	</tbody>
+		</table>
+		
+
+ 
+
+ 
+	</div>
+</div>
+
+</div>
+</div>
+
+           
+               
+
+
+</body>
+</html>

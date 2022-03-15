@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" >
+<head>
+<meta charset="UTF-8">
+<title>Evaluation des enseignements</title>
+<link rel="stylesheet" type="text/css" href="/css/style.css"
+	/>
+	
+
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+
+ <nav class="navbar navbar-expand-sm bg-info navbar-dark">
+  <!-- Brand -->
+  <a class="navbar-brand" th:href="@{/Etudiant}"><span class="glyphicon glyphicon-home"></span> </a>
+<!-- <a class="navbar-brand" th:href="@{/Etudiant/formModifier}"> Modifier </a> -->
+ 
+
+<ul class="navbar-nav ml-auto">
+    <!-- Dropdown -->
+    <li class="nav-item dropdown">
+       <a class="nav-link dropdown-toggle"  id="navbardrop" data-toggle="dropdown">
+     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
+fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+  <path
+d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+</svg>Compte
+      </a>
+      </a>
+      <div class="dropdown-menu">
+        <a class="dropdown-item" th:href="@{'/logout'}" > <span
+				class="glyphicon glyphicon-log-out"></span> Log out</a>
+				 <a class="dropdown-item" th:href="@{'/changePass'}" >  change password</a>
+				
+       
+      </div>
+    </li>
+  </ul>
+</nav> 
+
+		</p>
+<section layout:fragment ="pageContentEtudiant">
+</section>
+</body>
+</html>

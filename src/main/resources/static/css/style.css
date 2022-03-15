@@ -1,0 +1,29 @@
+.spacer{
+	margin-top: 60px;
+}
+body {
+    background: #333;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    background-color: #ffffff;
+    /* background: url('/images/hi.jpg'); */
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    overflow-x: hidden;
+}
+/* table {
+    background-color: #FFFAFA;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    overflow-x: hidden;
+} */
+
+
+body { background-color: #ffffff; background-size: cover; background-attachment: fixed;}
+
+.bienvenu{
+		background-color: #b0e0e6 	;
+	
+}

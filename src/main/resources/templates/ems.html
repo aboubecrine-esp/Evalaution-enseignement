@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="tamplate1">
+<head>
+
+<meta charset="UTF-8">
+<title>Evaluation des enseignements</title>
+<link rel="stylesheet" type="text/css"
+	href="../static/css/bootstrap.min.css"
+	th:href="@{/css/bootstrap.min.css}" />
+<link rel="stylesheet" type="text/css" href="../static/css/style.css"
+	th:href="@{/css/style.css}" />
+<style media="all">
+ table {
+    background-color: #FFFAFA;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    overflow-x: hidden;
+} 
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</head>
+<body>
+<div layout:fragment="pageContent">
+	
+	
+	<div class="container spacer">
+	<h1 style="background-color: #ffffff;width: 500px; " >Liste des Element module</h1>
+		<table class="table table-striped">
+			<thead>
+				<tr>
+				
+					
+					<th>CodeEM</th>
+					<th>Intitulé EM</th>
+					<th>Département</th>
+					<th>Semestre</th>
+					
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each=em:${ems}>
+					
+					
+					<th th:text=${em.codeEm}>
+					<th th:text=${em.titreEM}></th>
+					<th th:text=${em.Dep}></th>
+					<th th:text=${em.semestre}></th>
+					
+			</tbody>
+		</table>
+	</div>
+	</div>
+</body>
+</html>

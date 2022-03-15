@@ -1,0 +1,20 @@
+package com.eva.evaluationens.dao;
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.eva.evaluationens.entities.AppUser;
+import com.eva.evaluationens.entities.Etudiant;
+
+
+public interface AppUserRepository extends JpaRepository<AppUser, String>{
+	AppUser findByEmail(String email);
+	@Transactional
+	@Modifying
+	@Query("UPDATE  AppUser u SET u.userPassword = :password WHERE u.email = :email")
+	public void changePasswordEtudiant(@Param("email") String email,@Param("password") String password );
+}

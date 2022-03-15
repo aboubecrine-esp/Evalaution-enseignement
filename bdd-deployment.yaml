@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: bdd
+spec:
+  selector:
+    app: bdd
+  ports:
+  - port: 3306
+    targetPort: 3306
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bdd
+spec:
+  selector:
+    matchLabels :
+      app: bdd
+  template:
+    metadata:
+      labels:
+        app: bdd
+    spec:
+      containers:
+      - env:
+        - name: MYSQL_DATABASE
+          value: testdb
+        - name: MYSQL_PASSWORD
+          value: "1234"
+        - name: MYSQL_ROOT_PASSWORD
+          value: "1234"
+        - name: MYSQL_USER
+          value: test
+        image: mysql:latest
+        imagePullPolicy: "IfNotPresent"
+        name: bdd
+        ports:
+        - containerPort: 3306
+        resources: {}
+      restartPolicy: Always

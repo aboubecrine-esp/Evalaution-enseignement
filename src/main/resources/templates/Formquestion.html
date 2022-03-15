@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorator="templateEtudiant">
+<head>
+<meta charset="UTF-8">
+<title>Liste des questions</title>
+<link rel="stylesheet" type="text/css" href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" />
+<link rel="stylesheet" type="text/css" href="../static/css/style.css" th:href="@{/css/style.css}" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+   
+   
+<style type="text/css">
+input{ display: inline-block; width: 20px; text-align:left; }
+table {
+    background-color: #FFFAFA;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    overflow-x: hidden;
+}
+</style>
+
+ <style type="text/css">
+  /* thead {color: #00008b; display: table-header-group; background-color: #b0c4de;
+    width: 200px;
+  } */
+</style>
+<!-- <style type="text/css">
+table, th, td {
+background-color: #b0e0e6 ;
+  width: 200px;
+}
+</style>
+ -->
+<style media="all">
+
+body {
+background-color: #ffffff
+    background: #333;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+   /*  background: url('/images/hi.jpg'); */
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    overflow-x: hidden;
+}
+</style>
+
+
+<style media="all">
+h1{
+
+border-width:5px;
+/* border-style:solid;
+background-color: #b0e0e6 ;*/
+color: #00008b;
+/* color: #b0e0e6  */
+/* background-color:#ffffff; */
+/* width:600px; */
+
+}
+</style>
+
+
+</head>
+<body>
+<div layout:fragment ="pageContentEtudiant">
+<div class="container">
+<!--  -->
+
+<form th:action="@{/Etudiant/SaveReponse}" method="post"
+th:object="${listreponses}">
+<div class="container spacer" style="display:inline-block;">
+<h1 scope="col" th:text=${titreEM} >  </a></h1>
+<h2 scope="col" th:text=${codeem} > </h2>
+<table class="table table-striped" style="width:110%" >
+<div th:each=c:${categ}>
+<thead th:if="${c.getTitrecatg() != 'ouvert'}" style="text-align:left">
+<tr    class="table-primary" scope="col"  style="font-size: x-large;font-weight: bold;"> <th th:text=${c.getTitrecatg()} > </th> <th></th>
+</tr>
+
+
+</thead>
+
+<tbody th:if="${c.getTitrecatg() != 'ouvert'}">
+ 
+<tr th:each="reponse, itemStat : *{reponses}" >
+<div th:if="${reponse.idQuestion.categid.id == c.id}">
+<th class="table-light" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}"></th>
+<th class="table-light" ><label  class="control-label"> </label>
+<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="non"/>Non
+<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="plutôt non"/>Plutôt non
+<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="Plutôt oui"/>Plutôt oui
+<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="oui"/>Oui
+  <!--remplir les informations de chaque reponses donne
+     parce que il v'a etre ecraser lors de la creation
+     d'un nouveau instance qui contient la reponse-->
+  <input hidden th:field="*{reponses[__${itemStat.index}__].matriculEt}" />
+  <input hidden th:field="*{reponses[__${itemStat.index}__].idQuestion}" />
+  <input hidden th:field="*{reponses[__${itemStat.index}__].date}" />
+  <input hidden th:field="*{reponses[__${itemStat.index}__].codeEm}" />  
+  <input hidden th:field="*{matricule}"/>  
+  <input hidden th:field="*{codeem}"/>
+</th>
+</div>
+</tr>
+
+</tbody>
+<tbody th:if="${c.getTitrecatg() == 'ouvert'}">
+ 
+<tr th:each="reponse, itemStat : *{reponses}" >
+<div th:if="${reponse.idQuestion.categid.id == c.id}">
+<!-- <th     class="table-light" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}"></th> -->
+<th class="table-light" ><label scope="col"  style=" font-size: x-large;font-weight: bold;" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}" class="control-label"> </label>
+<!-- <input type="text" class="form-control" Required  th:field="*{reponses[__${itemStat.index}__].rep}" /> -->
+ <textarea  rows="5" type="text" class="form-control" Required  th:field="*{reponses[__${itemStat.index}__].rep}"></textarea>
+  <!--remplir les informations de chaque reponses donne
+     parce que il v'a etre ecraser lors de la creation
+     d'un nouveau instance qui contient la reponse-->
+  <input hidden th:field="*{reponses[__${itemStat.index}__].matriculEt}" />
+  <input hidden th:field="*{reponses[__${itemStat.index}__].idQuestion}" />
+  <input hidden th:field="*{reponses[__${itemStat.index}__].date}" />
+  <input hidden th:field="*{reponses[__${itemStat.index}__].codeEm}" />    
+</th>
+</div>
+</tr>
+
+</tbody>
+</div>
+</table>
+
+</div>
+<!-- <div>
+<button type="submit"  class="btn btn-info btn-lg" >Enregistrer</button>
+</div> -->
+
+<div>
+<button th:if="${eva == false}" type="button" class="btn btn-secondary" disabled="disabled">Enregister</button>
+</div>
+<div th:if="${eva == true}" >
+
+
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-success" data-toggle="modal" data-target="#exampleModalCenter">
+  Enregister
+</button>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle"> Enregister</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Confirmer que vous voulez enregister les reponses
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+        <button type="submit" class="btn btn-success">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+</form>
+
+
+</div>
+
+
+</div>
+</body>
+</html>
