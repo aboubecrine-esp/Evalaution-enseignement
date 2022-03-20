@@ -363,7 +363,7 @@ public class EtudiantController {
 	
 	//////////////////////////////////////////**********Test Front End
 
-	//@{/Admin/FrontEndTest}
+	
 	@GetMapping("/Admin/FrontEndTest")
 	public String testFrontEnd() {	
 		return "testFrontEnd";
@@ -373,10 +373,15 @@ public class EtudiantController {
 		return "EtudiantsFront";
 		}
 	
-	//@{/Admin/FrontEndTest}
+	
 		@GetMapping("/Admin/testImport")
 		public String testImoprt() {	
 			return "testImport";
+			}
+		
+		@GetMapping("/Admin/bilan")
+		public String bilan() {	
+			return "bilan";
 			}
 	
 	
