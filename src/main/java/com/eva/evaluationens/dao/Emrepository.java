@@ -33,5 +33,8 @@ public List<Em> ListEmDpt(@Param("x") Departement codedpt);
 @Query("select em from  Em em where em.Dep=null and em.semestre like :x")
 public List<Em> ListEmTrans(@Param("x") Semestre sem);
 
+@Query("select em from  Em em where  em.semestre like :x")
+public List<Em> ListEmParSemestre(@Param("x") Semestre sem);
+
 	
 }

@@ -49,6 +49,9 @@ public class GraphesController {
 	@Autowired
 	private SemestreRepository semestreRepository;
 	
+	
+	
+	
 @GetMapping("/Admin/BilanquestionParEm/graphes/{Codedpt}")
 public String graphe(Model model,@PathVariable(name = "Codedpt") String codedpt){
 	
@@ -163,17 +166,7 @@ public String graphe(Model model,@PathVariable(name = "Codedpt") String codedpt)
 	Score_em.put(codeem, score);
 	
      }
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-    
+
 	
 	
      ArrayList<String> affiche_codept= new ArrayList();     

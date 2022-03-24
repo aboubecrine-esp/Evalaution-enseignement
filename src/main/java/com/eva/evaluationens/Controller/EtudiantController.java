@@ -3,14 +3,19 @@ package com.eva.evaluationens.Controller;
 import java.net.http.HttpClient.Redirect;
 import java.security.Principal;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.stream.Stream;
 
 import javax.servlet.http.HttpServletResponse;
 
@@ -39,6 +44,7 @@ import com.eva.evaluationens.dao.QuestionRepository;
 import com.eva.evaluationens.dao.ReponseRepository;
 import com.eva.evaluationens.dao.SemestreRepository;
 import com.eva.evaluationens.dto.PasswordUpdate;
+import com.eva.evaluationens.dto.QuestionDto;
 import com.eva.evaluationens.dto.ReponsesCreationDto;
 import com.eva.evaluationens.entities.AppUser;
 import com.eva.evaluationens.entities.Categorie;
@@ -361,11 +367,149 @@ public class EtudiantController {
 		}
 	
 	
+	
+	
+	
+	
+	
+	
+	
+	
 	//////////////////////////////////////////**********Test Front End
 
 	
+	@SuppressWarnings("unchecked")
 	@GetMapping("/Admin/FrontEndTest")
-	public String testFrontEnd() {	
+	public String testFrontEnd(Model model) {	
+		
+		
+		//////////////////////////////////////S2
+		Map<String, Float> Score_em = new LinkedHashMap<String, Float>();
+		Semestre semestre=new Semestre("S2");
+		 List<Em> listEm = new ArrayList<Em>();
+		 listEm=emrepository.ListEmParSemestre(semestre);
+	     String codeem;
+		 String codeSemestre=semestre.getCodeSemestre();
+	     Em ElementModule=new Em();
+		
+		
+		
+		
+	     for(int index=0;index<listEm.size();index++) {
+	    	 ElementModule = listEm.get(index);
+			 codeem = ElementModule.getCodeEm();
+			 
+		List<Question> qsts = questionRepository.findAll();
+		List<QuestionDto> listquestiondto = new ArrayList<QuestionDto>();
+		
+		/*model.addAttribute("codeem", codeem);
+		model.addAttribute("titreEM", ElementModule.getTitreEM());*/
+		List<Reponse> listreponses = new ArrayList<Reponse>();
+		listreponses = reponseRepository.chercherReponseByEm(ElementModule);
+
+		int nbrEleves = 1;
+		int nbrEleves2 =1;
+
+	    int cfOui = 3;
+	    int cfPOui=2;
+	    int cfPNon=1; 
+	    int cfNon=0;
+	    
+	    int score1;
+		String oui ="oui";
+	  // pour chaque categorie on associe la liste de scores des question(qs)s.
+		
+		Map<Categorie,ArrayList<Integer>> categoQsScoreList = new HashMap<Categorie,ArrayList<Integer>>() ;
+		
+		//pour chaque categorie on associe son score
+		Map<Categorie,Float> categoScore = new HashMap<Categorie,Float>() ;
+
+		
+		for (Question q : qsts) {
+			if (q.getCategid().getId() != 7) {
+		       
+				if(!categoQsScoreList.keySet().contains(q.getCategid()))
+					categoQsScoreList.put(q.getCategid(), new ArrayList<Integer>());
+			
+				QuestionDto Qdto = new QuestionDto();
+				int nbOui = 0;
+				int nbPlutoOui = 0;
+				int nbNon = 0;
+				int nbPlutoNon = 0;
+		
+				for (Reponse r : listreponses) {
+					String rep=r.getRep();
+					if (r.getIdQuestion().getQuestion() == q.getQuestion()) {
+						
+						if (rep.equals(oui)) {
+							nbOui++;
+						}
+						if (rep.equals("non")) {
+							nbNon++;
+						}
+						if (rep.equals("plutôt non")) {
+							nbPlutoNon++;
+						}
+						if (rep.equals("Plutôt oui")) {
+							nbPlutoOui++;
+						}
+						
+					}
+				}
+				nbrEleves2 = nbNon+nbOui+nbPlutoNon+nbPlutoOui ; 
+				if(nbrEleves2!=0)nbrEleves = nbrEleves2 ;
+				//System.out.println(nbrEleves);
+				score1=nbOui*cfOui+nbPlutoOui*cfPOui+nbPlutoNon*cfPNon ;
+				
+				Qdto.setNbNon(nbNon);
+				Qdto.setNbOui(nbOui);
+				Qdto.setNbPlutoOui(nbPlutoOui);
+				Qdto.setNbPlutotNon(nbPlutoNon);
+				Qdto.setQuestion(q.getQuestion());
+				Qdto.setCodeem(codeem);
+				Qdto.setCategid(q.getCategid());
+	            Qdto.setScoreQs(score1);
+				listquestiondto.add(Qdto);
+				
+			
+				categoQsScoreList.get(q.getCategid()).add(score1);
+				
+			}
+
+			
+		}
+
+
+		float score = 0;
+		for(int j=0;j<listquestiondto.size();j++ ) {
+			score+=listquestiondto.get(j).getScoreQs();
+		}
+		
+		
+		score=score/(cfOui*listquestiondto.size()*nbrEleves);
+		score*=100;
+		
+		Score_em.put(codeem, score);
+		
+	     }
+	     //Sort the map
+	     List<Entry<String, Float>> list = new LinkedList<>(Score_em.entrySet());
+		    Collections.sort(list, new Comparator<Object>() {
+		       @SuppressWarnings("unchecked")
+			public int compare(Object o1, Object o2) {
+		            return ((Comparable<Float>) ((Map.Entry<String, Float>) (o2)).getValue()).compareTo(((Map.Entry<String, Float>) (o1)).getValue());
+		        }
+		    });
+		    Map<String, Float> result = new LinkedHashMap<>();
+		    for (Iterator<Entry<String, Float>> it = list.iterator(); it.hasNext();) {
+		        Map.Entry<String, Float> entry = (Map.Entry<String, Float>) it.next();
+		        result.put(entry.getKey(), entry.getValue());
+		    }    
+		model.addAttribute("keySet", result.keySet());
+		model.addAttribute("values", result.values());
+		model.addAttribute("codeSm", codeSemestre);
+		
+		
 		return "testFrontEnd";
 		}
 	
