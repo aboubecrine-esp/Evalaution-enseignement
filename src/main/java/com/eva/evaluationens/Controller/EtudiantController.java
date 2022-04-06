@@ -201,9 +201,188 @@ public class EtudiantController {
 		model.addAttribute("Message",Message);
 		model.addAttribute("matricule", keyword);
 
-		return "listeDepEtudiant";
+		//return "listeDepEtudiant";
+		return "etudiantFrontEnd2" ;
 	}
+	
+	@GetMapping("/Etudiant/EmPasEncoreEvaluées")
+	public String EmPasEncoreEvaluées(Model model, Principal principal) {
 
+		String email = principal.getName();
+		Etudiant etudiant = new Etudiant();
+		etudiant = etudiantRepository.chercherEtudiantByEmail(email);
+		
+		AppUser user=appUserRepository.findByEmail(email);
+		if(!user.isStatus()) {
+			
+		return "redirect:changePass";
+		}
+		
+		
+		Long keyword = etudiant.getMatricule();
+		List<Etudiant> listeEtudiant = etudiantRepository.chercheEtudiantsbymat(keyword);
+		if (listeEtudiant.size() == 0) {
+
+			model.addAttribute("error", "Etudiant inexistant");
+
+			return "redirect:ajouterReponse";
+		}
+		List<Em> listem = new ArrayList<Em>();
+		listem = emrepository.ListEm(keyword);
+		List<Em> listemtra = new ArrayList<Em>();
+		listemtra = emrepository.ListEmtransversal(keyword);
+
+		Etudiant et = etudiantRepository.FindById(keyword);
+		//evaluated
+	//			List<Em> listemEvalu= new ArrayList<Em>();
+	//			List<Em> listemtraEvalu =new ArrayList<Em>();
+		for(Reponse rep :reponseRepository.ListReponseByET(et)) {
+			if(listemtra.contains(rep.getCodeEm()) /*&& rep.getMatriculEt().getMatricule()==keyword */) {
+				
+				listemtra.remove(rep.getCodeEm());
+		//		listemtraEvalu.add(rep.getCodeEm());
+				
+			}
+			
+		}
+		for(Reponse rep :reponseRepository.ListReponseByET(et)) {
+			if(listem.contains(rep.getCodeEm()) /*&& rep.getMatriculEt().getMatricule()==keyword */) {
+				
+				listem.remove(rep.getCodeEm());
+		//		listemEvalu.add(rep.getCodeEm());
+				
+			}
+			
+		}
+		List<Em> listem1 = new ArrayList<Em>();
+		List<Em> listemtra1 = new ArrayList<Em>();
+		for(Em elm:listem) {
+			if(elm.isLance() ) {
+				
+				listem1.add(elm);
+				
+			}
+			
+		}
+		for(Em elm:listemtra) {
+			if(elm.isLance() ) {
+				
+				listemtra1.add(elm);
+				
+			}
+			
+		}
+		model.addAttribute("etudiant", listeEtudiant.get(0));
+		model.addAttribute("listeEM", listem1);
+		model.addAttribute("listeEMtra", listemtra1);
+		//model.addAttribute("listeEMEva", listemEvalu);
+		//model.addAttribute("listeEMtraEva", listemtraEvalu);
+		model.addAttribute("matricule", keyword);
+		
+
+
+
+		String Message = " ";
+		if (listem.isEmpty() && listemtra.isEmpty()) {
+			 Message = "Merci vous avez evaluez touts les Elements module .";
+
+		}
+		model.addAttribute("Message",Message);
+		model.addAttribute("matricule", keyword);
+
+		//return "listeDepEtudiant";
+		return "EMSpasEvaluerFront" ;
+	}
+	
+	
+	
+	@GetMapping("/Etudiant/EmDejaEvaluées")
+	public String EmDejaEvaluées(Model model, Principal principal) {
+
+		String email = principal.getName();
+		Etudiant etudiant = new Etudiant();
+		etudiant = etudiantRepository.chercherEtudiantByEmail(email);
+		
+		AppUser user=appUserRepository.findByEmail(email);
+		if(!user.isStatus()) {
+			
+		return "redirect:changePass";
+		}
+		
+		
+		Long keyword = etudiant.getMatricule();
+		List<Etudiant> listeEtudiant = etudiantRepository.chercheEtudiantsbymat(keyword);
+		if (listeEtudiant.size() == 0) {
+
+			model.addAttribute("error", "Etudiant inexistant");
+
+			return "redirect:ajouterReponse";
+		}
+		List<Em> listem = new ArrayList<Em>();
+		listem = emrepository.ListEm(keyword);
+		List<Em> listemtra = new ArrayList<Em>();
+		listemtra = emrepository.ListEmtransversal(keyword);
+
+		Etudiant et = etudiantRepository.FindById(keyword);
+		//evaluated
+				List<Em> listemEvalu= new ArrayList<Em>();
+				List<Em> listemtraEvalu =new ArrayList<Em>();
+		for(Reponse rep :reponseRepository.ListReponseByET(et)) {
+			if(listemtra.contains(rep.getCodeEm()) /*&& rep.getMatriculEt().getMatricule()==keyword */) {
+				
+				listemtra.remove(rep.getCodeEm());
+				listemtraEvalu.add(rep.getCodeEm());
+				
+			}
+			
+		}
+		for(Reponse rep :reponseRepository.ListReponseByET(et)) {
+			if(listem.contains(rep.getCodeEm()) /*&& rep.getMatriculEt().getMatricule()==keyword */) {
+				
+				listem.remove(rep.getCodeEm());
+				listemEvalu.add(rep.getCodeEm());
+				
+			}
+			
+		}
+		List<Em> listem1 = new ArrayList<Em>();
+		List<Em> listemtra1 = new ArrayList<Em>();
+		for(Em elm:listem) {
+			if(elm.isLance() ) {
+				
+				listem1.add(elm);
+				
+			}
+			
+		}
+		for(Em elm:listemtra) {
+			if(elm.isLance() ) {
+				
+				listemtra1.add(elm);
+				
+			}
+			
+		}
+		model.addAttribute("etudiant", listeEtudiant.get(0));
+
+		model.addAttribute("listeEMEva", listemEvalu);
+		model.addAttribute("listeEMtraEva", listemtraEvalu);
+		model.addAttribute("matricule", keyword);
+		
+
+
+
+		String Message = " ";
+		if (listem.isEmpty() && listemtra.isEmpty()) {
+			 Message = "Merci vous avez evaluez touts les Elements module .";
+
+		}
+		model.addAttribute("Message",Message);
+		model.addAttribute("matricule", keyword);
+
+		//return "listeDepEtudiant";
+		return "EMSDejaEvaluerFront2" ;
+	}
 	@RequestMapping(value = "/Etudiant/formulaireq/{codeem}", method = RequestMethod.GET)
 	public String formulaireq(Model model,Principal principal,@PathVariable(name = "codeem") String codeem) {
 		Boolean eva=true;
