@@ -1,6 +1,5 @@
 package com.eva.evaluationens.Controller;
 
-import java.net.http.HttpClient.Redirect;
 import java.security.Principal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -427,7 +426,7 @@ public class EtudiantController {
 		model.addAttribute("titreEM", ElementModule.getTitreEM());
 		model.addAttribute("categ", listCateg);
 		
-		return "Formquestion";}
+		return "FormulaireQFrontEnd2";}
 		else {
 			boolean bug=false;
 			model.addAttribute("bug", bug);

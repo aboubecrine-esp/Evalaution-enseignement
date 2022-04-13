@@ -37,7 +37,7 @@ import com.eva.evaluationens.entities.Reponse;
 import com.eva.evaluationens.entities.Semestre;
 
 @SpringBootApplication
-public class EvaluationEnsApplication implements CommandLineRunner {
+public class EvaluationEnsApplication  implements CommandLineRunner {
 	
 	@Autowired
 	private AppUserRepository appUserRepository;
