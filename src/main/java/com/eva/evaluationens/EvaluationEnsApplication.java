@@ -79,7 +79,7 @@ public class EvaluationEnsApplication implements CommandLineRunner {
 		listrole.add(r1);
 		BCryptPasswordEncoder bcryptPaswwordEncoder=new BCryptPasswordEncoder(10, new SecureRandom());
 		String userPasswordEncrypted = bcryptPaswwordEncoder.encode("1234");
-		AppUser u6 =new AppUser("admin2@esp.mr", userPasswordEncrypted, listroleAdmi);
+		AppUser u6 =new AppUser("admin@esp.mr", userPasswordEncrypted, listroleAdmi);
 		appUserRepository.save(u6);
 
 		/* 	AppUser u1 =new AppUser("19085@esp.mr", userPasswordEncrypted, listrole);
@@ -176,14 +176,15 @@ public class EvaluationEnsApplication implements CommandLineRunner {
 		Semestre s4 =new Semestre("S4");
 		Semestre s5 =new Semestre("S5");
 		Semestre s6 =new Semestre("S6");
-		semestreRepository.save(s1);
-		semestreRepository.save(s2);
-		semestreRepository.save(s3);
-		semestreRepository.save(s4);
-		semestreRepository.save(s5);
-		semestreRepository.save(s6);
+		//semestreRepository.save(s1);
+		//semestreRepository.save(s2);
+		//semestreRepository.save(s3);
+		//semestreRepository.save(s4);
+		//semestreRepository.save(s5);
+		//semestreRepository.save(s6);
 
 
+		System.out.println("---------semestres");
 		semestreRepository.findAll().forEach(s -> {
 			System.out.println(s.toString());
 		});
