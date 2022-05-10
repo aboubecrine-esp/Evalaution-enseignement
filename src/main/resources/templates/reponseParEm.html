@@ -232,6 +232,7 @@ body { background-color: #ffffff; background-size: cover; background-attachment:
                     <button class="btn btn-default btn-xs btn-filter"><span class="glyphicon glyphicon-filter"></span> Filter</button>
                 </div>
             </div>
+            <div class="table-responsive">
             
             <table class="table table-striped">
                 <thead>
@@ -274,6 +275,7 @@ body { background-color: #ffffff; background-size: cover; background-attachment:
 </svg>Annuler le lancement </a>
 							
 						</button></td>
+						
 						<td th:if="${em.lance==false}" ><button type="button" class="btn btn-success">
 							<a  style="color:#ffffff;" 
 							th:href="@{'/Admin/lance/'+${em.codeEm}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16">
@@ -301,7 +303,7 @@ body { background-color: #ffffff; background-size: cover; background-attachment:
 
 				</tr>	</tbody>
 		</table>
-		
+		 </div>
 
  
 

@@ -94,6 +94,17 @@ public class EtudiantController {
 		return "home";
 	}*/
 	
+	//New Etudiant features
+	
+	@GetMapping("/SideBar")
+	private String side() {
+		
+		return "EtudiantNavigationVertical";
+	}
+	
+	
+	
+	
 	@RequestMapping(value = "/Admin")
 	private String Home(Model model/*, @Param(value = "dpts") List<Departement> dpts*/) {
 		List<Departement> dpts= departementRepository.findAll();
@@ -201,7 +212,7 @@ public class EtudiantController {
 		model.addAttribute("Message",Message);
 		model.addAttribute("matricule", keyword);
 
-		return "listeDepEtudiant";
+		return "EtudiantNavigationVertical";
 	}
 
 	@RequestMapping(value = "/Etudiant/formulaireq/{codeem}", method = RequestMethod.GET)
@@ -383,6 +394,11 @@ public class EtudiantController {
 		public String bilan() {	
 			return "bilan";
 			}
+		@GetMapping("/Admin/reponseParEmTest")
+		public String reponseParEmFront() {	
+			return "reponseParEmTest";
+			}
+		
 	
 	
 	@PostMapping("/change")
@@ -634,7 +650,7 @@ String noneva;
 	
 	
 	
-	@DateTimeFormat(pattern = "dd/MM/yyyy h:mm a")
+	//@DateTimeFormat(pattern = "dd/MM/yyyy h:mm a")
 	@RequestMapping(value = "/Admin/lance/{codeem}")
 	private String lancement(Model model,@PathVariable(name = "codeem") String codeem ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
