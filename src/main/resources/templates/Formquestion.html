@@ -93,10 +93,28 @@ th:object="${listreponses}">
 <div th:if="${reponse.idQuestion.categid.id == c.id}">
 <th class="table-light" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}"></th>
 <th class="table-light" ><label  class="control-label"> </label>
-<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="non"/>Non
-<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="plutôt non"/>Plutôt non
-<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="Plutôt oui"/>Plutôt oui
-<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="oui"/>Oui
+
+
+
+<div class="form-check form-check-inline">
+  <input class="form-check-input" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="non">
+  <label class="form-check-label" for="inlineRadio1">Non</label>
+</div>
+<div class="form-check form-check-inline">
+  <input class="form-check-input" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="plutôt non">
+  <label class="form-check-label" for="inlineRadio2">Plutôt non</label>
+</div>
+<div class="form-check form-check-inline">
+  <input class="form-check-input" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="Plutôt oui">
+  <label class="form-check-label" for="inlineRadio2">Plutôt oui</label>
+</div>
+<div class="form-check form-check-inline">
+  <input class="form-check-input" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="oui" >
+  <label class="form-check-label" for="inlineRadio3">Oui</label>
+</div>
+
+
+
   <!--remplir les informations de chaque reponses donne
      parce que il v'a etre ecraser lors de la creation
      d'un nouveau instance qui contient la reponse-->
@@ -115,18 +133,14 @@ th:object="${listreponses}">
  
 <tr th:each="reponse, itemStat : *{reponses}" >
 <div th:if="${reponse.idQuestion.categid.id == c.id}">
-<!-- <th     class="table-light" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}"></th> -->
 <th class="table-light" ><label scope="col"  style=" font-size: x-large;font-weight: bold;" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}" class="control-label"> </label>
-<!-- <input type="text" class="form-control" Required  th:field="*{reponses[__${itemStat.index}__].rep}" /> -->
  <textarea  rows="5" type="text" class="form-control" Required  th:field="*{reponses[__${itemStat.index}__].rep}"></textarea>
-  <!--remplir les informations de chaque reponses donne
-     parce que il v'a etre ecraser lors de la creation
-     d'un nouveau instance qui contient la reponse-->
   <input hidden th:field="*{reponses[__${itemStat.index}__].matriculEt}" />
   <input hidden th:field="*{reponses[__${itemStat.index}__].idQuestion}" />
   <input hidden th:field="*{reponses[__${itemStat.index}__].date}" />
   <input hidden th:field="*{reponses[__${itemStat.index}__].codeEm}" />    
 </th>
+<th class="table-light" ><label  class="control-label"> </label>
 </div>
 </tr>
 
@@ -135,18 +149,15 @@ th:object="${listreponses}">
 </table>
 
 </div>
-<!-- <div>
-<button type="submit"  class="btn btn-info btn-lg" >Enregistrer</button>
-</div> -->
 
-<div>
-<button th:if="${eva == false}" type="button" class="btn btn-secondary" disabled="disabled">Enregister</button>
+<div align="center">
+<button th:if="${eva == false}"  type="button" class="btn btn-secondary mb-4" disabled="disabled">Enregister</button>
 </div>
-<div th:if="${eva == true}" >
+<div align="center" th:if="${eva == true}" >
 
 
 <!-- Button trigger modal -->
-<button type="button" class="btn btn-success" data-toggle="modal" data-target="#exampleModalCenter">
+<button type="button" class="btn btn-success mb-4 " data-toggle="modal" data-target="#exampleModalCenter">
   Enregister
 </button>
 </div>

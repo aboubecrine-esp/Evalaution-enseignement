@@ -10,9 +10,9 @@ public class EmDto {
 		private String titreEM;
 		private Departement dep;
 		private Semestre semestre;
-		private double nbRepRecu;
-		private double nbRepAtt;
 		private String pourcentage;
+		private int nbRepRecu;
+		private int nbRepAtt;
 		public String getCodeEm() {
 			return codeEm;
 		}
@@ -39,18 +39,7 @@ public class EmDto {
 		}
 	
 		
-		public double getNbRepRecu() {
-			return nbRepRecu;
-		}
-		public void setNbRepRecu(double nbRepRecu) {
-			this.nbRepRecu = nbRepRecu;
-		}
-		public double getNbRepAtt() {
-			return nbRepAtt;
-		}
-		public void setNbRepAtt(double nbRepAtt) {
-			this.nbRepAtt = nbRepAtt;
-		}
+		
 		
 		public String getPourcentage() {
 			return pourcentage;
@@ -58,19 +47,32 @@ public class EmDto {
 		public void setPourcentage(String pourcentage) {
 			this.pourcentage = pourcentage;
 		}
-		public EmDto(String codeEm, String titreEM, Departement dep, Semestre semestre, long nbRepRecu, long nbRepAtt,
-				String pourcentage) {
+		
+		public EmDto() {
+			super();
+		}
+		public int getNbRepRecu() {
+			return nbRepRecu;
+		}
+		public void setNbRepRecu(int nbRepRecu) {
+			this.nbRepRecu = nbRepRecu;
+		}
+		public int getNbRepAtt() {
+			return nbRepAtt;
+		}
+		public void setNbRepAtt(int nbRepAtt) {
+			this.nbRepAtt = nbRepAtt;
+		}
+		public EmDto(String codeEm, String titreEM, Departement dep, Semestre semestre, String pourcentage,
+				int nbRepRecu, int nbRepAtt) {
 			super();
 			this.codeEm = codeEm;
 			this.titreEM = titreEM;
 			this.dep = dep;
 			this.semestre = semestre;
+			this.pourcentage = pourcentage;
 			this.nbRepRecu = nbRepRecu;
 			this.nbRepAtt = nbRepAtt;
-			this.pourcentage = pourcentage;
-		}
-		public EmDto() {
-			super();
 		}
 	
 	
