@@ -47,6 +47,7 @@ import com.eva.evaluationens.entities.Etudiant;
 import com.eva.evaluationens.entities.Question;
 import com.eva.evaluationens.entities.Reponse;
 import com.eva.evaluationens.entities.Semestre;
+import com.eva.evaluationens.helper.CryptageHelper;
 import com.eva.evaluationens.services.EmailSenderService;
 import com.eva.evaluationens.services.ExcelService;
 import com.google.gson.Gson;
@@ -436,7 +437,7 @@ public class EtudiantController {
 
 
 	
-
+  
 	@RequestMapping(value = "/Etudiant/SaveReponse", method = RequestMethod.POST)
 	public String saveREp(@ModelAttribute ReponsesCreationDto form, Model model) {
 		Em codeEm=form.getReponses().get(0).getCodeEm();
@@ -453,8 +454,11 @@ public class EtudiantController {
 		
 		isValide(form.getReponses());
 		
-		
-		reponseRepository.saveAll(form.getReponses());
+		List<Reponse> formresponses = new ArrayList<>();
+		formresponses =  form.getReponses();
+		for(Reponse reponse : formresponses ) reponse.setRep(CryptageHelper.encrypteMSG(reponse.getRep()));
+		System.out.println(formresponses.get(5));
+		reponseRepository.saveAll(formresponses);
 
 		List<Reponse> reps = reponseRepository.findAll();
 		long matricule = form.getReponses().get(0).getMatriculEt().getMatricule();

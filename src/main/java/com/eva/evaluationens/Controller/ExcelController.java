@@ -40,6 +40,7 @@ import com.eva.evaluationens.entities.Etudiant;
 import com.eva.evaluationens.entities.Question;
 import com.eva.evaluationens.entities.Reponse;
 import com.eva.evaluationens.entities.Semestre;
+import com.eva.evaluationens.helper.CryptageHelper;
 import com.eva.evaluationens.helper.DownloadQuestion;
 import com.eva.evaluationens.helper.DownloadScores;
 import com.eva.evaluationens.helper.EtudiantsExporter;
@@ -140,16 +141,6 @@ public class ExcelController {
 	       // filename=\"" +s + "."+"xlsx"+"\"");
 	        //List<Reponse> reps = reponseRepository.chercherreponseByEm(em.emByIdEm(codeem));
 	    
-	    
-	        
-	        
-	        
-	        
-	        
-	        
-	        
-	        
-	        
 	    	List<Question> qsts = questionRepository.findAll();
 			List<QuestionDto> listquestiondto = new ArrayList<QuestionDto>();
 			Em ElementModule = new Em();
@@ -157,7 +148,7 @@ public class ExcelController {
 		
 			List<Reponse> listreponses = new ArrayList<Reponse>();
 			listreponses = reponseRepository.chercherReponseByEm(ElementModule);
-
+            for(Reponse reponse : listreponses) reponse.setRep(CryptageHelper.decrypteMSG(reponse.getRep()));
 			int nbrEleves = 1;
 			int nbrEleves2 =1;
 
@@ -326,11 +317,13 @@ public class ExcelController {
 	        response.setHeader("Content-Disposition", "attachment; filename=\"" + s + "Ouvert."+"xlsx"+"\"");
 	        List<Reponse> reps = reponseRepository.chercherReponseByEm(em.emByIdEm(codeem));
 	        List<Question> QuestionOuvert= new ArrayList<Question>();
-	        
+            for(Reponse reponse : reps) reponse.setRep(CryptageHelper.decrypteMSG(reponse.getRep()));
+
 	        QuestionOuvert.addAll(questionRepository.listquestionparCategorie((long) 7));
 	       
 	        // Creating data rows for each reponse
 	        List<Reponse> rOuvert= new ArrayList<Reponse>();
+
 	        for (Question q: QuestionOuvert) {
 	        	List<Reponse> rO= new ArrayList<Reponse>();
 	        	rO=listReponse(q,codeem);

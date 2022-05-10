@@ -1,6 +1,7 @@
 package com.eva.evaluationens.helper;
 
 
+import java.io.UnsupportedEncodingException;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -22,7 +23,7 @@ public static String encrypteMSG(String msg) {
 
 	     String algorithme = secretKey.getAlgorithm();
 	     String cle="fffe7bd8";
-	      secretKey = new SecretKeySpec(cle.getBytes("UTF-8"), algorithme);
+	     secretKey = new SecretKeySpec(cle.getBytes("UTF-8"), algorithme);
 
 	     S=encrypte(secretKey, "DES", msg);
 	      
@@ -53,11 +54,11 @@ public static String encrypteMSG(String msg) {
   public static String encrypte(SecretKey secretKey, String transformation,
       String message) throws NoSuchAlgorithmException, NoSuchPaddingException,
   InvalidKeyException, IllegalBlockSizeException, BadPaddingException,
-  InvalidAlgorithmParameterException{
+  InvalidAlgorithmParameterException, UnsupportedEncodingException{
 	  char [] crypted;
 	   Cipher desCipher = Cipher.getInstance(transformation);
 	    desCipher.init(Cipher.ENCRYPT_MODE, secretKey);
-	    byte[] byteCipherText = desCipher.doFinal(message.getBytes());
+	    byte[] byteCipherText = desCipher.doFinal(message.getBytes("UTF-8"));
 	 crypted = new char [byteCipherText.length];
 	 for(int i=0;i<byteCipherText.length;i++) {
 		 crypted[i]=(char) byteCipherText[i];
