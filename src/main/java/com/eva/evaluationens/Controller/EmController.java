@@ -268,13 +268,24 @@ public class EmController {
 	@RequestMapping(value = "/IndexEmRep")
 	private String PourcentageRepEm(Model model) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
+		List<Em> emsLance=emRepository.ListEmLance();
+		System.out.println("Ems Lanceeeeeeeeeee");
+		System.out.println(emsLance);
+		
+		List<Em> emsNonLance=emRepository.ListEmNonLance();
+		System.out.println("Ems Non Lanceeeeeeeeeee");
+		System.out.println(emsNonLance);
+		
+		
+		
+		
 		List<Em> ems = emRepository.findAll();
 		List<EmDto> emDto = new ArrayList<EmDto>();
 
 		for (Em em : ems) {
 			EmDto emd = new EmDto();
-			double repRecu = 0;
-			double repAtt = 0;
+			int repRecu = 0;
+			int repAtt = 0;
 			double pourcentage=0;
 			emd.setCodeEm(em.getCodeEm());
 			emd.setTitreEM(em.getTitreEM());
@@ -311,6 +322,7 @@ public class EmController {
 			emd.setPourcentage(s);
 			emDto.add(emd);
 		}
+		
 		model.addAttribute("emDto", emDto);
 
 		return "BilanEM";

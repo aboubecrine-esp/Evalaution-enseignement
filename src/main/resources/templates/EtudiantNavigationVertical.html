@@ -200,8 +200,8 @@ $(".navbar-toggler").click(function(){
                         </a>
                     </li>
                     <li>
-                        <a href="#submenu1" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
-                            <i class="fs-4 bi-speedometer2"></i> <span class="ms-1 d-none d-sm-inline">Elements modules déjà évalués
+                        <a href="/EtudiantDejaEvaluer" data-bs-toggle="collapse" class="nav-link px-0 align-middle">
+                            <i class="fs-4 bi-speedometer2"></i> <span class="ms-1 d-none d-sm-inline">déjà évalués
 </span> </a>
                     </li>
                     <li>
@@ -310,59 +310,6 @@ $(".navbar-toggler").click(function(){
 	
 
 
-
-	<h2>Elements modules déjà évalués</h2>
-		<table class="table table-striped">
-			<!-- <thead>
-				<tr>
-					<th>Code</th>
-					<th>Titre</th>
-					<th></th>
-
-				</tr>
-			</thead> -->
-			<tbody>
-			<tr th:each=em:${listeEMtraEva}>
-
-
-					<td th:text=${em.codeEm}></td>
-					<td th:text=${em.titreEM}></td>
-					<!-- <td>
-						<button type="button" class="btn btn-secondary">Secondary</button></td> -->
-					
-				</tr>
-				<tr th:each=em:${listeEMEva}>
-
-					<td th:text=${em.codeEm}></td>
-					<td th:text=${em.titreEM}></td>
-					<!-- <td>
-						<button type="button" class="btn btn-secondary">Secondary</button></td> -->
-
-				</tr>
-				
-				
-			</tbody>
-		</table>
-		
-
-
-</div>
-
-
-
-
- 
-
- <!-- <p>
-        <a th:href="@{'/logout'}" class="btn btn-info btn-lg">
-          <span class="glyphicon glyphicon-log-out"></span> Log out
-        </a>
-      </p>  -->
-
-<!-- 	<div>
-<button type="button" class="btn btn-success">
-			<a th:href="@{'/logout'}"> <span class="glyphicon glyphicon-off"></span> Off </a></button>
-	</div> -->
 
 </div>    </div>
 </div>

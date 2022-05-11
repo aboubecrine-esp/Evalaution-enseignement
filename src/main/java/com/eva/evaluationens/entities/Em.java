@@ -29,14 +29,21 @@ public class Em implements Serializable {
 	private boolean lance=true;
 	@DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
 	private Date date;
-	
+	private Float score;
 	
 	/*
 	 * @OneToMany(targetEntity = Reponse.class,mappedBy = "codeEm") private
 	 * List<Reponse> rep=new ArrayList<Reponse>();
 	 */
 	
+	public Float getScore() {
+		return score;
+	}
 
+	public void setScore(Float score) {
+		this.score = score;
+	}
+	
 	public boolean isLance() {
 		return lance;
 	}

@@ -33,5 +33,21 @@ public List<Em> ListEmDpt(@Param("x") Departement codedpt);
 @Query("select em from  Em em where em.Dep=null and em.semestre like :x")
 public List<Em> ListEmTrans(@Param("x") Semestre sem);
 
-	
+@Query("select em from  Em em where  em.semestre like :x")
+public List<Em> ListEmParSemestre(@Param("x") Semestre sem);
+
+@Query("select em from  Em em where  em.Dep like :dpt and em.semestre like :x")
+public List<Em> ListEmParDepSemestre(@Param("dpt") Departement depart,@Param("x") Semestre sem);
+
+@Query("select em from  Em em where  em.lance= TRUE")
+public List<Em> ListEmLance();
+
+@Query("select em from  Em em where  em.lance= FALSE")
+public List<Em> ListEmNonLance();
+
+@Query("select em from  Em em where  em.codeEm like 'ST%' and em.semestre like :x")
+public List<Em> ListEmStSemestre(@Param("x") Semestre sem);
+
+@Query("select em from  Em em where  em.codeEm like 'HE%' and em.semestre like :x")
+public List<Em> ListEmHESemestre(@Param("x") Semestre sem);
 }

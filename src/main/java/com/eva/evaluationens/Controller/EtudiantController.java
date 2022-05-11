@@ -1,16 +1,22 @@
 package com.eva.evaluationens.Controller;
 
+import java.io.IOException;
 import java.net.http.HttpClient.Redirect;
 import java.security.Principal;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.stream.Stream;
 
 import javax.servlet.http.HttpServletResponse;
 
@@ -39,6 +45,7 @@ import com.eva.evaluationens.dao.QuestionRepository;
 import com.eva.evaluationens.dao.ReponseRepository;
 import com.eva.evaluationens.dao.SemestreRepository;
 import com.eva.evaluationens.dto.PasswordUpdate;
+import com.eva.evaluationens.dto.QuestionDto;
 import com.eva.evaluationens.dto.ReponsesCreationDto;
 import com.eva.evaluationens.entities.AppUser;
 import com.eva.evaluationens.entities.Categorie;
@@ -50,6 +57,7 @@ import com.eva.evaluationens.entities.Reponse;
 import com.eva.evaluationens.entities.Semestre;
 import com.eva.evaluationens.services.EmailSenderService;
 import com.eva.evaluationens.services.ExcelService;
+import com.eva.evaluationens.services.GrapheService;
 import com.google.gson.Gson;
 
 import net.minidev.json.JSONObject;
@@ -76,6 +84,8 @@ public class EtudiantController {
 	private AppUserRepository appUserRepository;
 	@Autowired
 	private EmailSenderService senderService;
+	@Autowired
+	GrapheService grapheservice;
 	// Excel
 
 	@Autowired
@@ -96,11 +106,94 @@ public class EtudiantController {
 	
 	//New Etudiant features
 	
-	@GetMapping("/SideBar")
-	private String side() {
+	@GetMapping("/EtudiantDejaEvaluer")
+	public String EtDejEva(Model model, Principal principal) {
+
+		String email = principal.getName();
+		Etudiant etudiant = new Etudiant();
+		etudiant = etudiantRepository.chercherEtudiantByEmail(email);
 		
-		return "EtudiantNavigationVertical";
+		AppUser user=appUserRepository.findByEmail(email);
+		if(!user.isStatus()) {
+			
+		return "redirect:changePass";
+		}
+		
+		
+		Long keyword = etudiant.getMatricule();
+		List<Etudiant> listeEtudiant = etudiantRepository.chercheEtudiantsbymat(keyword);
+		if (listeEtudiant.size() == 0) {
+
+			model.addAttribute("error", "Etudiant inexistant");
+
+			return "redirect:ajouterReponse";
+		}
+		List<Em> listem = new ArrayList<Em>();
+		listem = emrepository.ListEm(keyword);
+		List<Em> listemtra = new ArrayList<Em>();
+		listemtra = emrepository.ListEmtransversal(keyword);
+
+		Etudiant et = etudiantRepository.FindById(keyword);
+		//evaluated
+				List<Em> listemEvalu= new ArrayList<Em>();
+				List<Em> listemtraEvalu =new ArrayList<Em>();
+		for(Reponse rep :reponseRepository.ListReponseByET(et)) {
+			if(listemtra.contains(rep.getCodeEm()) /*&& rep.getMatriculEt().getMatricule()==keyword */) {
+				
+				listemtra.remove(rep.getCodeEm());
+				listemtraEvalu.add(rep.getCodeEm());
+				
+			}
+			
+		}
+		for(Reponse rep :reponseRepository.ListReponseByET(et)) {
+			if(listem.contains(rep.getCodeEm()) /*&& rep.getMatriculEt().getMatricule()==keyword */) {
+				
+				listem.remove(rep.getCodeEm());
+				listemEvalu.add(rep.getCodeEm());
+				
+			}
+			
+		}
+		List<Em> listem1 = new ArrayList<Em>();
+		List<Em> listemtra1 = new ArrayList<Em>();
+		for(Em elm:listem) {
+			if(elm.isLance() ) {
+				
+				listem1.add(elm);
+				
+			}
+			
+		}
+		for(Em elm:listemtra) {
+			if(elm.isLance() ) {
+				
+				listemtra1.add(elm);
+				
+			}
+			
+		}
+		model.addAttribute("etudiant", listeEtudiant.get(0));
+		model.addAttribute("listeEM", listem1);
+		model.addAttribute("listeEMtra", listemtra1);
+		model.addAttribute("listeEMEva", listemEvalu);
+		model.addAttribute("listeEMtraEva", listemtraEvalu);
+		model.addAttribute("matricule", keyword);
+		
+
+
+
+		String Message = " ";
+		if (listem.isEmpty() && listemtra.isEmpty()) {
+			 Message = "Merci vous avez evaluez touts les Elements module .";
+
+		}
+		model.addAttribute("Message",Message);
+		model.addAttribute("matricule", keyword);
+
+		return "EtudinatDejaEvaluer";
 	}
+	
 	
 	
 	
@@ -372,11 +465,60 @@ public class EtudiantController {
 		}
 	
 	
+	
+	
+	
+	
+	
+	
+	
+	
 	//////////////////////////////////////////**********Test Front End
 
 	
+	@SuppressWarnings("unchecked")
 	@GetMapping("/Admin/FrontEndTest")
-	public String testFrontEnd() {	
+	public String testFrontEnd(Model model) throws IOException {	
+		Map<String,Map<String,Float>> qualiteSemestre=new LinkedHashMap<String, Map<String,Float>>();
+		List<Semestre> semestres=new ArrayList<Semestre>();
+		semestres=semestreRepository.findAll();
+		List<Em> listEm = new ArrayList<Em>();
+		for(int i=0;i<semestres.size();i++) {
+			Map<String, Float> Score_em = new LinkedHashMap<String, Float>();
+			listEm=emrepository.ListEmParSemestre(semestres.get(i));
+			String codeSemestre=semestres.get(i).getCodeSemestre();
+			
+			for(int index=0;index<listEm.size();index++) {
+		 		
+		 		Score_em.put(listEm.get(index).getCodeEm(),grapheservice.calculScoreEm(listEm.get(index)));
+		 		
+		 	     }
+			 //Sort the map
+		     List<Entry<String, Float>> list = new LinkedList<>(Score_em.entrySet());
+			    Collections.sort(list, new Comparator<Object>() {
+			       @SuppressWarnings("unchecked")
+				public int compare(Object o1, Object o2) {
+			            return ((Comparable<Float>) ((Map.Entry<String, Float>) (o2)).getValue()).compareTo(((Map.Entry<String, Float>) (o1)).getValue());
+			        }
+			    });
+			    Map<String, Float> result = new LinkedHashMap<>();
+			    for (Iterator<Entry<String, Float>> it = list.iterator(); it.hasNext();) {
+			        Map.Entry<String, Float> entry = (Map.Entry<String, Float>) it.next();
+			        result.put(entry.getKey(), entry.getValue());
+			    }
+			    qualiteSemestre.put(codeSemestre, result);
+			
+		}
+		
+		int cont=1;
+		for(String sem:qualiteSemestre.keySet()) {	
+			model.addAttribute("sem"+cont, sem);
+			model.addAttribute("sem"+cont+"Keys",qualiteSemestre.get(sem).keySet());
+			model.addAttribute("sem"+cont+"Values",qualiteSemestre.get(sem).values());
+			cont++;
+		}
+		
+		
 		return "testFrontEnd";
 		}
 	@GetMapping("/Admin/FrontEndTest/Etudiants")
@@ -391,9 +533,18 @@ public class EtudiantController {
 			}
 		
 		@GetMapping("/Admin/bilan")
-		public String bilan() {	
+		public String bilan(Model model) {	
+			List<Semestre> semestres=new ArrayList<Semestre>();
+			List<String> sem=new ArrayList<String>();
+			semestres=semestreRepository.findAll();
+			for(int i=0;i<semestres.size();i++) {
+				sem.add(semestres.get(i).getCodeSemestre());
+			}
+			model.addAttribute("semestres", sem);
+			
 			return "bilan";
 			}
+
 		@GetMapping("/Admin/reponseParEmTest")
 		public String reponseParEmFront() {	
 			return "reponseParEmTest";
@@ -401,6 +552,106 @@ public class EtudiantController {
 		
 	
 	
+
+		@GetMapping("/Admin/statistique")
+		public String statistique(Model model) throws IOException {	
+			
+			/////////////Qualite Globale
+			
+			Map<String,Map<String,Float>> qualiteSemestre=new LinkedHashMap<String, Map<String,Float>>();
+			List<Semestre> semestres=new ArrayList<Semestre>();
+			semestres=semestreRepository.findAll();
+			List<Em> listEm = new ArrayList<Em>();
+			for(int i=0;i<semestres.size();i++) {
+				Map<String, Float> Score_em = new LinkedHashMap<String, Float>();
+				listEm=emrepository.ListEmParSemestre(semestres.get(i));
+				String codeSemestre=semestres.get(i).getCodeSemestre();
+				
+				for(int index=0;index<listEm.size();index++) {
+			 		
+			 		Score_em.put(listEm.get(index).getCodeEm(),grapheservice.calculScoreEm(listEm.get(index)));
+			 		
+			 	     }
+				 //Sort the map
+			     List<Entry<String, Float>> list = new LinkedList<>(Score_em.entrySet());
+				    Collections.sort(list, new Comparator<Object>() {
+				       @SuppressWarnings("unchecked")
+					public int compare(Object o1, Object o2) {
+				            return ((Comparable<Float>) ((Map.Entry<String, Float>) (o2)).getValue()).compareTo(((Map.Entry<String, Float>) (o1)).getValue());
+				        }
+				    });
+				    Map<String, Float> result = new LinkedHashMap<>();
+				    for (Iterator<Entry<String, Float>> it = list.iterator(); it.hasNext();) {
+				        Map.Entry<String, Float> entry = (Map.Entry<String, Float>) it.next();
+				        result.put(entry.getKey(), entry.getValue());
+				    }
+				    qualiteSemestre.put(codeSemestre, result);
+				
+			}
+			
+			int cont=1;
+			for(String sem:qualiteSemestre.keySet()) {	
+				model.addAttribute("sem"+cont, sem);
+				model.addAttribute("sem"+cont+"Keys",qualiteSemestre.get(sem).keySet());
+				model.addAttribute("sem"+cont+"Values",qualiteSemestre.get(sem).values());
+				cont++;
+			}
+			
+			
+			//////////////////////Qualite Departement
+			
+			
+			Map<String,Map<String,Float>> qualiteDepsSemestre=new LinkedHashMap<String, Map<String,Float>>();
+			for(int j=0;j<semestres.size();j++) {
+				Map<String, Float> qualiteDep = new LinkedHashMap<String, Float>();
+				List<Departement> deps=new ArrayList<Departement>();
+				deps=departementRepository.findAll();
+				for(int i=0;i<deps.size();i++) {
+					qualiteDep.put(deps.get(i).getCodedpt(),grapheservice.qualiteGlobaledep(deps.get(i),semestres.get(j)));
+							}
+				qualiteDep.put("HE", grapheservice.qualiteGlobaleHE(semestres.get(j)));
+				if(semestres.get(j).getCodeSemestre().equals("S1") | semestres.get(j).getCodeSemestre().equals("S2"));
+					{qualiteDep.put("ST", grapheservice.qualiteGlobaleST(semestres.get(j)));}
+				
+				
+				 //Sort the map
+			     List<Entry<String, Float>> list2 = new LinkedList<>(qualiteDep.entrySet());
+				    Collections.sort(list2, new Comparator<Object>() {
+				       @SuppressWarnings("unchecked")
+					public int compare(Object o1, Object o2) {
+				            return ((Comparable<Float>) ((Map.Entry<String, Float>) (o2)).getValue()).compareTo(((Map.Entry<String, Float>) (o1)).getValue());
+				        }
+				    });
+				    Map<String, Float> result2 = new LinkedHashMap<>();
+				    for (Iterator<Entry<String, Float>> it = list2.iterator(); it.hasNext();) {
+				        Map.Entry<String, Float> entry = (Map.Entry<String, Float>) it.next();
+				        result2.put(entry.getKey(), entry.getValue());
+				    }
+				    
+				    qualiteDepsSemestre.put(semestres.get(j).getCodeSemestre(), result2);
+			}
+			
+			int con=1;
+			for(String sem:qualiteDepsSemestre.keySet()) {	
+				model.addAttribute("semDep"+con, sem);
+				model.addAttribute("semDep"+con+"Keys",qualiteDepsSemestre.get(sem).keySet());
+				model.addAttribute("semDep"+con+"Values",qualiteDepsSemestre.get(sem).values());
+				con++;
+			}
+			
+				////QualiteGlobale Semestre
+				Map<String, Float> qualiteGlobSem = new LinkedHashMap<String, Float>();							
+				for(int i=0;i<semestres.size();i++) {
+					qualiteGlobSem.put(semestres.get(i).getCodeSemestre(),grapheservice.qualiteGlobaleSemestre(semestres.get(i)));				
+				}
+				model.addAttribute("keysSem", qualiteGlobSem.keySet());
+				model.addAttribute("valuesSem", qualiteGlobSem.values());
+				
+			return "statistique";
+			}
+		
+		
+
 	@PostMapping("/change")
 	public String changePassword(@ModelAttribute PasswordUpdate pass, final Model model,Principal principal) {
 		String email= principal.getName();
