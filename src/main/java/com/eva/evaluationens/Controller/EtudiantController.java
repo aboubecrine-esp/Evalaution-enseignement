@@ -3,7 +3,11 @@ package com.eva.evaluationens.Controller;
 
 import java.io.IOException;
 import java.security.Principal;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -836,48 +840,93 @@ public class EtudiantController {
 	
 	
 	// ##############################################################################//
-	//   SHEDULING  TASKS CONFIGURATION //
-	private TaskScheduler scheduler;
+		//   SHEDULING  TASKS CONFIGURATION //
+		private TaskScheduler scheduler;
 
-	Runnable exampleRunnable = new Runnable(){
-		@Override
-	    public void run() {
-	        System.out.println("Works");
+		Runnable reglerLancement = new Runnable(){
+			@Override
+		    public void run() {
+		        lancement(modellLancement, codeemLancement);
 	    
-    
-	    }
-	};
+		    }
+		};
 
-	private String codeemScheduler ;
-	private Model modell ;
-	@Async
-	public void executeTaskT(Date date) {
-	    ScheduledExecutorService localExecutor = Executors.newSingleThreadScheduledExecutor();
-	    scheduler = new ConcurrentTaskScheduler(localExecutor);
+		
+		Runnable reglerArréterLancement = new Runnable(){
+			@Override
+		    public void run() {
+		        System.out.println( "lancement de L'EM :"+codeemAnnulerLancement);
+		        annulelancement(modellAnnulerLancement, codeemAnnulerLancement);
+	    
+		    }
+		};
+		
+		
+		@Async
+		public void executeReglalgeLancement(Date date) {
+		    ScheduledExecutorService localExecutor = Executors.newSingleThreadScheduledExecutor();
+		    scheduler = new ConcurrentTaskScheduler(localExecutor);
 
-	    scheduler.schedule(exampleRunnable, date); 
-	    lancement(modell, codeemScheduler);
-	}
+		    scheduler.schedule(reglerLancement, date); 
+		    
+		}
+		
+		@Async
+		public void executeReglalgeAnnulerLancement(Date date) {
+		    ScheduledExecutorService localExecutor = Executors.newSingleThreadScheduledExecutor();
+		    scheduler = new ConcurrentTaskScheduler(localExecutor);
 
-	// end configuration //
+		    scheduler.schedule(reglerArréterLancement, date); 
+		    
+		}
+		//##############################################################################//
+		private String codeemLancement ;
+		private Model modellLancement ;
+		private String codeemAnnulerLancement ;
+		private Model modellAnnulerLancement ;
+
+		// end configuration //
 
 	//lancement(Model model,@PathVariable(name = "codeem") String codeem )
+
 	@PostMapping("/Admin/timeDate/{codeem}") // @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date date
 	private String timeDateForm(@RequestParam(value = "date", required = true) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date date,@RequestParam(value = "time", required = true) String time,Model model,@PathVariable(name = "codeem") String codeem ) {
        
-		codeemScheduler = codeem;
-		modell = model;
+		codeemLancement = codeem;
+		modellLancement = model;
 		
 		String  hh=time.split(":",2)[0];
 		String  mm=time.split(":",2)[1];
 		
 		date.setHours(Integer.parseInt(hh));
 		date.setMinutes(Integer.parseInt(mm));
-		executeTaskT(date);
+		executeReglalgeLancement(date);
 		
-		return  "redirect:/Admin/Em/IndexEM/Bilan/IRT";
+		Em em = emrepository.emByIdEm(codeem);
+		String dpt =em.getDep().getCodedpt();
+		return  "redirect:/Admin/Em/IndexEM/Bilan/"+dpt;
 			
 	}
+	@RequestMapping(value = "/Admin/annulelancement/{codeem}")
+	private String annulelancement(Model model,@PathVariable(name = "codeem") String codeem ) {
+		// List<Em> emsparsemestre = semestreRepository.findAll();
+		Em em=new Em();
+		 em=emrepository.emByIdEm(codeem);
+		em.setLance(false);
+	em=emrepository.save(em);
+		//model.addAttribute("EM", em);
+		//model.addAttribute("codeEm", codeEm);
+    System.out.println( "Le lancement de L'EM :"+codeem + " a été annuler");
+
+if(em.getDep()==null) {
+	return "redirect:/Admin/Em/IndexEM/Bilan/trans/"+em.getSemestre().getCodeSemestre();
+
+}
+
+		return "redirect:/Admin/Em/IndexEM/Bilan/"+em.getDep().getCodedpt();
+	}
+	
+
 	
 	@GetMapping("/Admin/EtudiantsNonEvaluer/{codeem}")
 	public String EtudiantsNonEvaluer(Model model,
@@ -1020,8 +1069,10 @@ String noneva;
 	@RequestMapping(value = "/Admin/lance/{codeem}")
 	private String lancement(Model model,@PathVariable(name = "codeem") String codeem ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
-		
-	    Date date;
+		codeemAnnulerLancement = codeem;
+		modellAnnulerLancement = model;
+       
+	       
 		Em em=new Em();
 		em=emrepository.emByIdEm(codeem);
 		em.setLance(true);
@@ -1036,6 +1087,8 @@ String noneva;
 			for(int i=0;i<listEtudParEm.size();i++) {
 				listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 			}
+	        System.out.println( "lancement de L'EM :"+codeem);
+
 			senderService.sendSimpleMessage(to, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 					+ " l'élément de module "+codeem+" via le site de l'évaluation "
 					+ " https://eva-ens.myddns.me \n"
@@ -1052,25 +1105,26 @@ String noneva;
 				+ " l'élément de module "+codeem+" via le site de l'évaluation "
 						+ " https://eva-ens.myddns.me \n"
 						+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
+		
+		//  ################################## REGLER ANNULER  LANCEMENT  ###################################
+		   DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");  
+		   LocalDateTime now = LocalDateTime.now(); 
+		    
+		    Date date=Date.from(now.atZone(ZoneId.systemDefault())
+	    		      .toInstant());
+		    Calendar calendar = Calendar.getInstance();
+		    calendar.setTime(date);
+		    calendar.add(Calendar.HOUR_OF_DAY, 72);
+		    date=calendar.getTime();
 
+		    executeReglalgeAnnulerLancement(date)	;
+		    
+		////////////////////////////////////////////////////////////////////////////////////////////////////////
+		
+		
 				return "redirect:/Admin/Em/IndexEM/Bilan/"+em.getDep().getCodedpt();
 			}
-	@RequestMapping(value = "/Admin/annulelancement/{codeem}")
-	private String annulelancement(Model model,@PathVariable(name = "codeem") String codeem ) {
-		// List<Em> emsparsemestre = semestreRepository.findAll();
-		Em em=new Em();
-		 em=emrepository.emByIdEm(codeem);
-		em.setLance(false);
-	em=emrepository.save(em);
-		//model.addAttribute("EM", em);
-		//model.addAttribute("codeEm", codeEm);
-if(em.getDep()==null) {
-	return "redirect:/Admin/Em/IndexEM/Bilan/trans/"+em.getSemestre().getCodeSemestre();
 
-}
-
-		return "redirect:/Admin/Em/IndexEM/Bilan/"+em.getDep().getCodedpt();
-	}
 	
 	@RequestMapping(value = "/Admin/annulelancementtout/{codedep}")
 	private String annulelancementdetou(Model model,@PathVariable(name = "codedep") String codedep ) {

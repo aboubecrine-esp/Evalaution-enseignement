@@ -150,10 +150,7 @@ public class EvaluationEnsApplication  implements CommandLineRunner {
 		questionRepository.findAll().forEach(q -> {
 			System.out.println(q.toString());
 		});
-		reponseRepository.findAll().forEach(q -> {
-			System.out.println(q.getRep());
-		});
-		System.out.println("###################");
+		
 		Categorie c= categRepository.FindcaById((long)1);
 		Collection<Question> li = c.getQuestion();
 		System.out.println(li);

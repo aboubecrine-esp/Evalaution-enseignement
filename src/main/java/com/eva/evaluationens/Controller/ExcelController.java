@@ -521,7 +521,8 @@ public class ExcelController {
 			codeem = ElementModule.getCodeEm();
 			
 			listreponses = reponseRepository.chercherReponseByEm(ElementModule);
-
+			for(Reponse rep:listreponses) rep.setRep(CryptageHelper.decrypteMSG(rep.getRep()));
+		
 			int nbrEleves = 1;
 			int nbrEleves2 =1;
 
@@ -684,6 +685,7 @@ public class ExcelController {
 			codeem = ElementModule.getCodeEm();
 			
 			listreponses = reponseRepository.chercherReponseByEm(ElementModule);
+			for(Reponse rep:listreponses) rep.setRep(CryptageHelper.decrypteMSG(rep.getRep()));
 
 			int nbrEleves = 1;
 			int nbrEleves2 =1;
