@@ -74,7 +74,7 @@ i{margin-right:10px}
 }
 .icon i {
   font-size: 36px;
-  line-height: 0;
+  line-height: 0;	
 }
 .title {
   font-weight: 700;
@@ -180,18 +180,17 @@ $(".navbar-toggler").click(function(){
  </li>
  </ul>
  </div>
- <ul>
- <li class="nav-item dropdown">
-<button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    test1
+ 
+<div class="btn-group" style="margin-top:2px;color:#5161ce;margin-right:10px">
+<button  style="color:#fff" type="button" class="btn  dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <i  class="bi bi-person-circle"></i><a >compte</a>
   </button>
- 	<div class="dropdown-menu dropdown-menu-right">
-      	<a class="dropdown-item" href="#">changer mot de passe</a>
+ 	<div style="color:#fff" class="dropdown-menu dropdown-menu-right">
+      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/logout'}"><strong><i class="bi bi-box-arrow-right"></i>LogOut</strong></a>
       	<div class="dropdown-divider"></div>
-      	<a class="dropdown-item" href="#">Log out</a>
+      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/changePassAdmin'}"><strong>changer mot de passe</strong></a>
     </div>
- </li>
- </ul>
+</div> 
 </nav>
 
 

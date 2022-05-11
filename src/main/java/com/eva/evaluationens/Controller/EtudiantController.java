@@ -385,44 +385,6 @@ public class EtudiantController {
 	@SuppressWarnings("unchecked")
 	@GetMapping("/Admin/FrontEndTest")
 	public String testFrontEnd(Model model) throws IOException {	
-		Map<String,Map<String,Float>> qualiteSemestre=new LinkedHashMap<String, Map<String,Float>>();
-		List<Semestre> semestres=new ArrayList<Semestre>();
-		semestres=semestreRepository.findAll();
-		List<Em> listEm = new ArrayList<Em>();
-		for(int i=0;i<semestres.size();i++) {
-			Map<String, Float> Score_em = new LinkedHashMap<String, Float>();
-			listEm=emrepository.ListEmParSemestre(semestres.get(i));
-			String codeSemestre=semestres.get(i).getCodeSemestre();
-			
-			for(int index=0;index<listEm.size();index++) {
-		 		
-		 		Score_em.put(listEm.get(index).getCodeEm(),grapheservice.calculScoreEm(listEm.get(index)));
-		 		
-		 	     }
-			 //Sort the map
-		     List<Entry<String, Float>> list = new LinkedList<>(Score_em.entrySet());
-			    Collections.sort(list, new Comparator<Object>() {
-			       @SuppressWarnings("unchecked")
-				public int compare(Object o1, Object o2) {
-			            return ((Comparable<Float>) ((Map.Entry<String, Float>) (o2)).getValue()).compareTo(((Map.Entry<String, Float>) (o1)).getValue());
-			        }
-			    });
-			    Map<String, Float> result = new LinkedHashMap<>();
-			    for (Iterator<Entry<String, Float>> it = list.iterator(); it.hasNext();) {
-			        Map.Entry<String, Float> entry = (Map.Entry<String, Float>) it.next();
-			        result.put(entry.getKey(), entry.getValue());
-			    }
-			    qualiteSemestre.put(codeSemestre, result);
-			
-		}
-		
-		int cont=1;
-		for(String sem:qualiteSemestre.keySet()) {	
-			model.addAttribute("sem"+cont, sem);
-			model.addAttribute("sem"+cont+"Keys",qualiteSemestre.get(sem).keySet());
-			model.addAttribute("sem"+cont+"Values",qualiteSemestre.get(sem).values());
-			cont++;
-		}
 		
 		
 		return "testFrontEnd";
@@ -503,8 +465,9 @@ public class EtudiantController {
 					qualiteDep.put(deps.get(i).getCodedpt(),grapheservice.qualiteGlobaledep(deps.get(i),semestres.get(j)));
 							}
 				qualiteDep.put("HE", grapheservice.qualiteGlobaleHE(semestres.get(j)));
-				if(semestres.get(j).getCodeSemestre().equals("S1") | semestres.get(j).getCodeSemestre().equals("S2"));
-					{qualiteDep.put("ST", grapheservice.qualiteGlobaleST(semestres.get(j)));}
+				if(semestres.get(j).getCodeSemestre().equals("S1") || semestres.get(j).getCodeSemestre().equals("S2"))
+					{
+						qualiteDep.put("ST", grapheservice.qualiteGlobaleST(semestres.get(j)));}
 				
 				
 				 //Sort the map
@@ -644,12 +607,13 @@ public class EtudiantController {
        
 		codeemScheduler = codeem;
 		modell = model;
-		
+		Em em=emrepository.FindById(codeem);
 		String  hh=time.split(":",2)[0];
 		String  mm=time.split(":",2)[1];
 		
 		date.setHours(Integer.parseInt(hh));
 		date.setMinutes(Integer.parseInt(mm));
+		em.setDate(date);
 		executeTaskT(date);
 		
 		return  "redirect:/Admin/Em/IndexEM/Bilan/IRT";

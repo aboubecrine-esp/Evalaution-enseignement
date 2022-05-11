@@ -128,11 +128,18 @@ $(".navbar-toggler").click(function(){
  <li class="nav-item active">
  <a class="nav-link" href="/Admin/testImport"><i class="bi bi-file-earmark-arrow-down"></i>Import</a>
  </li>
- <li class="nav-item">
- <a class="nav-link" href="javascript:void(0);"><i class="bi bi-person-circle"></i>compte</a>
- </li>
  </ul>
  </div>
+ <div class="btn-group" style="margin-top:2px;color:#5161ce;margin-right:10px">
+<button  style="color:#fff" type="button" class="btn  dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <i  class="bi bi-person-circle"></i><a >compte</a>
+  </button>
+ 	<div style="color:#fff" class="dropdown-menu dropdown-menu-right">
+      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/logout'}"><strong><i class="bi bi-box-arrow-right"></i>LogOut</strong></a>
+      	<div class="dropdown-divider"></div>
+      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/changePassAdmin'}"><strong>changer mot de passe</strong></a>
+    </div>
+</div> 
 </nav>
 
 			<br><br><br><br><br>
