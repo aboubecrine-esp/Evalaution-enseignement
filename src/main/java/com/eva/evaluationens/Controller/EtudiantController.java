@@ -727,6 +727,46 @@ public class EtudiantController {
 			}
 		
 		
+		@GetMapping("/Iniialiser")
+		public String iniialiser() {
+		
+			return "ChangePasswordURL" ;
+			}
+		
+		@PostMapping("/InitialiserURL")
+		private String initialiserURL(@RequestParam(value = "email", required = true) String email,Model model){
+		    String DN="localhost:8093";
+			String passId=AppUser.getRandomString();
+			appUserRepository.generatePasswordUserId(email, passId);
+			passId=appUserRepository.findByEmail(email).getUserPasswordId();
+	        System.out.println(passId);
+			String lien = DN+"/InitialiserMP/"+email+"/"+passId;
+			String [] to = {email} ;
+			senderService.sendSimpleMessage(to, "REINITIALISATION DU MOT DE PASSE ", "Cher élève-ingénieur \n vous pouvez Initialiser votre mot de passe vers 1234 \n"
+					+ "en clickant sur le lien :\n" +
+					lien 
+					+ "\n Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP. \n" +
+					"Attention : le lien n'est valable qu'une seule fois ."
+					);
+			
+			return "redirect:/";
+				
+		}
+		
+		@GetMapping("/InitialiserMP/{email}/{passId}")
+		private String initialiserMP(@PathVariable(value = "email", required = true) String email,@PathVariable(value = "passId", required = true) String passId ,Model model) {
+			if(appUserRepository.findByEmail(email).getUserPasswordId().equals(passId)) {
+			String pass="$2a$10$c5sYIZ/DlgKB0td81rjYMu3MEMloriEvpMZuvK2RSbyGMucMC.hKu";
+			appUserRepository.changePasswordEtudiant(email,pass);
+			appUserRepository.generatePasswordUserId(email, AppUser.getRandomString());
+			return "redirect:/login";
+			}
+			else 
+			return "URLunvailable";
+		}
+		
+			
+		
 	@PostMapping("/change")
 	public String changePassword(@ModelAttribute PasswordUpdate pass, final Model model,Principal principal) {
 		String email= principal.getName();
