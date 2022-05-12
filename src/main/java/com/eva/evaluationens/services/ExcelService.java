@@ -28,7 +28,7 @@ public class ExcelService {
 	 
 	      List<Etudiant> Etudiants = ExcelUploader.Etudiants(file.getInputStream());
 	      etudiantrepository.saveAll(Etudiants);
-	    List<AppUser> Users = ExcelUploader.users(file.getInputStream());
+	      List<AppUser> Users = ExcelUploader.users(file.getInputStream());
 	    appUserRepository.saveAll(Users);
  	  }
 
