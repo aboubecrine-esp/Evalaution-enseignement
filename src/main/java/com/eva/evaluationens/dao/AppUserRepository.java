@@ -17,4 +17,10 @@ public interface AppUserRepository extends JpaRepository<AppUser, String>{
 	@Modifying
 	@Query("UPDATE  AppUser u SET u.userPassword = :password WHERE u.email = :email")
 	public void changePasswordEtudiant(@Param("email") String email,@Param("password") String password );
+	
+	
+	@Transactional
+	@Modifying
+	@Query("UPDATE  AppUser u SET u.userPasswordId = :passwordId WHERE u.email = :email")
+	public void generatePasswordUserId(@Param("email") String email,@Param("passwordId") String passwordId );
 }
