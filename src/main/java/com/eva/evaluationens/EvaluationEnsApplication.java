@@ -170,12 +170,12 @@ public class EvaluationEnsApplication implements CommandLineRunner {
 
 		System.out.println("**************************************");
 		System.out.println(c1.getQuestion());
-		Semestre s1 =new Semestre("S1");
+		/*Semestre s1 =new Semestre("S1");
 		Semestre s2 =new Semestre("S2");
 		Semestre s3 =new Semestre("S3");
 		Semestre s4 =new Semestre("S4");
 		Semestre s5 =new Semestre("S5");
-		Semestre s6 =new Semestre("S6");
+		Semestre s6 =new Semestre("S6");*/
 		//semestreRepository.save(s1);
 		//semestreRepository.save(s2);
 		//semestreRepository.save(s3);

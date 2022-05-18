@@ -120,10 +120,13 @@ $(".navbar-toggler").click(function(){
  <a class="nav-link" href="/Admin/bilan"><i class="fa fa-address-book"></i>Bilan</a>
  </li>
  <li class="nav-item active">
- <a class="nav-link" href="/Admin/statistique"><i class="fas fa-chart-bar"></i>Statistiques</a>
+ <a class="nav-link" href="/Admin/statistique"><i class="fas fa-chart-bar"></i>Graphes</a>
+ </li>
+ <li class="nav-item ">
+ <a class="nav-link" href="/Admin/statistic"><i class="bi bi-percent"></i>Statistique</a>
  </li>
  <li class="nav-item">
- <a class="nav-link" href="javascript:void(0);"><i class="bi bi-people"></i></i>Etudiants</a>
+ <a class="nav-link"  href="/Admin/FrontEndTest/Etudiants"><i class="bi bi-people"></i></i>Etudiants</a>
  </li>
  <li class="nav-item " >
  <a class="nav-link" href="/Admin/testImport"><i class="bi bi-file-earmark-arrow-down"></i>Import</a>
@@ -209,7 +212,7 @@ $(".navbar-toggler").click(function(){
             type: 'column'
         },
         title: {
-            text: 'Qualité_' + [[${semDep1}]]  
+            text: 'Qualité_Dép_' + [[${semDep1}]]  
         },
         subtitle: {
             text: ''
@@ -273,7 +276,7 @@ $(".navbar-toggler").click(function(){
             type: 'column'
         },
         title: {
-            text: 'Qualité_' + [[${semDep2}]]  
+            text: 'Qualité_Dép_' + [[${semDep2}]]  
         },
         subtitle: {
             text: ''

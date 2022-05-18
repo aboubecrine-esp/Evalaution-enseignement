@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
@@ -44,6 +45,7 @@ import com.eva.evaluationens.dao.EtudiantRepository;
 import com.eva.evaluationens.dao.QuestionRepository;
 import com.eva.evaluationens.dao.ReponseRepository;
 import com.eva.evaluationens.dao.SemestreRepository;
+import com.eva.evaluationens.dto.EmDto;
 import com.eva.evaluationens.dto.PasswordUpdate;
 import com.eva.evaluationens.dto.QuestionDto;
 import com.eva.evaluationens.dto.ReponsesCreationDto;
@@ -55,6 +57,7 @@ import com.eva.evaluationens.entities.Etudiant;
 import com.eva.evaluationens.entities.Question;
 import com.eva.evaluationens.entities.Reponse;
 import com.eva.evaluationens.entities.Semestre;
+import com.eva.evaluationens.services.EmService;
 import com.eva.evaluationens.services.EmailSenderService;
 import com.eva.evaluationens.services.ExcelService;
 import com.eva.evaluationens.services.GrapheService;
@@ -90,7 +93,8 @@ public class EtudiantController {
 
 	@Autowired
 	ExcelService fileService;
-	
+	@Autowired
+	EmService emService;
 	private static String VIRGULE =",";
 
 	@Autowired
@@ -104,13 +108,107 @@ public class EtudiantController {
 		return "home";
 	}*/
 	
+	//New Etudiant features
+	
+	@GetMapping("/EtudiantDejaEvaluer")
+	public String EtDejEva(Model model, Principal principal) {
+
+		String email = principal.getName();
+		Etudiant etudiant = new Etudiant();
+		etudiant = etudiantRepository.chercherEtudiantByEmail(email);
+		
+		AppUser user=appUserRepository.findByEmail(email);
+		if(!user.isStatus()) {
+			
+		return "redirect:changePass";
+		}
+		
+		
+		Long keyword = etudiant.getMatricule();
+		List<Etudiant> listeEtudiant = etudiantRepository.chercheEtudiantsbymat(keyword);
+		if (listeEtudiant.size() == 0) {
+
+			model.addAttribute("error", "Etudiant inexistant");
+
+			return "redirect:ajouterReponse";
+		}
+		List<Em> listem = new ArrayList<Em>();
+		listem = emrepository.ListEm(keyword);
+		List<Em> listemtra = new ArrayList<Em>();
+		listemtra = emrepository.ListEmtransversal(keyword);
+
+		Etudiant et = etudiantRepository.FindById(keyword);
+		//evaluated
+				List<Em> listemEvalu= new ArrayList<Em>();
+				List<Em> listemtraEvalu =new ArrayList<Em>();
+		for(Reponse rep :reponseRepository.ListReponseByET(et)) {
+			if(listemtra.contains(rep.getCodeEm()) /*&& rep.getMatriculEt().getMatricule()==keyword */) {
+				
+				listemtra.remove(rep.getCodeEm());
+				listemtraEvalu.add(rep.getCodeEm());
+				
+			}
+			
+		}
+		for(Reponse rep :reponseRepository.ListReponseByET(et)) {
+			if(listem.contains(rep.getCodeEm()) /*&& rep.getMatriculEt().getMatricule()==keyword */) {
+				
+				listem.remove(rep.getCodeEm());
+				listemEvalu.add(rep.getCodeEm());
+				
+			}
+			
+		}
+		List<Em> listem1 = new ArrayList<Em>();
+		List<Em> listemtra1 = new ArrayList<Em>();
+		for(Em elm:listem) {
+			if(elm.isLance() ) {
+				
+				listem1.add(elm);
+				
+			}
+			
+		}
+		for(Em elm:listemtra) {
+			if(elm.isLance() ) {
+				
+				listemtra1.add(elm);
+				
+			}
+			
+		}
+		model.addAttribute("etudiant", listeEtudiant.get(0));
+		model.addAttribute("listeEM", listem1);
+		model.addAttribute("listeEMtra", listemtra1);
+		model.addAttribute("listeEMEva", listemEvalu);
+		model.addAttribute("listeEMtraEva", listemtraEvalu);
+		model.addAttribute("matricule", keyword);
+		
+
+
+
+		String Message = " ";
+		if (listem.isEmpty() && listemtra.isEmpty()) {
+			 Message = "Merci vous avez evaluez touts les Elements module .";
+
+		}
+		model.addAttribute("Message",Message);
+		model.addAttribute("matricule", keyword);
+
+		return "EtudinatDejaEvaluer";
+	}
+	
+	
+	
+	
+	//////////////////////return "home" ancien Front
 	@RequestMapping(value = "/Admin")
 	private String Home(Model model/*, @Param(value = "dpts") List<Departement> dpts*/) {
 		List<Departement> dpts= departementRepository.findAll();
 		List<Semestre> semes= semestreRepository.findAll();
 		model.addAttribute("dpts", dpts);
 		model.addAttribute("semes", semes);
-		return "home";
+		return "testFrontEnd";
 	}
 
 
@@ -211,7 +309,7 @@ public class EtudiantController {
 		model.addAttribute("Message",Message);
 		model.addAttribute("matricule", keyword);
 
-		return "listeDepEtudiant";
+		return "EtudiantNavigationVertical";
 	}
 
 	@RequestMapping(value = "/Etudiant/formulaireq/{codeem}", method = RequestMethod.GET)
@@ -380,7 +478,12 @@ public class EtudiantController {
 	
 	
 	//////////////////////////////////////////**********Test Front End
-
+	@GetMapping("/Admin/navbar")
+	public String navbar() throws IOException {	
+		
+		
+		return "navbar";
+		}
 	
 	@SuppressWarnings("unchecked")
 	@GetMapping("/Admin/FrontEndTest")
@@ -389,11 +492,34 @@ public class EtudiantController {
 		
 		return "testFrontEnd";
 		}
+	@GetMapping("/Admin/FrontEndTest/Etudiants")
+	public String EtudiantsFront() {	
+		return "EtudiantsFront";
+		}
 	
 	
 		@GetMapping("/Admin/testImport")
-		public String testImoprt() {	
+		public String testImoprt(Model model ) {	
 			return "testImport";
+			}
+		
+		@GetMapping("/Admin/statistic")
+		public String statistic(Model model) {
+			List<Em> emsLance=emrepository.ListEmLance();
+			
+			List<Em> emsNonLance=emrepository.ListEmNonLance();
+			
+			List<Em> ems = emrepository.findAll();
+			List<EmDto> emDto = new ArrayList<EmDto>();
+			List<EmDto> emDto2 = new ArrayList<EmDto>();
+
+			emDto=emService.emsDto(ems);
+			emDto2=emService.emsDto(emsLance);
+			
+			model.addAttribute("emDto", emDto);
+			model.addAttribute("emLance", emDto2);
+			
+			return "statistic";
 			}
 		
 		@GetMapping("/Admin/bilan")
@@ -408,6 +534,15 @@ public class EtudiantController {
 			
 			return "bilan";
 			}
+
+		@GetMapping("/Admin/reponseParEmTest")
+		public String reponseParEmFront() {	
+			return "reponseParEmTest";
+			}
+		
+	
+	
+
 		@GetMapping("/Admin/statistique")
 		public String statistique(Model model) throws IOException {	
 			
@@ -507,6 +642,7 @@ public class EtudiantController {
 			}
 		
 		
+
 	@PostMapping("/change")
 	public String changePassword(@ModelAttribute PasswordUpdate pass, final Model model,Principal principal) {
 		String email= principal.getName();
@@ -570,7 +706,9 @@ public class EtudiantController {
 	private String ChangePasswordEtudiantForm(@RequestParam(value = "email", required = true) String email,Model model) {
 		String pass="$2a$10$c5sYIZ/DlgKB0td81rjYMu3MEMloriEvpMZuvK2RSbyGMucMC.hKu";
 		appUserRepository.changePasswordEtudiant(email,pass);
-		return "home";
+		String [] to= {email};
+		senderService.sendSimpleMessage(to, "Initialisation Mot de passe", "Cher élève-ingénieur\nVotre mot de passe est initialise par 1234 .\ncordialement");
+		return "testFrontEnd";
 			
 	}
 	
@@ -757,7 +895,7 @@ String noneva;
 	
 	
 	
-	@DateTimeFormat(pattern = "dd/MM/yyyy h:mm a")
+	//@DateTimeFormat(pattern = "dd/MM/yyyy h:mm a")
 	@RequestMapping(value = "/Admin/lance/{codeem}")
 	private String lancement(Model model,@PathVariable(name = "codeem") String codeem ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
@@ -796,6 +934,9 @@ String noneva;
 
 				return "redirect:/Admin/Em/IndexEM/Bilan/"+em.getDep().getCodedpt();
 			}
+	
+	
+	
 	@RequestMapping(value = "/Admin/annulelancement/{codeem}")
 	private String annulelancement(Model model,@PathVariable(name = "codeem") String codeem ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
@@ -813,6 +954,122 @@ if(em.getDep()==null) {
 		return "redirect:/Admin/Em/IndexEM/Bilan/"+em.getDep().getCodedpt();
 	}
 	
+/////////////lancement et anule lancement de tous :
+	
+	//anule lancement tout dep
+			@RequestMapping(value = "/Admin/annulelancementtout/{codedep}")
+			private String annulelancementdetou(Model model,@PathVariable(name = "codedep") String codedep ) {
+				// List<Em> emsparsemestre = semestreRepository.findAll();
+				Departement dep=new Departement();
+				dep=departementRepository.dptByIdDep(codedep);
+				List<Em> ems = emrepository.ListEmDpt(dep);
+				for(Em em:ems) {
+			
+				em.setLance(false);
+			em=emrepository.save(em);
+				}
+				//model.addAttribute("EM", em);
+				//model.addAttribute("codeEm", codeEm);
+
+
+				return "redirect:/Admin/Em/tableFront/"+codedep;
+				
+			}
+			
+			
+	
+	//lance tout dep 
+	
+			@RequestMapping(value = "/Admin/lancetout/{codedep}")
+			private String lancementdetou(Model model,@PathVariable(name = "codedep") String codedep ) {
+				// List<Em> emsparsemestre = semestreRepository.findAll();
+				Departement dep=new Departement();
+				dep=departementRepository.dptByIdDep(codedep);
+				List<Em> ems = emrepository.ListEmDpt(dep);
+				List<Etudiant> listEtudByDep=etudiantRepository.listEtudiantparDep(dep);
+				String [] listEmailsEtudByDep =new String[listEtudByDep.size()];
+				for(int i=0;i<listEtudByDep.size();i++) {
+					listEmailsEtudByDep[i]=listEtudByDep.get(i).getEmail();
+				}
+				String message=" ";
+				for(Em em:ems) {
+				em.setLance(true);
+			em=emrepository.save(em);
+			message+=em.getCodeEm()+ " , ";
+				}
+				//String [] to= {"elycheikh.mohamed15@gmail.com"};
+				String [] to= {"20047@esp.mr"};
+				senderService.sendSimpleMessage(to, "Alerte 72h pour le departement "+codedep, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+						+ " les éléments de module " + message+ " via le site de l'évaluation "
+						+ " https://eva-ens.myddns.me \n"
+						+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
+				return "redirect:/Admin/Em/tableFront/"+codedep;
+			}
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			//annule lancement tout transversal
+			@RequestMapping(value = "/Admin/annulelancementtout/trans/{semes}")
+			private String annulelancementdetoutrans(Model model,@PathVariable(name = "semes") String semes ) {
+				// List<Em> emsparsemestre = semestreRepository.findAll();
+				Semestre sem= new Semestre();
+				sem= semestreRepository.semById(semes);
+				List<Em> ems = emrepository.ListEmTrans(sem);
+				for(Em em:ems) {
+			
+				em.setLance(false);
+			em=emrepository.save(em);
+				}
+				//model.addAttribute("EM", em);
+				//model.addAttribute("codeEm", codeEm);
+
+
+				return "redirect:/Admin/Em/tableFront/trans/"+semes;
+			}
+			///lancer tous Transversal
+			@RequestMapping(value = "/Admin/lancetout/trans/{semes}")
+			private String lancementdetoutrans(Model model,@PathVariable(name = "semes") String semes ) {
+				// List<Em> emsparsemestre = semestreRepository.findAll();
+				Semestre sem= new Semestre();
+				sem= semestreRepository.semById(semes);
+				List<Em> ems = emrepository.ListEmTrans(sem);
+				List<Etudiant> listEtudTran=etudiantRepository.listEtudiantparSem(sem);
+				String [] listEmailsEtud =new String[listEtudTran.size()];
+				for(int i=0;i<listEtudTran.size();i++) {
+					listEmailsEtud[i]=listEtudTran.get(i).getEmail();
+				}
+				String message=" ";
+				for(Em em:ems) {
+			
+				em.setLance(true);
+			em=emrepository.save(em);
+			message+=em.getCodeEm()+ " , ";
+				}
+				String [] to= {"20047@esp.mr"};
+				//String [] to= {"elycheikh.mohamed15@gmail.com"};
+				senderService.sendSimpleMessage(to, "Alerte 72h", "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+						+ " les éléments de module " + message+ " via le site de l'évaluation "
+						+ " https://eva-ens.myddns.me \n"
+						+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
+				
+
+
+				return "redirect:/Admin/Em/tableFront/trans/"+semes;
+			}
+			
+	
+	
+	
+	
+	
+	/*
+	//anule lancement tout dep
 	@RequestMapping(value = "/Admin/annulelancementtout/{codedep}")
 	private String annulelancementdetou(Model model,@PathVariable(name = "codedep") String codedep ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
@@ -830,6 +1087,7 @@ if(em.getDep()==null) {
 
 		return "redirect:/Admin/Em/IndexEM/Bilan/"+codedep;
 	}
+	//lance tout dep 
 	
 	@RequestMapping(value = "/Admin/lancetout/{codedep}")
 	private String lancementdetou(Model model,@PathVariable(name = "codedep") String codedep ) {
@@ -865,7 +1123,7 @@ if(em.getDep()==null) {
 	
 	
 	
-	
+	//annule lancement tout transversal
 	@RequestMapping(value = "/Admin/annulelancementtout/trans/{semes}")
 	private String annulelancementdetoutrans(Model model,@PathVariable(name = "semes") String semes ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
@@ -883,7 +1141,7 @@ if(em.getDep()==null) {
 
 		return "redirect:/Admin/Em/IndexEM/Bilan/trans/"+semes;
 	}
-	
+	///lancer tous Transversal
 	@RequestMapping(value = "/Admin/lancetout/trans/{semes}")
 	private String lancementdetoutrans(Model model,@PathVariable(name = "semes") String semes ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
@@ -915,7 +1173,7 @@ if(em.getDep()==null) {
 	}
 	
 	
-	
+	*/
 	
 	
 	
