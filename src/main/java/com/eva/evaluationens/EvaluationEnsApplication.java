@@ -37,7 +37,7 @@ import com.eva.evaluationens.entities.Reponse;
 import com.eva.evaluationens.entities.Semestre;
 
 @SpringBootApplication
-public class EvaluationEnsApplication implements CommandLineRunner {
+public class EvaluationEnsApplication  implements CommandLineRunner {
 	
 	@Autowired
 	private AppUserRepository appUserRepository;
@@ -150,7 +150,7 @@ public class EvaluationEnsApplication implements CommandLineRunner {
 		questionRepository.findAll().forEach(q -> {
 			System.out.println(q.toString());
 		});
-		System.out.println("###################");
+		
 		Categorie c= categRepository.FindcaById((long)1);
 		Collection<Question> li = c.getQuestion();
 		System.out.println(li);

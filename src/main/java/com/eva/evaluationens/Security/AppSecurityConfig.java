@@ -11,6 +11,7 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.WebSecurityConfigurer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -80,12 +81,19 @@ public class AppSecurityConfig extends WebSecurityConfigurerAdapter {
 		
 		http.authorizeRequests(). antMatchers("/Admin/**").hasAuthority("Admin");
 		http.authorizeRequests(). antMatchers("/Etudiant/**").hasAuthority("Etudiant").anyRequest().authenticated();
+			
 		
-	
 		
-		
+
 		
 	}
+	@Override
+	public void configure(WebSecurity web) throws Exception {
+		web.ignoring().antMatchers("/InitialiserURL/**");
+		web.ignoring().antMatchers("/InitialiserMP/**/**/");
+		web.ignoring().antMatchers("/Iniialiser");
+
+		}
 	/*
 	 * @Bean public PersistentTokenRepository persistentTokenRepository1() {
 	 * JdbcTokenRepositoryImpl db = new JdbcTokenRepositoryImpl();

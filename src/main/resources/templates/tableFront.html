@@ -191,12 +191,14 @@ $(".navbar-toggler").click(function(){
     	<thead>
     	 
     <tr>
-      <th style="width: 8%"><input type="text" class="form-control" placeholder="code"></th>
-      <th style="width: 20%"><input type="text" class="form-control" placeholder=titre></th>
-      <th style="width: 12%"></th>
-      <th style="width: 12%"></th>
-      <th style="width: 38%">Date & Temps de lancement</th>
-      <th style="width: 25%">Etudiants non évalué</th>
+      <th style="width: 1%"><input type="text" class="form-control" placeholder="code"></th>
+      <th style="width: 4%"><input type="text" class="form-control" placeholder=titre></th>
+      <th style="width: 13%"></th>
+      <th style="width: 13%"></th>
+      <th style="width: 43%">Date & Temps de lancement</th>
+      <th style="width: 2%">Etudiants non évalué</th>
+      <th style="width: 15%">Export Reponses ouvert</th>
+      
       
     </tr>
   </thead>
@@ -215,7 +217,7 @@ $(".navbar-toggler").click(function(){
           
     <td>
 						
-				<form th:action="@{'/Admin/Em/timeDate/'+${em.codeEm}}"  class="form-inline"  id="form" method="post" >
+				<form th:action="@{'/Admin/timeDate/'+${em.codeEm}}"  class="form-inline"  id="form" method="post" >
 									
 		<div class="form-group  mx-sm-1">
 			<input type="Date" class="form-control"  id="dateId" required th:name="date" placeholder="date">	
@@ -226,7 +228,7 @@ $(".navbar-toggler").click(function(){
 			<input type="time" class="form-control" id="timeId"  required th:name="time" placeholder="time" > 
 		</div>
 		
-			<button type="submit" 	class="form-control btn btn-primary rounded submit  mx-2">lancer </button>
+			<button type="submit" 	class="form-control btn btn-primary rounded submit  mx-2">Enre </button>
 							
 				</form>
 	</td>				
@@ -238,6 +240,13 @@ $(".navbar-toggler").click(function(){
 							Etudiants
 								
 						</button></a>
+						</td>
+		
+		<td>
+    	<a  th:href="@{'/Admin/downloadouvert/reponsesOuvert.xlsx/'+${em.codeEm}}">
+  		<button type="button"  class="btn btn-info">
+  		<i class="bi bi-arrow-bar-up"></i>
+		Reponses</button></a>
 						</td>
     
     </tr>
