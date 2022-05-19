@@ -446,7 +446,7 @@ public class EtudiantController {
 		model.addAttribute("titreEM", ElementModule.getTitreEM());
 		model.addAttribute("categ", listCateg);
 		
-		return "FormulaireQFrontEnd2";}
+		return "Formquestion";}
 		else {
 			boolean bug=false;
 			model.addAttribute("bug", bug);
