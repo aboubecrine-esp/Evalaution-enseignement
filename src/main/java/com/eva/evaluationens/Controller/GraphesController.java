@@ -1,5 +1,6 @@
 package com.eva.evaluationens.Controller;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -27,6 +28,7 @@ import com.eva.evaluationens.entities.Em;
 import com.eva.evaluationens.entities.Question;
 import com.eva.evaluationens.entities.Reponse;
 import com.eva.evaluationens.entities.Semestre;
+import com.eva.evaluationens.services.GrapheService;
 
 @Controller
 public class GraphesController {
@@ -48,10 +50,43 @@ public class GraphesController {
 	private CategorieRepository categorieRepository;
 	@Autowired
 	private SemestreRepository semestreRepository;
+	@Autowired
+	GrapheService grapheservice;
 	
 	
+	@GetMapping("/Admin/BilanquestionParEm/graphes/{Codedpt}")
+	public String graphe(Model model,@PathVariable(name = "Codedpt") String codedpt) throws IOException{
+		Map<String,Map<String,Float>> qualiteDepSemestre=new LinkedHashMap<String, Map<String,Float>>();
+		List<Semestre> semestres=new ArrayList<Semestre>();
+		semestres=semestreRepository.findAll();
+		List<Em> listEm = new ArrayList<Em>();
+		Departement dpt = dptR.dptByIdDep(codedpt) ;
+		boolean isSemestre1=false;
+		for(int i=0;i<semestres.size();i++) {
+			Map<String, Float> Score_em = new LinkedHashMap<String, Float>();
+			listEm=emRepository.ListEmParDepSemestre(dpt,semestres.get(i));
+			String codeSemestre=semestres.get(i).getCodeSemestre();
+			if(codeSemestre.equals("S1")) isSemestre1=true;
+			for(int index=0;index<listEm.size();index++) {
+		 		
+		 		Score_em.put(listEm.get(index).getCodeEm(),grapheservice.calculScoreEm(listEm.get(index)));
+		 		
+		 	     }
+			qualiteDepSemestre.put(codeSemestre, Score_em);
+		}
+		model.addAttribute("codeDpt", codedpt);
+		model.addAttribute("isSemestre1", isSemestre1);
+		int cont=1;
+		for(String sem:qualiteDepSemestre.keySet()) {	
+			model.addAttribute("sem"+cont, sem);
+			model.addAttribute("sem"+cont+"Keys",qualiteDepSemestre.get(sem).keySet());
+			model.addAttribute("sem"+cont+"Values",qualiteDepSemestre.get(sem).values());
+			cont++;
+		}
+		return "graphes";
+	}
 	
-	
+/*	
 @GetMapping("/Admin/BilanquestionParEm/graphes/{Codedpt}")
 public String graphe(Model model,@PathVariable(name = "Codedpt") String codedpt){
 	
@@ -76,8 +111,7 @@ public String graphe(Model model,@PathVariable(name = "Codedpt") String codedpt)
 	List<Question> qsts = questionRepository.findAll();
 	List<QuestionDto> listquestiondto = new ArrayList<QuestionDto>();
 	
-	/*model.addAttribute("codeem", codeem);
-	model.addAttribute("titreEM", ElementModule.getTitreEM());*/
+	
 	List<Reponse> listreponses = new ArrayList<Reponse>();
 	listreponses = reponseRepository.chercherReponseByEm(ElementModule);
 
@@ -181,7 +215,7 @@ public String graphe(Model model,@PathVariable(name = "Codedpt") String codedpt)
 	return "graphes";
 }
 
-
+*/
 
 @GetMapping("/Admin/BilanquestionParEm/histo/{semes}")
 public String histogrammeTrans(Model model,@PathVariable(name = "semes") String semes){

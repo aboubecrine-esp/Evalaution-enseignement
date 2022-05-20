@@ -171,19 +171,29 @@ $(".navbar-toggler").click(function(){
  <a class="nav-link" href="/Admin/bilan"><i class="fa fa-address-book"></i>Bilan</a>
  </li>
  <li class="nav-item">
- <a class="nav-link" href="javascript:void(0);"><i class="fas fa-chart-bar"></i>Statistiques</a>
+ <a class="nav-link" href="/Admin/statistique"><i class="fas fa-chart-bar"></i>Graphes</a>
+ </li>
+ <li class="nav-item ">
+ <a class="nav-link" href="/Admin/statistic"><i class="bi bi-percent"></i>Statistique</a>
  </li>
  <li class="nav-item active ">
- <a class="nav-link" href="/Admin/FrontEndTest/Etudiants"><i class="bi bi-people"></i></i>Etudiants</a>
+ <a class="nav-link" href="/Admin/FrontEndTest/Etudiants"><i class="bi bi-people"></i>Etudiants</a>
  </li>
  <li class="nav-item">
  <a class="nav-link" href="/Admin/testImport"><i class="bi bi-file-earmark-arrow-down"></i>Import</a>
  </li>
- <li class="nav-item">
- <a class="nav-link" href="javascript:void(0);"><i class="bi bi-person-circle"></i>compte</a>
- </li>
  </ul>
  </div>
+ <div class="btn-group" style="margin-top:2px;color:#5161ce;margin-right:10px">
+<button  style="color:#fff" type="button" class="btn  dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <i  class="bi bi-person-circle"></i><a >compte</a>
+  </button>
+ 	<div style="color:#fff" class="dropdown-menu dropdown-menu-right">
+      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/logout'}"><strong><i class="bi bi-box-arrow-right"></i>LogOut</strong></a>
+      	<div class="dropdown-divider"></div>
+      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/changePassAdmin'}"><strong>changer mot de passe</strong></a>
+    </div>
+</div>
 </nav>
 
 
@@ -199,26 +209,29 @@ $(".navbar-toggler").click(function(){
           <br>       
           
           <div class="row d-flex justify-content-between justify-content-center" style="margin-left: 10%!important; margin-right: 10%!important">
-      	  <div class="wow bounceInUp" data-aos="zoom-in" data-aos-delay="100">
-            <div class="box"  style="background: #e98e06; width:250px;"><i class="position-relative"> </i>
-            <div class="icon" style="background: #fff0da;"><i class="bi bi-person-plus-fill" style="color: #e98e06;"></i></div>
-              
-              <h5 class="title"><a href="">Nouveau Etudiant</a></h5>
-            </div>
-          </div>
+      	  
           <div class=""  data-aos="zoom-in" data-aos-delay="200">
             <div class="box" style="width:250px; ">
               <div class="icon" style="background: #fff0da;"><i class="bi bi-hourglass-split" style="color: #e98e06;"></i></div>
-              <h5 class="title"><a href="">Etudiant en retard</a></h5>
+              <h5 class="title"><a th:href="@{/Admin/EtudNonEvaluer}">Etudiants en retard</a></h5>
             </div>
           </div>
          
           <div class=""  data-aos="zoom-in" data-aos-delay="200">
-            <div class="box" style="width:250px; ">
+            <div class="box" style="background: #e98e06;width:250px; ">
               <div class="icon" style="background: #fff0da;"><i class="bi bi-key-fill" style="color: #e98e06;"></i></div>
-              <h5 class="title"><a href="">changer password</a></h5>
+              <h5 class="title"><a th:href="@{/Admin/ChangePasswordEtudiant}">changer password Etudiant</a></h5>
             </div>
           </div>
+          
+          <div class="wow bounceInUp" data-aos="zoom-in" data-aos-delay="100">
+            <div class="box"  style=" width:250px;"><i class="position-relative"> </i>
+            <div class="icon" style="background: #fff0da;"><i class="bi bi-person-plus-fill" style="color: #e98e06;"></i></div>
+              
+              <h5 class="title"><a th:href="@{/Admin/Etudiant/form}">Nouveau Etudiant</a></h5>
+            </div>
+          </div>
+          
          </div>
           
           

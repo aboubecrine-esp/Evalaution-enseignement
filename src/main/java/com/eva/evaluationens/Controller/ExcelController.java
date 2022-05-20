@@ -148,7 +148,6 @@ public class ExcelController {
 		
 			List<Reponse> listreponses = new ArrayList<Reponse>();
 			listreponses = reponseRepository.chercherReponseByEm(ElementModule);
-            for(Reponse reponse : listreponses) reponse.setRep(CryptageHelper.decrypteMSG(reponse.getRep()));
 			int nbrEleves = 1;
 			int nbrEleves2 =1;
 
@@ -317,7 +316,6 @@ public class ExcelController {
 	        response.setHeader("Content-Disposition", "attachment; filename=\"" + s + "Ouvert."+"xlsx"+"\"");
 	        List<Reponse> reps = reponseRepository.chercherReponseByEm(em.emByIdEm(codeem));
 	        List<Question> QuestionOuvert= new ArrayList<Question>();
-            for(Reponse reponse : reps) reponse.setRep(CryptageHelper.decrypteMSG(reponse.getRep()));
 
 	        QuestionOuvert.addAll(questionRepository.listquestionparCategorie((long) 7));
 	       
@@ -522,7 +520,6 @@ public class ExcelController {
 			codeem = ElementModule.getCodeEm();
 			
 			listreponses = reponseRepository.chercherReponseByEm(ElementModule);
-			for(Reponse rep:listreponses) rep.setRep(CryptageHelper.decrypteMSG(rep.getRep()));
 		
 			int nbrEleves = 1;
 			int nbrEleves2 =1;
@@ -686,7 +683,6 @@ public class ExcelController {
 			codeem = ElementModule.getCodeEm();
 			
 			listreponses = reponseRepository.chercherReponseByEm(ElementModule);
-			for(Reponse rep:listreponses) rep.setRep(CryptageHelper.decrypteMSG(rep.getRep()));
 
 			int nbrEleves = 1;
 			int nbrEleves2 =1;
