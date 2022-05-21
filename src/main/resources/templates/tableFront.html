@@ -185,55 +185,57 @@ $(".navbar-toggler").click(function(){
 		
 		
 	
-	
-		<div class="table-responsive-md ">
-  	<table class="table">
+	<div class="table-responsive "> 
+		
+  	<table class="table table-striped ">
     	<thead>
     	 
     <tr>
-      <th style="width: 1%"><input type="text" class="form-control" placeholder="code"></th>
-      <th style="width: 4%"><input type="text" class="form-control" placeholder=titre></th>
-      <th style="width: 13%"></th>
-      <th style="width: 13%"></th>
-      <th style="width: 43%">Date & Temps de lancement</th>
-      <th style="width: 2%">Etudiants non évalué</th>
-      <th style="width: 15%">Export Reponses ouvert</th>
-      
-      
+      <th ><input type="text" class="form-control" placeholder="code"></th>
+      <th  ><input type="text" class="form-control" placeholder=titre></th>
+      <th ></th>
+      <th ></th>
+      <th >Date</th>
+      <th >Temps</th>
+      <th >Enregistrer le date de lancement</th>
+      <th >Etudiants non évalué</th>
+      <th ><i class="bi bi-arrow-bar-up"></i>Export Reponses ouverts</th>
+     
     </tr>
   </thead>
   <tbody>
     <tr th:each=em:${listeEM}> 
-      <td th:text=${em.codeEm}> </td>
-      <td th:text=${em.titreEM}></td>
+      <td class="col-auto" th:text=${em.codeEm}> </td>
+      <td class="col-auto" th:text=${em.titreEM}></td>
      
      
-     <td ><a th:href="@{'/Admin/BilanquestionParEm/Radar/'+${em.codeEm}}"><button class="btn btn-info"><i  class="fa fa-pie-chart" aria-hidden="true"></i>| Radar</button></a></td>
+     <td class="col-md-3" ><a th:href="@{'/Admin/BilanquestionParEm/Radar/'+${em.codeEm}}"><button class="btn btn-info"><i  class="fa fa-pie-chart" aria-hidden="true"></i>| Radar</button></a></td>
         
     	
-     <td th:if="${em.lance==false}"><a th:href="@{'/Admin/Em/lanceNew/'+${em.codeEm}}"><button class="btn btn-success"><i class="fa fa-play-circle" aria-hidden="true"></i>| Lancer</button></a></td>
+     <td class="col-auto" th:if="${em.lance==false}"><a th:href="@{'/Admin/Em/lanceNew/'+${em.codeEm}}"><button class="btn btn-success"><i class="fa fa-play-circle" aria-hidden="true"></i>| Lancer</button></a></td>
      
-     <td th:if="${em.lance==true}"><a th:href="@{'/Admin/Em/annulelancementNew/'+${em.codeEm}}"><button class="btn btn-danger"><i class="fa fa-ban" aria-hidden="true"></i>| Anuller</button></a></td>
+     <td class="col-auto"  th:if="${em.lance==true}"><a th:href="@{'/Admin/Em/annulelancementNew/'+${em.codeEm}}"><button class="btn btn-danger"><i class="fa fa-ban" aria-hidden="true"></i>| Anuller</button></a></td>
           
-    <td>
+    
 						
 				<form th:action="@{'/Admin/timeDate/'+${em.codeEm}}"  class="form-inline"  id="form" method="post" >
-									
+		<td class="col-auto">							
 		<div class="form-group  mx-sm-1">
 			<input type="Date" class="form-control"  id="dateId" required th:name="date" placeholder="date">	
 		</div>
-		
-		
+		</td >
+		<td class="col-auto">
 		<div class="form-group  mx-sm-1">
 			<input type="time" class="form-control" id="timeId"  required th:name="time" placeholder="time" > 
 		</div>
-		
-			<button type="submit" 	class="form-control btn btn-primary rounded submit  mx-2">Enre </button>
-							
+		</td>
+		<td class="col-auto">
+			<button type="submit" 	class="form-control btn btn-primary rounded submit  mx-2">Enregistrer </button>
+		</td>					
 				</form>
-	</td>				
+					
 			
-    	<td>
+    	<td class="col-auto">
     	<a  style="color:#ffffff;"
 								th:href="@{'/Admin/EtudiantsNonEvaluer/'+${em.codeEm}}">
     	<button type="button" class="btn btn-info">
@@ -242,18 +244,19 @@ $(".navbar-toggler").click(function(){
 						</button></a>
 						</td>
 		
-		<td>
+		<td class="col-auto">
     	<a  th:href="@{'/Admin/downloadouvert/reponsesOuvert.xlsx/'+${em.codeEm}}">
   		<button type="button"  class="btn btn-info">
   		<i class="bi bi-arrow-bar-up"></i>
 		Reponses</button></a>
 						</td>
+						
     
     </tr>
   	</table>
-	</div>
-	</div>
 	
+	
+	</div>
 	
 
 
