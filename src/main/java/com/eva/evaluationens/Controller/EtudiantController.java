@@ -213,10 +213,19 @@ public class EtudiantController {
 	@RequestMapping(value = "/Admin")
 	private String Home(Model model/*, @Param(value = "dpts") List<Departement> dpts*/) {
 		List<Departement> dpts= departementRepository.findAll();
-		List<Semestre> semes= semestreRepository.findAll();
+		//List<Semestre> semes= semestreRepository.findAll();
 		model.addAttribute("dpts", dpts);
-		model.addAttribute("semes", semes);
-		return "home";
+		//model.addAttribute("semes", semes);
+		
+		List<Semestre> semestres=new ArrayList<Semestre>();
+		List<String> sem=new ArrayList<String>();
+		semestres=semestreRepository.findAll();
+		for(int i=0;i<semestres.size();i++) {
+			sem.add(semestres.get(i).getCodeSemestre());
+		}
+		//System.out.println(sem);
+		model.addAttribute("semestres", sem);
+		return "bilan";
 	}
 
 
@@ -453,7 +462,7 @@ public class EtudiantController {
 		model.addAttribute("titreEM", ElementModule.getTitreEM());
 		model.addAttribute("categ", listCateg);
 		
-		return "FormulaireQFrontEnd2";}
+		return "Formquestion";}
 		else {
 			boolean bug=false;
 			model.addAttribute("bug", bug);
@@ -629,6 +638,7 @@ public class EtudiantController {
 			for(int i=0;i<semestres.size();i++) {
 				sem.add(semestres.get(i).getCodeSemestre());
 			}
+			//System.out.println(sem);
 			model.addAttribute("semestres", sem);
 			
 			return "bilan";
@@ -749,7 +759,7 @@ public class EtudiantController {
 		
 		@PostMapping("/InitialiserURL")
 		private String initialiserURL(@RequestParam(value = "email", required = true) String email,Model model){
-		    String DN="localhost:8093";
+		    String DN="https://eva-ens.myddns.me";
 			String passId=AppUser.getRandomString();
 			appUserRepository.generatePasswordUserId(email, passId);
 			passId=appUserRepository.findByEmail(email).getUserPasswordId();

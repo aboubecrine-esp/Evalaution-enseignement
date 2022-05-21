@@ -26,7 +26,7 @@ public class Em implements Serializable {
 	@ManyToOne(cascade = CascadeType.ALL)
 	@JoinColumn( name="cedeSemestre" )
 	private Semestre semestre;
-	private boolean lance=true;
+	private boolean lance=false;
 	@DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
 	private Date date;
 	private Float score;
@@ -56,11 +56,11 @@ public class Em implements Serializable {
 		super();
 	}
 
-	public Em(String codeEm, String titreEM, /* String pole, */ Departement dep, Semestre semestre) {
+	public Em(String codeEm, String titreEM, Departement dep, Semestre semestre) {
 		super();
 		this.codeEm = codeEm;
 		this.titreEM = titreEM;
-		Dep = dep;
+		this.Dep = dep;
 		this.semestre = semestre;
 	}
 
