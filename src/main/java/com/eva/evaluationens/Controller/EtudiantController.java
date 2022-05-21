@@ -216,7 +216,7 @@ public class EtudiantController {
 		List<Semestre> semes= semestreRepository.findAll();
 		model.addAttribute("dpts", dpts);
 		model.addAttribute("semes", semes);
-		return "home";
+		return "testFrontEnd";
 	}
 
 
@@ -242,7 +242,7 @@ public class EtudiantController {
 		AppUser user=appUserRepository.findByEmail(email);
 		if(!user.isStatus()) {
 			
-		return "redirect:changePass";
+		return "redirect:changePassFirst";
 		}
 		
 		
@@ -400,7 +400,7 @@ public class EtudiantController {
 
 		String Message = " ";
 		if (listem.isEmpty() && listemtra.isEmpty()) {
-			 Message = "Merci vous avez evaluez touts les Elements module .";
+			 Message = "Merci vous avez evaluez touts les Elements de modules .";
 
 		}
 		model.addAttribute("Message",Message);
@@ -565,6 +565,16 @@ public class EtudiantController {
 
 		
 		return "passwordreset";
+		}
+	
+	@GetMapping("/changePassFirst")
+	public String resetPasswordfirst(final Model model,Principal principal) {
+		
+		
+		model.addAttribute("passwordUpdate",new PasswordUpdate());
+
+		
+		return "resetpasswordfirst";
 		}
 	
 	
@@ -749,7 +759,7 @@ public class EtudiantController {
 		
 		@PostMapping("/InitialiserURL")
 		private String initialiserURL(@RequestParam(value = "email", required = true) String email,Model model){
-		    String DN="localhost:8093";
+		    String DN="https://eva-ens.myddns.me/";
 			String passId=AppUser.getRandomString();
 			appUserRepository.generatePasswordUserId(email, passId);
 			passId=appUserRepository.findByEmail(email).getUserPasswordId();
