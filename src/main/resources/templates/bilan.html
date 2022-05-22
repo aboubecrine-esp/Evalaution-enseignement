@@ -74,7 +74,7 @@ i{margin-right:10px}
 }
 .icon i {
   font-size: 36px;
-  line-height: 0;
+  line-height: 0;	
 }
 .title {
   font-weight: 700;
@@ -156,7 +156,7 @@ $(".navbar-toggler").click(function(){
 </head>
 <body>
 	<nav class="navbar navbar-expand-lg navbar-mainbg">
- <a class="navbar-brand navbar-logo" ><strong>Évaluation Des Enseignements</strong></a>
+ <a class="navbar-brand navbar-logo" > <img src="/images/logoesp2.png" alt="Logo" style="width:32px ;"><strong>  Évaluation Des Enseignements</strong>   </a>
  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
  <i class="fa fa-bars text-white"></i>
  </button>
@@ -170,7 +170,10 @@ $(".navbar-toggler").click(function(){
  <a class="nav-link" href="/Admin/bilan"><i class="fa fa-address-book"></i>Bilan</a>
  </li>
  <li class="nav-item">
- <a class="nav-link" href="/Admin/statistique"><i class="fas fa-chart-bar"></i>Statistiques</a>
+ <a class="nav-link" href="/Admin/statistique"><i class="fas fa-chart-bar"></i>Graphes</a>
+ </li>
+ <li class="nav-item ">
+ <a class="nav-link" href="/Admin/statistic"><i class="bi bi-percent"></i>Statistique</a>
  </li>
  <li class="nav-item">
  <a class="nav-link" href="/Admin/FrontEndTest/Etudiants"><i class="bi bi-people"></i></i>Etudiants</a>
@@ -180,18 +183,17 @@ $(".navbar-toggler").click(function(){
  </li>
  </ul>
  </div>
- <ul>
- <li class="nav-item dropdown">
-<button type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    test1
+ 
+<div class="btn-group" style="margin-top:2px;color:#5161ce;margin-right:10px">
+<button  style="color:#fff" type="button" class="btn  dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <i  class="bi bi-person-circle"></i><a >compte</a>
   </button>
- 	<div class="dropdown-menu dropdown-menu-right">
-      	<a class="dropdown-item" href="#">changer mot de passe</a>
+ 	<div style="color:#fff" class="dropdown-menu dropdown-menu-right">
+      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/logout'}"><strong><i class="bi bi-box-arrow-right"></i>LogOut</strong></a>
       	<div class="dropdown-divider"></div>
-      	<a class="dropdown-item" href="#">Log out</a>
+      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/changePassAdmin'}"><strong>changer mot de passe</strong></a>
     </div>
- </li>
- </ul>
+</div> 
 </nav>
 
 
@@ -205,23 +207,20 @@ $(".navbar-toggler").click(function(){
           <h3 style="text-align: center;"><strong>Bilan Transversal</strong> </h3>
           <br><br>       
           <div class="row g-5  ">
+          
       	  <div th:each=sem:${semestres} class="col-md-6 col-lg-6 wow bounceInUp" data-aos="zoom-in" data-aos-delay="100">
+            <a th:href="@{'/Admin/Em/tableFront/trans/'+${sem}}">
             <div class="box">
               <div class="icon" style="background: #fceef3;"><i  class="fa fa-solid fa-circle-t"></i></div>
-              <h5 class="title"><a href="/Admin/Em/tableFront/trans/S2">S2</a></h5>
+              <h5 th:text=${sem} class="title"></h5>
+              
             </div>
-          </div>
-          <div class="col-md-6 col-lg-6s  "  data-aos="zoom-in" data-aos-delay="200">
-            <div class="box">
-              <div class="icon" style="background: #fff0da;"><i  style="color: #e98e06;"></i></div>
-              <h5 class="title"><a href="/Admin/Em/tableFront/trans/S4">S4</a></h5>
-
-              <a href=""><h5 class="title" th:text=${sem}></h5></a>
-            </div>
-          </div>
+            </a>
+          
           
           </div>
-          
+         
+    		</div>
     </div>
     <div class="col-md-1 " ></div>
     
@@ -231,47 +230,57 @@ $(".navbar-toggler").click(function(){
           <br><br>
     	<div class="row ">
       	  <div class="col-md-6 col-lg-4 wow bounceInUp" data-aos="zoom-in" data-aos-delay="100">
+      	  <a href="/Admin/Em/tableFront/GC-HE">
             <div class="box">
               <div class="icon" style="background: #fceef3;"><i class="bi bi-building" style="color: #ff689b;"></i></div>
-              <h5 class="title"><a href="/Admin/Em/tableFront/GC-HE">GC-HE</a></h5>
+              <h5 class="title">GC-HE</h5>
             </div>
+            </a>
           </div>
           <div class="col-md-6 col-lg-4  " data-aos="zoom-in" data-aos-delay="200">
+          <a href="/Admin/Em/tableFront/GE">
             <div class="box">
               <div class="icon" style="background: #fff0da;"><i class="bi bi-cpu" style="color: #e98e06;"></i></div>
-              <h5 class="title"><a href="/Admin/Em/tableFront/GE">GE</a></h5>
+              <h5 class="title">GE</h5>
             </div>
+           </a>
           </div>
           <div class="col-md-6 col-lg-4 " data-aos="zoom-in" data-aos-delay="300">
+            <a href="/Admin/Em/tableFront/GM">
             <div class="box">
              <div class="icon" style="background: #ecebff;"><i class="bi bi-gear" style="color: #8660fe;"></i></div>
-              <h5 class="title"><a href="/Admin/Em/tableFront/GM">GM</a></h5>
+              <h5 class="title">GM</h5> 
             </div>
+            </a>
           </div>
         </div>  
           <br><br>
         <div class="row g-5">
-        <a href="/Admin/Em/IndexEM/Bilan/IRT">
+        
           <div class="col-md-6 col-lg-4 wow " data-aos="zoom-in" data-aos-delay="100">
-          
+          	<a href="/Admin/Em/tableFront/IRT">
             <div class="box">
               <div class="icon" style="background: #eafde7;"><i class="bi bi-code-slash" style="color:#41cf2e;"></i></div>
-              <h5 class="title"><a href="/Admin/Em/tableFront/IRT">IRT</a></h5>
+              <h5 class="title">IRT</h5>
             </div>
-         
+         	</a>
           </div>
-          </a>
+          
           <div class="col-md-6 col-lg-4 " data-aos="zoom-in" data-aos-delay="200">
+          <a href="/Admin/Em/tableFront/MPG">
             <div class="box">
               <div class="icon" style="background: #e1eeff;"><i class="bi bi-gem" style="color: #2282ff;"></i></div>
-              <h5 class="title"><a href="/Admin/Em/tableFront/MPG">MPG</a></h5>
+              <h5 class="title">MPG</h5>
             </div>
+           </a>
           </div>
           <div class="col-md-6 col-lg-4 " data-aos="zoom-in" data-aos-delay="300">
+            <a href="/Admin/Em/tableFront/SID">
             <div class="box">
               <div class="icon" style="background: #e6fdfc;"><i class="bi bi-bar-chart" style="color: #3fcdc7;"></i></div>
-              <h5 class="title"><a href="/Admin/Em/tableFront/SID">SID</a></h5>
+              <h5 class="title">SID</h5>
             </div>
+            </a>
           </div>
         </div>
          

@@ -65,7 +65,6 @@ public class QuestionController {
 		model.addAttribute("titreEM", ElementModule.getTitreEM());
 		List<Reponse> listreponses = new ArrayList<Reponse>();
 		listreponses = reponseRepository.chercherReponseByEm(ElementModule);
-		for(Reponse rep:listreponses) rep.setRep(CryptageHelper.decrypteMSG(rep.getRep()));
 
 		int nbrEleves = 1;
 		int nbrEleves2 =1;
@@ -189,7 +188,6 @@ public class QuestionController {
 		model.addAttribute("titreEM", ElementModule.getTitreEM());
 		List<Reponse> listreponses = new ArrayList<Reponse>();
 		listreponses = reponseRepository.chercherReponseByEm(ElementModule);
-		for(Reponse rep:listreponses) rep.setRep(CryptageHelper.decrypteMSG(rep.getRep()));
 
 		String oui ="oui";
 		for (Reponse r : listreponses) {

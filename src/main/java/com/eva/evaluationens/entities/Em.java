@@ -108,6 +108,14 @@ public class Em implements Serializable {
 
 	
 	  @Override public String toString() { return "" + codeEm ; }
+
+	public Date getDate() {
+		return date;
+	}
+
+	public void setDate(Date date) {
+		this.date = date;
+	}
 	 
 	
 }

@@ -61,10 +61,12 @@ public class EmController {
 	public String tableFrontDep(Model model,@PathVariable(name = "codedpt") String codedpt) {	
 		Departement dpt=new Departement();
 		dpt=dptRepository.dptByIdDep(codedpt);
+		String titre=dpt.getTitreDpt();
 		List<Em> ems = emRepository.ListEmDpt(dpt);
-		System.out.println(ems);
+
 		model.addAttribute("listeEM", ems);
 		model.addAttribute("codedep",codedpt);
+		model.addAttribute("titreDep",titre);
 		boolean pole=false;
 		model.addAttribute("pole", pole);
 
@@ -187,7 +189,12 @@ public class EmController {
 			return  "redirect:/Admin/Em/IndexEM/Bilan/IRT";
 				
 		}
-	
+		
+		
+		
+		
+		
+		
 	@RequestMapping(value = "/Index")
 	private String Index(Model model) {
 		List<Em> ems = emRepository.findAll();
