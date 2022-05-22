@@ -880,48 +880,84 @@ public class EtudiantController {
 	// ##############################################################################//
 		//   SHCEDULING  TASKS CONFIGURATION //
 		private TaskScheduler scheduler;
-
-		Runnable reglerLancement = new Runnable(){
-			@Override
-		    public void run() {
-		        lancement(modellLancement, codeemLancement);
-	    
-		    }
-		};
-
-		
-		Runnable reglerArréterLancement = new Runnable(){
-			@Override
-		    public void run() {
-		        annulelancement(modellAnnulerLancement, codeemAnnulerLancement);
-	    
-		    }
-		};
-		
-		
+	
 		@Async
-		public void executeReglalgeLancement(Date date) {
+		public void executeReglalgeLancement(Date date,String codeem,Model model) {
 		    ScheduledExecutorService localExecutor = Executors.newSingleThreadScheduledExecutor();
 		    scheduler = new ConcurrentTaskScheduler(localExecutor);
-	        System.out.println( "reglage  lancement de L'EM :"+codeemLancement + " | Date = "+date);
-
+	        System.out.println( "reglage  lancement de L'EM :"+codeem + " | Date = "+date);
+	    	Runnable reglerLancement = new Runnable(){
+				@Override
+			    public void run() {
+			        lancement(model, codeem);
+		    
+			    }
+			};
 		    scheduler.schedule(reglerLancement, date); 
 		    
 		}
 		
 		@Async
-		public void executeReglalgeAnnulerLancement(Date date) {
+		public void executeReglalgeAnnulerLancement(Date date,String codeem,Model model) {
 		    ScheduledExecutorService localExecutor = Executors.newSingleThreadScheduledExecutor();
 		    scheduler = new ConcurrentTaskScheduler(localExecutor);
+		    Runnable reglerArréterLancement = new Runnable(){
+				@Override
+			    public void run() {
+			        System.out.println( "annuler lancement de L'EM :"+codeem);
 
+			        annulelancement(model, codeem);
+		    
+			    }
+			};
 		    scheduler.schedule(reglerArréterLancement, date); 
 		    
 		}
+		
+		@Async
+		public void executePayAttention(Date date,String codeem) {
+		    ScheduledExecutorService localExecutor = Executors.newSingleThreadScheduledExecutor();
+		    scheduler = new ConcurrentTaskScheduler(localExecutor);
+		    Runnable payAttention = new Runnable(){
+				@Override
+			    public void run() {
+			        System.out.println( "send message - 24h :"+codeem);
+			        Em em=new Em();
+					em=emrepository.emByIdEm(codeem);
+					List<Etudiant> listEtudParEm;
+					String [] to= {"20047@esp.mr"};
+					String[] listEmailsEtu;
+				    if(em.getDep()==null) {
+						listEtudParEm = etudiantRepository.listEtudiantparEmTra(codeem);
+						listEmailsEtu = new String[listEtudParEm.size()];
+						for(int i=0;i<listEtudParEm.size();i++) {
+							listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
+						}
+						senderService.sendSimpleMessage(to, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
+								+codeem
+								+ "\nMerci pour ceux qui ont déjà évalué.");
+					}
+				    else {
+					listEtudParEm = etudiantRepository.listEtudiantparEmSpecia(codeem);
+					listEmailsEtu = new String[listEtudParEm.size()];
+					for(int i=0;i<listEtudParEm.size();i++) {
+						listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
+					}
+					senderService.sendSimpleMessage(to, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
+							+codeem
+							+ "\nMerci pour ceux qui ont déjà évalué.");
+					
+				    }
+					
+		    
+			    }
+			};
+		    scheduler.schedule(payAttention, date); 
+		    
+		}
+		
 		//##############################################################################//
-		private String codeemLancement ;
-		private Model modellLancement ;
-		private String codeemAnnulerLancement ;
-		private Model modellAnnulerLancement ;
+		
 
 		// end configuration //
 
@@ -934,10 +970,8 @@ public class EtudiantController {
 		//codeemScheduler = codeem;
 		//modell = model;
 		Em em=emrepository.FindById(codeem);
-		codeemLancement = codeem;
-		modellLancement = model;
-		
-
+	
+	
 		String  hh=time.split(":",2)[0];
 		String  mm=time.split(":",2)[1];
 		
@@ -948,7 +982,7 @@ public class EtudiantController {
 		emrepository.save(em);
 		//executeTaskT(date);
 
-		executeReglalgeLancement(date);
+		executeReglalgeLancement(date,codeem,model);
 
 	
 		if(em.getDep()==null) {
@@ -1123,10 +1157,9 @@ String noneva;
 	@RequestMapping(value = "/Admin/lance/{codeem}")
 	private String lancement(Model model,@PathVariable(name = "codeem") String codeem ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
-		codeemAnnulerLancement = codeem;
-		modellAnnulerLancement = model;
+	
        
-	       
+	    
 		Em em=new Em();
 		em=emrepository.emByIdEm(codeem);
 		em.setLance(true);
@@ -1168,11 +1201,18 @@ String noneva;
 	    		      .toInstant());
 		    Calendar calendar = Calendar.getInstance();
 		    calendar.setTime(date);
-		    calendar.add(Calendar.HOUR_OF_DAY, 72);
-		    date=calendar.getTime();
-
-		    executeReglalgeAnnulerLancement(date)	;
+		    calendar.add(Calendar.HOUR_OF_DAY,48 ); 
 		    
+		    //send msg -24h  **********************
+		    
+		    executePayAttention(calendar.getTime(),codeem);
+		    
+	
+		    calendar.add(Calendar.HOUR_OF_DAY,24 ); 
+		    date=calendar.getTime();
+		    // anule lancement 72 h
+		    executeReglalgeAnnulerLancement(date,codeem,model)	;
+		    System.out.println("reglage annuler lancement du :"+codeem +"| "+date);
 		////////////////////////////////////////////////////////////////////////////////////////////////////////
 		
 		
