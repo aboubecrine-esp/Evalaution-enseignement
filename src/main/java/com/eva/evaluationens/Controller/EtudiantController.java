@@ -872,7 +872,7 @@ public class EtudiantController {
 		Runnable reglerArréterLancement = new Runnable(){
 			@Override
 		    public void run() {
-		        System.out.println( "lancement de L'EM :"+codeemAnnulerLancement);
+		        System.out.println( "annuler lancement de L'EM :"+codeemAnnulerLancement);
 		        annulelancement(modellAnnulerLancement, codeemAnnulerLancement);
 	    
 		    }
@@ -1131,11 +1131,11 @@ String noneva;
 	    		      .toInstant());
 		    Calendar calendar = Calendar.getInstance();
 		    calendar.setTime(date);
-		    calendar.add(Calendar.HOUR_OF_DAY, 72);
+		    calendar.add(Calendar.HOUR_OF_DAY,72 );
 		    date=calendar.getTime();
 
 		    executeReglalgeAnnulerLancement(date)	;
-		    
+		    System.out.println("reglage annuler lancement du :"+codeem +"| "+date);
 		////////////////////////////////////////////////////////////////////////////////////////////////////////
 		
 		
