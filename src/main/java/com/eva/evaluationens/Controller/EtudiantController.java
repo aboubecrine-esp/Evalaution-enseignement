@@ -1,6 +1,9 @@
 package com.eva.evaluationens.Controller;
 
 
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.io.IOException;
 import java.security.Principal;
 import java.time.LocalDateTime;
@@ -226,6 +229,7 @@ public class EtudiantController {
 		//System.out.println(sem);
 		model.addAttribute("semestres", sem);
 		return "bilan";
+
 	}
 
 
@@ -251,7 +255,7 @@ public class EtudiantController {
 		AppUser user=appUserRepository.findByEmail(email);
 		if(!user.isStatus()) {
 			
-		return "redirect:changePass";
+		return "redirect:changePassFirst";
 		}
 		
 		
@@ -409,7 +413,7 @@ public class EtudiantController {
 
 		String Message = " ";
 		if (listem.isEmpty() && listemtra.isEmpty()) {
-			 Message = "Merci vous avez evaluez touts les Elements module .";
+			 Message = "Merci vous avez evaluez touts les Elements de modules .";
 
 		}
 		model.addAttribute("Message",Message);
@@ -574,6 +578,16 @@ public class EtudiantController {
 
 		
 		return "passwordreset";
+		}
+	
+	@GetMapping("/changePassFirst")
+	public String resetPasswordfirst(final Model model,Principal principal) {
+		
+		
+		model.addAttribute("passwordUpdate",new PasswordUpdate());
+
+		
+		return "resetpasswordfirst";
 		}
 	
 	
@@ -759,7 +773,9 @@ public class EtudiantController {
 		
 		@PostMapping("/InitialiserURL")
 		private String initialiserURL(@RequestParam(value = "email", required = true) String email,Model model){
+
 		    String DN="https://eva-ens.myddns.me";
+
 			String passId=AppUser.getRandomString();
 			appUserRepository.generatePasswordUserId(email, passId);
 			passId=appUserRepository.findByEmail(email).getUserPasswordId();
@@ -912,7 +928,7 @@ public class EtudiantController {
 	//lancement(Model model,@PathVariable(name = "codeem") String codeem )
 
 	@PostMapping("/Admin/timeDate/{codeem}") // @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date date
-	private String timeDateForm(@RequestParam(value = "date", required = true) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date date,@RequestParam(value = "time", required = true) String time,Model model,@PathVariable(name = "codeem") String codeem ) {
+	private String timeDateForm(@RequestParam(value = "date", required = true) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date date,@RequestParam(value = "time", required = true) String time,Model model,@PathVariable(name = "codeem") String codeem ) throws ParseException {
        
 
 		//codeemScheduler = codeem;
@@ -926,9 +942,10 @@ public class EtudiantController {
 		String  mm=time.split(":",2)[1];
 		
 		date.setHours(Integer.parseInt(hh));
-		date.setMinutes(Integer.parseInt(mm));
-
+		date.setMinutes(Integer.parseInt(mm));	 
+        
 		em.setDate(date);
+		emrepository.save(em);
 		//executeTaskT(date);
 
 		executeReglalgeLancement(date);

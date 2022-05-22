@@ -92,7 +92,6 @@ public class EmController {
 	private String lancement(Model model,@PathVariable(name = "codeem") String codeem ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
 		
-	    Date date;
 		Em em=new Em();
 		em=emRepository.emByIdEm(codeem);
 		em.setLance(true);

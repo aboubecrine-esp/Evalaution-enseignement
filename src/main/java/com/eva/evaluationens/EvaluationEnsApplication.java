@@ -211,9 +211,10 @@ public class EvaluationEnsApplication  implements CommandLineRunner {
 		dptRepository.findAll().forEach(d -> {
 			System.out.println(d.toString());
 		});
+		
 		/*Em em1=new Em("IRT331", "JAVA/JEE", null, d1, s3);
 		
-
+		
 		emrepository.save(new Em("IRT31", "Développement  JEE", d1, s3));
 		emrepository.save(new Em("IRT32", "Intelligence artificielle", d1, s3));
 		emrepository.save(new Em("IRT33", "Théorie des langages et compilation	", null, d1, s3));

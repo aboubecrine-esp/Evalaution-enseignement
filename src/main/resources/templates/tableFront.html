@@ -198,6 +198,7 @@ $(".navbar-toggler").click(function(){
       <th >Date</th>
       <th >Temps</th>
       <th >Enregistrer le date de lancement</th>
+      <th>Date Lancement</th>
       <th >Etudiants non évalué</th>
       <th ><i class="bi bi-arrow-bar-up"></i>Export Reponses ouverts</th>
      
@@ -233,8 +234,14 @@ $(".navbar-toggler").click(function(){
 			<button type="submit" 	class="form-control btn btn-primary rounded submit  mx-2">Enregistrer </button>
 		</td>					
 				</form>
+				
 					
-			
+		<td th:text=${em.date} class="col-auto">
+		    
+		</td>
+		
+		
+		
     	<td class="col-auto">
     	<a  style="color:#ffffff;"
 								th:href="@{'/Admin/EtudiantsNonEvaluer/'+${em.codeEm}}">
