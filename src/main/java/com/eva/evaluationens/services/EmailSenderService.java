@@ -23,7 +23,7 @@ public class EmailSenderService {
         message.setSubject(subject); 
         message.setText(text);
         
-        emailSender.send(message);
+       // emailSender.send(message);
         System.out.println("message transfert avec succes");
 }
 }

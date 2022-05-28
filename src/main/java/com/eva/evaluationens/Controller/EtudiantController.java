@@ -24,6 +24,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.stream.Stream;
 
 import javax.servlet.http.HttpServletResponse;
@@ -877,10 +878,11 @@ public class EtudiantController {
 	}
 	
 	
-	// ##############################################################################//
+	// ####################################################[-_-] Minu [-_-] ####################################################//
 		//   SHCEDULING  TASKS CONFIGURATION //
 		private TaskScheduler scheduler;
-	
+		private static Map<String,Map<String,ScheduledFuture<?>>> emsThreadMap =new HashMap<String,Map<String,ScheduledFuture<?>>>();
+        // exemple [-_-]  { IRT21 : { "lance" :le thread du lancement lundi 8 Am ,"annuleLance" : le thread d'annule lancement jeudi 8 Am } , IRT31 : { "lance" :le thread du lancement mardi 9 pm ,"annuleLance" : le thread d'annule lancement vendredi 9 pm }}
 		@Async
 		public void executeReglalgeLancement(Date date,String codeem,Model model) {
 		    ScheduledExecutorService localExecutor = Executors.newSingleThreadScheduledExecutor();
@@ -893,8 +895,18 @@ public class EtudiantController {
 		    
 			    }
 			};
-		    scheduler.schedule(reglerLancement, date); 
-		    
+			ScheduledFuture<?> task= scheduler.schedule(reglerLancement, date); 
+		    //for killing use task.cancel(true);
+			if(emsThreadMap.containsKey(codeem)) {
+                if(emsThreadMap.get(codeem).containsKey("lance")) emsThreadMap.get(codeem).get("lance").cancel(true);
+				emsThreadMap.get(codeem).put("lance", task);
+				
+			}
+			else {
+		    emsThreadMap.put(codeem, new HashMap<String,ScheduledFuture<?>>());
+			emsThreadMap.get(codeem).put("lance", task);
+			}
+	
 		}
 		
 		@Async
@@ -910,8 +922,18 @@ public class EtudiantController {
 		    
 			    }
 			};
-		    scheduler.schedule(reglerArréterLancement, date); 
-		    
+		    ScheduledFuture<?> task= scheduler.schedule(reglerArréterLancement, date); 
+			//for killing use task.cancel(true);
+		  //for killing use task.cancel(true);
+			if(emsThreadMap.containsKey(codeem)) {
+                if(emsThreadMap.get(codeem).containsKey("annuleLance")) emsThreadMap.get(codeem).get("annuleLance").cancel(true);
+				emsThreadMap.get(codeem).put("annuleLance", task);
+				
+			}
+			else {
+		    emsThreadMap.put(codeem, new HashMap<String,ScheduledFuture<?>>());
+			emsThreadMap.get(codeem).put("annuleLance", task);
+			}
 		}
 		
 		@Async
@@ -1251,7 +1273,68 @@ String noneva;
 	
 	
 	
+	///////////////////// annuler le lancement automatique ////////////////////////////////////
 	
+	
+
+	@RequestMapping(value = "/annulelancementAuto/{codeem}")
+	private String annulelancementAuto(Model model,@PathVariable(name = "codeem") String codeem) {
+		// List<Em> emsparsemestre = semestreRepository.findAll();
+	
+		// kill the tasks //
+		if(emsThreadMap.containsKey(codeem)) {
+			if(emsThreadMap.get(codeem).containsKey("lance")) 
+				emsThreadMap.get(codeem).get("lance").cancel(true);
+			if(emsThreadMap.get(codeem).containsKey("annuleLance")) 
+				emsThreadMap.get(codeem).get("annuleLance").cancel(true);
+			emsThreadMap.remove(codeem);
+		    System.out.println("La reglage du lacement et annuleLancement de l'EM " + codeem + "a été annuler ");
+		}
+		
+
+		 Em em=new Em();
+		 em=emrepository.emByIdEm(codeem);
+		
+		//model.addAttribute("EM", em);
+		//model.addAttribute("codeEm", codeEm);
+    if(em.getDep()==null) {
+	return "redirect:/Admin/Em/tableFront/trans/"+em.getSemestre().getCodeSemestre();
+    }
+    return "redirect:/Admin/Em/tableFront/"+em.getDep().getCodedpt();
+	}
+	
+	//anule lancementAuto de  tout les ems d'un tel dep 
+	@RequestMapping(value = "/Admin/annulelancementtoutAuto/{codedep}")
+	private String annulelancementdetouAuto(Model model,@PathVariable(name = "codedep") String codedep ) {
+		// List<Em> emsparsemestre = semestreRepository.findAll();
+		Departement dep=new Departement();
+		dep=departementRepository.dptByIdDep(codedep);
+		List<Em> ems = emrepository.ListEmDpt(dep);
+		for(Em em:ems) {
+	        String codeem = em.getCodeEm();
+	     // kill the tasks //
+			if(emsThreadMap.containsKey(codeem)) {
+				if(emsThreadMap.get(codeem).containsKey("lance")) 
+					emsThreadMap.get(codeem).get("lance").cancel(true);
+				if(emsThreadMap.get(codeem).containsKey("annuleLance")) 
+					emsThreadMap.get(codeem).get("annuleLance").cancel(true);
+				emsThreadMap.remove(codeem);
+				
+			    System.out.println("La reglage du lacement et annuleLancement de l'EM " + codeem + "a été annuler ");
+
+			}
+		}
+		
+		return "redirect:/Admin/Em/tableFront/"+codedep;
+
+		}
+		//model.addAttribute("EM", em);
+		//model.addAttribute("codeEm", codeEm);
+
+
+		
+	
+	////////////////////////////////////////////////////////////
 
 
 	
