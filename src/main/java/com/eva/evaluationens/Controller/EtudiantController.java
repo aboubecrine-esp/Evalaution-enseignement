@@ -1,6 +1,6 @@
 package com.eva.evaluationens.Controller;
 
-
+import java.lang.Math;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -228,7 +228,7 @@ public class EtudiantController {
 		}
 		//System.out.println(sem);
 		model.addAttribute("semestres", sem);
-		return "bilan";
+		return "home";
 
 	}
 
@@ -671,7 +671,7 @@ public class EtudiantController {
 			
 			/////////////Qualite Globale
 			
-			Map<String,Map<String,Float>> qualiteSemestre=new LinkedHashMap<String, Map<String,Float>>();
+			Map<String,Map<String,Integer>> qualiteSemestre=new LinkedHashMap<String, Map<String,Integer>>();
 			List<Semestre> semestres=new ArrayList<Semestre>();
 			semestres=semestreRepository.findAll();
 			List<Em> listEm = new ArrayList<Em>();
@@ -693,10 +693,10 @@ public class EtudiantController {
 				            return ((Comparable<Float>) ((Map.Entry<String, Float>) (o2)).getValue()).compareTo(((Map.Entry<String, Float>) (o1)).getValue());
 				        }
 				    });
-				    Map<String, Float> result = new LinkedHashMap<>();
+				    Map<String, Integer> result = new LinkedHashMap<>();
 				    for (Iterator<Entry<String, Float>> it = list.iterator(); it.hasNext();) {
 				        Map.Entry<String, Float> entry = (Map.Entry<String, Float>) it.next();
-				        result.put(entry.getKey(), entry.getValue());
+				        result.put(entry.getKey(), Math.round(entry.getValue()));
 				    }
 				    qualiteSemestre.put(codeSemestre, result);
 				
@@ -925,7 +925,7 @@ public class EtudiantController {
 			        Em em=new Em();
 					em=emrepository.emByIdEm(codeem);
 					List<Etudiant> listEtudParEm;
-					String [] to= {"20047@esp.mr"};
+					//String [] to= {"20047@esp.mr"};
 					String[] listEmailsEtu;
 				    if(em.getDep()==null) {
 						listEtudParEm = etudiantRepository.listEtudiantparEmTra(codeem);
@@ -933,7 +933,7 @@ public class EtudiantController {
 						for(int i=0;i<listEtudParEm.size();i++) {
 							listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 						}
-						senderService.sendSimpleMessage(to, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
+						senderService.sendSimpleMessage(listEmailsEtu, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
 								+codeem
 								+ "\nMerci pour ceux qui ont déjà évalué.");
 					}
@@ -943,7 +943,7 @@ public class EtudiantController {
 					for(int i=0;i<listEtudParEm.size();i++) {
 						listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 					}
-					senderService.sendSimpleMessage(to, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
+					senderService.sendSimpleMessage(listEmailsEtu, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
 							+codeem
 							+ "\nMerci pour ceux qui ont déjà évalué.");
 					
@@ -1166,7 +1166,7 @@ String noneva;
 		em=emrepository.save(em);
 		List<Etudiant> listEtudParEm;
 		//String [] to= {"elycheikh.mohamed15@gmail.com"};
-		String [] to= {"20047@esp.mr"};
+		//String [] to= {"20047@esp.mr"};
 		String[] listEmailsEtu;
 		if(em.getDep()==null) {
 			listEtudParEm = etudiantRepository.listEtudiantparEmTra(codeem);
@@ -1176,7 +1176,7 @@ String noneva;
 			}
 	        System.out.println( "lancement de L'EM :"+codeem);
 
-			senderService.sendSimpleMessage(to, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+			senderService.sendSimpleMessage(listEmailsEtu, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 					+ " l'élément de module "+codeem+" via le site de l'évaluation "
 					+ " https://eva-ens.myddns.me \n"
 					+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
@@ -1188,7 +1188,7 @@ String noneva;
 		for(int i=0;i<listEtudParEm.size();i++) {
 			listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 		}
-		senderService.sendSimpleMessage(to, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+		senderService.sendSimpleMessage(listEmailsEtu, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 				+ " l'élément de module "+codeem+" via le site de l'évaluation "
 						+ " https://eva-ens.myddns.me \n"
 						+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
@@ -1270,8 +1270,8 @@ String noneva;
 			message+=em.getCodeEm()+ " , ";
 				}
 				//String [] to= {"elycheikh.mohamed15@gmail.com"};
-				String [] to= {"20047@esp.mr"};
-				senderService.sendSimpleMessage(to, "Alerte 72h pour le departement "+codedep, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+				//String [] to= {"20047@esp.mr"};
+				senderService.sendSimpleMessage(listEmailsEtudByDep, "Alerte 72h pour le departement "+codedep, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 						+ " les éléments de module " + message+ " via le site de l'évaluation "
 						+ " https://eva-ens.myddns.me \n"
 						+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
@@ -1323,9 +1323,9 @@ String noneva;
 			em=emrepository.save(em);
 			message+=em.getCodeEm()+ " , ";
 				}
-				String [] to= {"20047@esp.mr"};
+				//String [] to= {"20047@esp.mr"};
 				//String [] to= {"elycheikh.mohamed15@gmail.com"};
-				senderService.sendSimpleMessage(to, "Alerte 72h", "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+				senderService.sendSimpleMessage(listEmailsEtud, "Alerte 72h", "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 						+ " les éléments de module " + message+ " via le site de l'évaluation "
 						+ " https://eva-ens.myddns.me \n"
 						+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");

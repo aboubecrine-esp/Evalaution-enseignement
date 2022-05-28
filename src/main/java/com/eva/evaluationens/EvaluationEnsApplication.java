@@ -79,9 +79,9 @@ public class EvaluationEnsApplication  implements CommandLineRunner {
 		listrole.add(r1);
 		BCryptPasswordEncoder bcryptPaswwordEncoder=new BCryptPasswordEncoder(10, new SecureRandom());
 		String userPasswordEncrypted = bcryptPaswwordEncoder.encode("1234");
-		AppUser u6 =new AppUser("admin@esp.mr", userPasswordEncrypted, listroleAdmi);
+		//AppUser u6 =new AppUser("admin@esp.mr", userPasswordEncrypted, listroleAdmi);
 		AppUser u7 =new AppUser("admin2@esp.mr", userPasswordEncrypted, listroleAdmi);
-		appUserRepository.save(u6);
+		//appUserRepository.save(u6);
 		appUserRepository.save(u7);
 
 		/* 	AppUser u1 =new AppUser("19085@esp.mr", userPasswordEncrypted, listrole);

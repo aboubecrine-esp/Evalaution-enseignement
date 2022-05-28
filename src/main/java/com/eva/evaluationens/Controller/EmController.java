@@ -106,7 +106,7 @@ public class EmController {
 		emRepository.save(em);
 		List<Etudiant> listEtudParEm;
 		//String [] to= {"elycheikh.mohamed15@gmail.com"};
-		String [] to= {"20047@esp.mr"};
+		//String [] to= {"20047@esp.mr"};
 		String[] listEmailsEtu;
 		
 		
@@ -118,7 +118,7 @@ public class EmController {
 			for(int i=0;i<listEtudParEm.size();i++) {
 				listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 			}
-			senderService.sendSimpleMessage(to, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+			senderService.sendSimpleMessage(listEmailsEtu, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 					+ " l'élément de module "+codeem+" via le site de l'évaluation "
 					+ " https://eva-ens.myddns.me \n"
 					+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
@@ -130,7 +130,7 @@ public class EmController {
 		for(int i=0;i<listEtudParEm.size();i++) {
 			listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 		}
-		senderService.sendSimpleMessage(to, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+		senderService.sendSimpleMessage(listEmailsEtu, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 				+ " l'élément de module "+codeem+" via le site de l'évaluation "
 						+ " https://eva-ens.myddns.me \n"
 						+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
