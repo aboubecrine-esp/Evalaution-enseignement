@@ -6,11 +6,14 @@ import java.util.Date;
 import java.util.List;
 
 import javax.persistence.CascadeType;
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -26,8 +29,9 @@ public class Em implements Serializable {
 	@ManyToOne(cascade = CascadeType.ALL)
 	@JoinColumn( name="cedeSemestre" )
 	private Semestre semestre;
-	private boolean lance=true;
-	@DateTimeFormat(pattern = "dd/MM/yyyy HH:mm:ss")
+	private boolean lance=false;
+	@Column
+	@Temporal(TemporalType.TIMESTAMP)
 	private Date date;
 	private Float score;
 	
@@ -56,11 +60,11 @@ public class Em implements Serializable {
 		super();
 	}
 
-	public Em(String codeEm, String titreEM, /* String pole, */ Departement dep, Semestre semestre) {
+	public Em(String codeEm, String titreEM, Departement dep, Semestre semestre) {
 		super();
 		this.codeEm = codeEm;
 		this.titreEM = titreEM;
-		Dep = dep;
+		this.Dep = dep;
 		this.semestre = semestre;
 	}
 
@@ -107,7 +111,7 @@ public class Em implements Serializable {
 	 */
 
 	
-	  @Override public String toString() { return "" + codeEm ; }
+	  @Override public String toString() { return "" + codeEm + "date : "+date; }
 
 	public Date getDate() {
 		return date;

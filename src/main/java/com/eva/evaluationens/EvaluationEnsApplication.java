@@ -79,8 +79,10 @@ public class EvaluationEnsApplication  implements CommandLineRunner {
 		listrole.add(r1);
 		BCryptPasswordEncoder bcryptPaswwordEncoder=new BCryptPasswordEncoder(10, new SecureRandom());
 		String userPasswordEncrypted = bcryptPaswwordEncoder.encode("1234");
-		AppUser u6 =new AppUser("admin@esp.mr", userPasswordEncrypted, listroleAdmi);
-		appUserRepository.save(u6);
+		//AppUser u6 =new AppUser("admin@esp.mr", userPasswordEncrypted, listroleAdmi);
+		AppUser u7 =new AppUser("admin2@esp.mr", userPasswordEncrypted, listroleAdmi);
+		//appUserRepository.save(u6);
+		appUserRepository.save(u7);
 
 		/* 	AppUser u1 =new AppUser("19085@esp.mr", userPasswordEncrypted, listrole);
 		AppUser u2 =new AppUser("19066@esp.mr", userPasswordEncrypted, listrole);
@@ -170,18 +172,19 @@ public class EvaluationEnsApplication  implements CommandLineRunner {
 
 		System.out.println("**************************************");
 		System.out.println(c1.getQuestion());
-		/*Semestre s1 =new Semestre("S1");
+		/*
+		Semestre s1 =new Semestre("S1");
 		Semestre s2 =new Semestre("S2");
 		Semestre s3 =new Semestre("S3");
 		Semestre s4 =new Semestre("S4");
 		Semestre s5 =new Semestre("S5");
-		Semestre s6 =new Semestre("S6");*/
-		//semestreRepository.save(s1);
-		//semestreRepository.save(s2);
-		//semestreRepository.save(s3);
-		//semestreRepository.save(s4);
-		//semestreRepository.save(s5);
-		//semestreRepository.save(s6);
+		Semestre s6 =new Semestre("S6");
+		semestreRepository.save(s1);
+		semestreRepository.save(s2);
+		semestreRepository.save(s3);
+		semestreRepository.save(s4);
+		semestreRepository.save(s5);
+		semestreRepository.save(s6);*/
 
 
 		System.out.println("---------semestres");
@@ -191,13 +194,13 @@ public class EvaluationEnsApplication  implements CommandLineRunner {
 
 
 		
-		Departement d1 = new Departement("IRT", "Informatique Resaux Telecom");
-		Departement d2 = new Departement("MPG", "Mine Petrole Gaz");
-		Departement d3 = new Departement("GM", "Genie Mecanique");
-		Departement d4 = new Departement("GE", "Genie Electrique");
-		Departement d5 = new Departement("GC-HE", "Genie Civile");
+		Departement d1 = new Departement("IRT", "Informatique, Réseaux et Télécommunications");
+		Departement d2 = new Departement("MPG", "Mines, Pétrole et Gaz");
+		Departement d3 = new Departement("GM", "Génie Mécanique");
+		Departement d4 = new Departement("GE", "Génie Electrique");
+		Departement d5 = new Departement("GC-HE", "Génie civil, Hydraulique et Environnement");
 		//Departement d7= new Departement("GC", "Genie Civile");
-		Departement d6 = new Departement("SID", "Statistique et Injénierie des Données");
+		Departement d6 = new Departement("SID", "Statistique et Ingénierie des Données");
 		dptRepository.save(d1);
 		dptRepository.save(d2);
 		dptRepository.save(d3);
@@ -208,9 +211,10 @@ public class EvaluationEnsApplication  implements CommandLineRunner {
 		dptRepository.findAll().forEach(d -> {
 			System.out.println(d.toString());
 		});
+		
 		/*Em em1=new Em("IRT331", "JAVA/JEE", null, d1, s3);
 		
-
+		
 		emrepository.save(new Em("IRT31", "Développement  JEE", d1, s3));
 		emrepository.save(new Em("IRT32", "Intelligence artificielle", d1, s3));
 		emrepository.save(new Em("IRT33", "Théorie des langages et compilation	", null, d1, s3));

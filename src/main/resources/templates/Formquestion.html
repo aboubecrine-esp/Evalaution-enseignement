@@ -294,7 +294,7 @@ th:object="${listreponses}">
 <h1 scope="col" th:text=${titreEM} > </h1>
 <h2 scope="col" th:text=${codeem} > </h2>
 </div>
-<table class="table table-striped" style="width:110%" >
+<table class="table table-striped mt-2" style="width:110%" >
 <div th:each=c:${categ}>
 <thead th:if="${c.getTitrecatg() != 'ouvert'}" style="text-align:left">
 <tr    class="table-primary" scope="col"  style="font-size: x-large;font-weight: bold;"> <th th:text=${c.getTitrecatg()} > </th> <th></th>
@@ -308,28 +308,31 @@ th:object="${listreponses}">
 <tr th:each="reponse, itemStat : *{reponses}" >
 <div th:if="${reponse.idQuestion.categid.id == c.id}">
 <th class="table-light" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}"></th>
-<th class="table-light" ><label  class="control-label"> </label>
+<th class="table-light col-lg-6" >
 
 
+<div class="form-group">
+<div class="row">
 
-<div class="form-check form-check-inline">
-  <input class="form-check-input" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="non">
-  <label class="form-check-label" for="inlineRadio1">Non</label>
+<div class="form-check ">
+  <input class="form-check-input " Required type="radio" id="inlineRadio1" th:field="*{reponses[__${itemStat.index}__].rep}" value="non">
+  <label class="form-check-label mx-5" for="inlineRadio1">Non</label>
 </div>
-<div class="form-check form-check-inline">
-  <input class="form-check-input" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="plutôt non">
-  <label class="form-check-label" for="inlineRadio2">Plutôt non</label>
+<div class="form-check ">
+  <input class="form-check-input" Required type="radio" id="inlineRadio2" th:field="*{reponses[__${itemStat.index}__].rep}" value="plutôt non">
+  <label class="form-check-label mx-5" for="inlineRadio2">Plutôt Non</label>
 </div>
-<div class="form-check form-check-inline">
-  <input class="form-check-input" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="Plutôt oui">
-  <label class="form-check-label" for="inlineRadio2">Plutôt oui</label>
+<div class="form-check ">
+  <input class="form-check-input" Required type="radio" id="inlineRadio3" th:field="*{reponses[__${itemStat.index}__].rep}" value="Plutôt oui">
+  <label class="form-check-label mx-5" for="inlineRadio3">Plutôt Oui</label>
 </div>
-<div class="form-check form-check-inline">
-  <input class="form-check-input" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="oui" >
-  <label class="form-check-label" for="inlineRadio3">Oui</label>
+<div class="form-check  ">
+  <input class="form-check-input" Required type="radio" id="inlineRadio4" th:field="*{reponses[__${itemStat.index}__].rep}" value="oui" >
+  <label class="form-check-label mx-5" for="inlineRadio4	">Oui</label>
+</div>
 </div>
 
-
+</div>
 
   <!--remplir les informations de chaque reponses donne
      parce que il v'a etre ecraser lors de la creation
@@ -349,7 +352,7 @@ th:object="${listreponses}">
  
 <tr th:each="reponse, itemStat : *{reponses}" >
 <div th:if="${reponse.idQuestion.categid.id == c.id}">
-<th class="table-light" ><label scope="col"  style=" font-size: x-large;font-weight: bold;" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}" class="control-label"> </label>
+<th colspan="2" class="table-light" ><label   style=" font-size: x-large;font-weight: bold;" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}" class="control-label"> </label>
  <textarea  rows="5" type="text" class="form-control" Required  th:field="*{reponses[__${itemStat.index}__].rep}"></textarea>
   <input hidden th:field="*{reponses[__${itemStat.index}__].matriculEt}" />
   <input hidden th:field="*{reponses[__${itemStat.index}__].idQuestion}" />
@@ -367,13 +370,13 @@ th:object="${listreponses}">
 </div>
 
 <div align="center">
-<button th:if="${eva == false}"  type="button" class="btn btn-secondary mb-4" disabled="disabled">Enregister</button>
+<button th:if="${eva == false}"  type="button" class="btn btn-secondary mb-5" disabled="disabled">Enregister</button>
 </div>
 <div align="center" th:if="${eva == true}" >
 
 
 <!-- Button trigger modal -->
-<button type="button" class="btn btn-success mb-4 " data-toggle="modal" data-target="#exampleModalCenter">
+<button type="button" class="btn btn-success mb-5 " data-toggle="modal" data-target="#exampleModalCenter">
   Enregister
 </button>
 </div>

@@ -168,6 +168,8 @@ $(".navbar-toggler").click(function(){
   			<path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
   			Annule  lancement de tout</button></a>
   			<a th:href="@{'/Admin/lancetout/'+${codedep}}"><button type="button" class="btn btn-success  mx-2 my-4"><i class="fa fa-play-circle" aria-hidden="true"></i>| lancer tout</button></a>
+  			
+  			<a th:href="@{'/Admin/download/scores.xlsx/'+${codedep}}"><button type="button" class="btn btn-success  mx-2 my-4"><i class="bi bi-arrow-bar-up"></i> Export les scores des EMs</button></a>
   
 		</div>
 		
@@ -180,7 +182,8 @@ $(".navbar-toggler").click(function(){
   			<path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
   			Annule  lancement de tout</button></a>
   			<a th:href="@{'/Admin/lancetout/trans/'+${semes}}"><button type="button" class="btn btn-success  mx-2 my-4"><i class="fa fa-play-circle" aria-hidden="true"></i>| lancer tout</button></a>
-  
+  			
+  			<a th:href="@{'/Admin/download/scoresTc.xlsx/'+${semes}}"><button type="button" class="btn btn-success  mx-2 my-4"><i class="bi bi-arrow-bar-up"></i> Export les scores des EMs</button></a>
 		</div>
 		
 		
@@ -198,8 +201,9 @@ $(".navbar-toggler").click(function(){
       <th >Date</th>
       <th >Temps</th>
       <th >Enregistrer le date de lancement</th>
-      <th >Etudiants non évalué</th>
-      <th ><i class="bi bi-arrow-bar-up"></i>Export Reponses ouverts</th>
+      <th>Date Lancement</th>
+      <th >Etudiants non évalués</th>
+      <th >Bilan</th>
      
     </tr>
   </thead>
@@ -233,8 +237,14 @@ $(".navbar-toggler").click(function(){
 			<button type="submit" 	class="form-control btn btn-primary rounded submit  mx-2">Enregistrer </button>
 		</td>					
 				</form>
+				
 					
-			
+		<td th:text=${em.date} class="col-auto">
+		    
+		</td>
+		
+		
+		
     	<td class="col-auto">
     	<a  style="color:#ffffff;"
 								th:href="@{'/Admin/EtudiantsNonEvaluer/'+${em.codeEm}}">
@@ -245,10 +255,9 @@ $(".navbar-toggler").click(function(){
 						</td>
 		
 		<td class="col-auto">
-    	<a  th:href="@{'/Admin/downloadouvert/reponsesOuvert.xlsx/'+${em.codeEm}}">
+    	<a  th:href="@{'/Admin/BilanquestionParEm/'+${em.codeEm}}">
   		<button type="button"  class="btn btn-info">
-  		<i class="bi bi-arrow-bar-up"></i>
-		Reponses</button></a>
+		Bilan</button></a>
 						</td>
 						
     

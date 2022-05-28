@@ -1,5 +1,8 @@
 package com.eva.evaluationens.Controller;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
@@ -91,23 +94,31 @@ public class EmController {
 	@RequestMapping(value = "lanceNew/{codeem}")
 	private String lancement(Model model,@PathVariable(name = "codeem") String codeem ) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
-		
-	    Date date;
+		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");  
+		   LocalDateTime now = LocalDateTime.now(); 
+		    
+		    Date date=Date.from(now.atZone(ZoneId.systemDefault())
+	    		      .toInstant());
 		Em em=new Em();
 		em=emRepository.emByIdEm(codeem);
 		em.setLance(true);
-		em=emRepository.save(em);
+		em.setDate(date);
+		emRepository.save(em);
 		List<Etudiant> listEtudParEm;
 		//String [] to= {"elycheikh.mohamed15@gmail.com"};
-		String [] to= {"20047@esp.mr"};
+		//String [] to= {"20047@esp.mr"};
 		String[] listEmailsEtu;
+		
+		
+		
+		
 		if(em.getDep()==null) {
 			listEtudParEm = etudiantRepository.listEtudiantparEmTra(codeem);
 			listEmailsEtu = new String[listEtudParEm.size()];
 			for(int i=0;i<listEtudParEm.size();i++) {
 				listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 			}
-			senderService.sendSimpleMessage(to, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+			senderService.sendSimpleMessage(listEmailsEtu, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 					+ " l'élément de module "+codeem+" via le site de l'évaluation "
 					+ " https://eva-ens.myddns.me \n"
 					+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
@@ -119,12 +130,14 @@ public class EmController {
 		for(int i=0;i<listEtudParEm.size();i++) {
 			listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 		}
-		senderService.sendSimpleMessage(to, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
+		senderService.sendSimpleMessage(listEmailsEtu, "Alerte 72h pour "+codeem, "Chers élèves-ingénieurs\nvous avez 72h pour évaluer"
 				+ " l'élément de module "+codeem+" via le site de l'évaluation "
 						+ " https://eva-ens.myddns.me \n"
 						+ "Merci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
 
 				return "redirect:/Admin/Em/tableFront/"+em.getDep().getCodedpt();
+				
+		
 			}
 	
 	@RequestMapping(value = "/annulelancementNew/{codeem}")
