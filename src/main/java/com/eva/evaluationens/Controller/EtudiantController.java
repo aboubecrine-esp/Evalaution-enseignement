@@ -922,32 +922,61 @@ public class EtudiantController {
 				@Override
 			    public void run() {
 			        System.out.println( "send message - 24h :"+codeem);
+			        ///etudiant Non evalues -24h
 			        Em em=new Em();
 					em=emrepository.emByIdEm(codeem);
-					List<Etudiant> listEtudParEm;
-					//String [] to= {"20047@esp.mr"};
+					List<Reponse> reps=new ArrayList<Reponse>();
+					reps = reponseRepository.chercherReponseByEm(em);
+					List<Etudiant> ets=new ArrayList<Etudiant>();
+					ets=etudiantRepository.listEtudiantparSem(em.getSemestre());
+					List<Etudiant> etsNoRep=new ArrayList<Etudiant>();
+					List<Etudiant> etsRep=new ArrayList<Etudiant>();
+					List<Etudiant> etsDep=new ArrayList<Etudiant>();
+					
+					for(Reponse r: reps) {
+						if(etsRep.contains(r.getMatriculEt())==false) {
+							etsRep.add(r.getMatriculEt());
+						}
+					}
+					if (em.getDep()!=null) {
+						for(Etudiant e: ets) {
+							if (e.getDep()== em.getDep()) {
+								etsDep.add(e);
+							}
+						}
+						for(Etudiant e: etsDep) {
+								if (etsRep.contains(e)==false) {
+									etsNoRep.add(e);
+								}
+							}
+							
+						}
+					
+					
+					else {
+						for(Etudiant e: ets) {
+							if (etsRep.contains(e)==false) {
+								etsNoRep.add(e);
+							}
+						}
+					}
+					
+					////etu non rep etsNoRep
+
 					String[] listEmailsEtu;
-				    if(em.getDep()==null) {
-						listEtudParEm = etudiantRepository.listEtudiantparEmTra(codeem);
-						listEmailsEtu = new String[listEtudParEm.size()];
-						for(int i=0;i<listEtudParEm.size();i++) {
-							listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
+					
+				    
+						listEmailsEtu = new String[etsNoRep.size()];
+						for(int i=0;i<etsNoRep.size();i++) {
+							listEmailsEtu[i]=etsNoRep.get(i).getEmail();
 						}
 						senderService.sendSimpleMessage(listEmailsEtu, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
 								+codeem
-								+ "\nMerci pour ceux qui ont déjà évalué.");
-					}
-				    else {
-					listEtudParEm = etudiantRepository.listEtudiantparEmSpecia(codeem);
-					listEmailsEtu = new String[listEtudParEm.size()];
-					for(int i=0;i<listEtudParEm.size();i++) {
-						listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
-					}
-					senderService.sendSimpleMessage(listEmailsEtu, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
-							+codeem
-							+ "\nMerci pour ceux qui ont déjà évalué.");
+								+ "\nMerci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
 					
-				    }
+					
+					
+				    
 					
 		    
 			    }
