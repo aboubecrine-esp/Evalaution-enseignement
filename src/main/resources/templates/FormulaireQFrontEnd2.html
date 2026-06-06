@@ -1,62 +1,190 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" >
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta name="viewport"
+	content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" />
 
 <!-- Optional theme -->
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.css" />
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
-	
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
 
 
 
 <style type="text/css" media="all">
-body{
+body {
 	font-family: 'Roboto', sans-serif;
-  	background: #f5f8fd url(/images/intro-bg.jpg) center top no-repeat;
-  	background-size: cover;
-  	width: 100%;
+	background: #f5f8fd url(/images/intro-bg.jpg) center top no-repeat;
+	background-size: cover;
+	width: 100%;
 }
 
-*{margin:0;padding:0}
-i{margin-right:0px}
-.navbar-logo{padding:15px;color:#fff}
-.navbar-mainbg{background-color:#5161ce;padding:0}
-#navbarSupportedContent{overflow:hidden;position:relative}
-#navbarSupportedContent ul{padding:0;margin:0}
-#navbarSupportedContent ul li a i{margin-right:10px}
-#navbarSupportedContent li{list-style-type:none;float:left}
-#navbarSupportedContent ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:15px;display:block;padding:20px;transition-duration:.6s;transition-timing-function:cubic-bezier(0.68,-.55,.265,1.55);position:relative}
-#navbarSupportedContent>ul>li.active>a{color:#5161ce;background-color:transparent;transition:all .7s}
-#navbarSupportedContent a:not(:only-child):after{content:"\f105";position:absolute;right:20px;top:10px;font-size:14px;font-family:"Font Awesome 5 Free";display:inline-block;padding-right:3px;vertical-align:middle;font-weight:900;transition:.5s}
-#navbarSupportedContent .active>a:not(:only-child):after{transform:rotate(90deg)}
-.hori-selector{display:inline-block;position:absolute;height:100%;top:0;left:0;transition-duration:.6s;transition-timing-function:cubic-bezier(0.68,-.55,.265,1.55);background-color:#fff;border-top-left-radius:15px;border-top-right-radius:15px;margin-top:10px}
-.hori-selector .left,.hori-selector .right{position:absolute;width:25px;height:25px;background-color:#fff;bottom:10px}
-.hori-selector .right{right:-25px}
-.hori-selector .left{left:-25px}
-.hori-selector .left:before,.hori-selector .right:before{content:'';position:absolute;width:50px;height:50px;border-radius:50%;background-color:#5161ce}
-.hori-selector .right:before{bottom:0;right:-25px}
-.hori-selector .left:before{bottom:0;left:-25px}
-@media (max-width:991px){#navbarSupportedContent ul li a{padding:12px 30px}
-.hori-selector{margin-top:0;margin-left:10px;border-radius:25px 0 0 25px}
-.hori-selector .left,.hori-selector .right{right:10px}
-.hori-selector .left{top:-25px;left:auto}
-.hori-selector .right{bottom:-25px}
-.hori-selector .left:before{left:-25px;top:-25px}
-.hori-selector .right:before{bottom:-25px;left:-25px}}
+* {
+	margin: 0;
+	padding: 0
+}
 
+i {
+	margin-right: 0px
+}
+
+.navbar-logo {
+	padding: 15px;
+	color: #fff
+}
+
+.navbar-mainbg {
+	background-color: #5161ce;
+	padding: 0
+}
+
+#navbarSupportedContent {
+	overflow: hidden;
+	position: relative
+}
+
+#navbarSupportedContent ul {
+	padding: 0;
+	margin: 0
+}
+
+#navbarSupportedContent ul li a i {
+	margin-right: 10px
+}
+
+#navbarSupportedContent li {
+	list-style-type: none;
+	float: left
+}
+
+#navbarSupportedContent ul li a {
+	color: rgba(255, 255, 255, .5);
+	text-decoration: none;
+	font-size: 15px;
+	display: block;
+	padding: 20px;
+	transition-duration: .6s;
+	transition-timing-function: cubic-bezier(0.68, -.55, .265, 1.55);
+	position: relative
+}
+
+#navbarSupportedContent>ul>li.active>a {
+	color: #5161ce;
+	background-color: transparent;
+	transition: all .7s
+}
+
+#navbarSupportedContent a:not(:only-child):after {
+	content: "\f105";
+	position: absolute;
+	right: 20px;
+	top: 10px;
+	font-size: 14px;
+	font-family: "Font Awesome 5 Free";
+	display: inline-block;
+	padding-right: 3px;
+	vertical-align: middle;
+	font-weight: 900;
+	transition: .5s
+}
+
+#navbarSupportedContent .active>a:not(:only-child):after {
+	transform: rotate(90deg)
+}
+
+.hori-selector {
+	display: inline-block;
+	position: absolute;
+	height: 100%;
+	top: 0;
+	left: 0;
+	transition-duration: .6s;
+	transition-timing-function: cubic-bezier(0.68, -.55, .265, 1.55);
+	background-color: #fff;
+	border-top-left-radius: 15px;
+	border-top-right-radius: 15px;
+	margin-top: 10px
+}
+
+.hori-selector .left, .hori-selector .right {
+	position: absolute;
+	width: 25px;
+	height: 25px;
+	background-color: #fff;
+	bottom: 10px
+}
+
+.hori-selector .right {
+	right: -25px
+}
+
+.hori-selector .left {
+	left: -25px
+}
+
+.hori-selector .left:before, .hori-selector .right:before {
+	content: '';
+	position: absolute;
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	background-color: #5161ce
+}
+
+.hori-selector .right:before {
+	bottom: 0;
+	right: -25px
+}
+
+.hori-selector .left:before {
+	bottom: 0;
+	left: -25px
+}
+
+@media ( max-width :991px) {
+	#navbarSupportedContent ul li a {
+		padding: 12px 30px
+	}
+	.hori-selector {
+		margin-top: 0;
+		margin-left: 10px;
+		border-radius: 25px 0 0 25px
+	}
+	.hori-selector .left, .hori-selector .right {
+		right: 10px
+	}
+	.hori-selector .left {
+		top: -25px;
+		left: auto
+	}
+	.hori-selector .right {
+		bottom: -25px
+	}
+	.hori-selector .left:before {
+		left: -25px;
+		top: -25px
+	}
+	.hori-selector .right:before {
+		bottom: -25px;
+		left: -25px
+	}
+}
 </style>
-	
-	
-	
-<script src = "https://code.jquery.com/jquery-3.4.1.min.js"></script>
-<script src = "https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-<script src = "https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+
+
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
 
 
 
@@ -108,145 +236,175 @@ $(".navbar-toggler").click(function(){
 </head>
 <body>
 	<nav class="navbar navbar-expand-lg navbar-mainbg">
- <a class="navbar-brand navbar-logo" ><strong>Évaluation Des Enseignements</strong></a>
- <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
- <i class="fa fa-bars text-white"></i>
- </button>
- <div class="collapse navbar-collapse" id="navbarSupportedContent">
- <ul class="navbar-nav ml-auto">
- <div class="hori-selector"><div class="left"></div><div class="right"></div></div>
- <li class="nav-item ">
- <a class="nav-link" href="/Etudiant"><i class="bi bi-house-door"></i>Accueil</a>
- </li>
- <li class="nav-item ">
- 
- <a class="nav-link" href="/Etudiant/EmPasEncoreEvaluées"><i class="fa fa-address-book"></i>EMS À EVALUER</a>
- </li>
- <li class="nav-item">
- <a class="nav-link" href="/Etudiant/EmDejaEvaluées"><i class="fas fa-chart-bar"></i>EMS DÉJA EVALUÉS</a>
- </li>
- 
- <li class="nav-item">
- <a class="nav-link" href="javascript:void(0);"><i class="bi bi-person-circle"></i>compte</a>
- </li>
- </ul>
- </div>
-</nav>
+		<a class="navbar-brand navbar-logo"><strong>Évaluation
+				Des Enseignements</strong></a>
+		<button class="navbar-toggler" type="button" data-toggle="collapse"
+			data-target="#navbarSupportedContent"
+			aria-controls="navbarSupportedContent" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<i class="fa fa-bars text-white"></i>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<ul class="navbar-nav ml-auto">
+				<div class="hori-selector">
+					<div class="left"></div>
+					<div class="right"></div>
+				</div>
+				<li class="nav-item "><a class="nav-link" href="/Etudiant"><i
+						class="bi bi-house-door"></i>Accueil</a></li>
+				<li class="nav-item "><a class="nav-link"
+					href="/Etudiant/EmPasEncoreEvaluées"><i
+						class="fa fa-address-book"></i>EMS À EVALUER</a></li>
+				<li class="nav-item"><a class="nav-link"
+					href="/Etudiant/EmDejaEvaluées"><i class="fas fa-chart-bar"></i>EMS
+						DÉJA EVALUÉS</a></li>
 
-<!-- The Most Importent -->
+				<li class="nav-item"><a class="nav-link"
+					href="javascript:void(0);"><i class="bi bi-person-circle"></i>compte</a>
+				</li>
+			</ul>
+		</div>
+	</nav>
 
-<form th:action="@{/Etudiant/SaveReponse}" method="post"
-th:object="${listreponses}">
+	<!-- The Most Importent -->
 
-
-<div th:each=c:${categ}>
-
-<div  th:if="${c.getTitrecatg() != 'ouvert'}" >
-<table class="table table-striped" >
-
-<thead >
-
-<tr >
- <th th:text=${c.getTitrecatg()} > </th> 
- <th></th>
-</tr>
+	<form th:action="@{/Etudiant/SaveReponse}" method="post"
+		th:object="${listreponses}">
 
 
-</thead>
-<tbody>
-<tr th:each="reponse, itemStat : *{reponses}" >
-<div th:if="${reponse.idQuestion.categid.id == c.id}">
-<td class="table-light" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}" style="width: 60%;"></td>
-<td class="table-light" style="width: 40%;"><label  class="control-label"> </label>
-<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="non"/>Non
-<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="plutôt non"/>Plutôt non
-<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="Plutôt oui"/>Plutôt oui
-<input class="radio-inline" Required type="radio" th:field="*{reponses[__${itemStat.index}__].rep}" value="oui"/>Oui
-  <!--remplir les informations de chaque reponses donne
+		<div th:each=c:${categ}>
+
+			<div th:if="${c.getTitrecatg() != 'ouvert'}">
+				<table class="table table-striped">
+
+					<thead>
+
+						<tr>
+							<th th:text=${c.getTitrecatg()}></th>
+							<th></th>
+						</tr>
+
+
+					</thead>
+					<tbody>
+						<tr th:each="reponse, itemStat : *{reponses}">
+							<div th:if="${reponse.idQuestion.categid.id == c.id}">
+								<td class="table-light"
+									th:text="*{reponses[__${itemStat.index}__].idQuestion.question}"
+									style="width: 60%;"></td>
+								<td class="table-light" style="width: 40%;"><label
+									class="control-label"> </label> <input class="radio-inline"
+									Required type="radio"
+									th:field="*{reponses[__${itemStat.index}__].rep}" value="non" />Non
+									<input class="radio-inline" Required type="radio"
+									th:field="*{reponses[__${itemStat.index}__].rep}"
+									value="plutôt non" />Plutôt non <input class="radio-inline"
+									Required type="radio"
+									th:field="*{reponses[__${itemStat.index}__].rep}"
+									value="Plutôt oui" />Plutôt oui <input class="radio-inline"
+									Required type="radio"
+									th:field="*{reponses[__${itemStat.index}__].rep}" value="oui" />Oui
+									<!--remplir les informations de chaque reponses donne
+     parce que il v'a etre ecraser lors de la creation
+     d'un nouveau instance qui contient la reponse--> <input hidden
+									th:field="*{reponses[__${itemStat.index}__].matriculEt}" /> <input
+									hidden th:field="*{reponses[__${itemStat.index}__].idQuestion}" />
+									<input hidden
+									th:field="*{reponses[__${itemStat.index}__].date}" /> <input
+									hidden th:field="*{reponses[__${itemStat.index}__].codeEm}" />
+									<input hidden th:field="*{matricule}" /> <input hidden
+									th:field="*{codeem}" /></td>
+							</div>
+						</tr>
+					</tbody>
+
+
+				</table>
+			</div>
+			<div th:if="${c.getTitrecatg() == 'ouvert'}">
+
+
+				<div th:each="reponse, itemStat : *{reponses}">
+					<div th:if="${reponse.idQuestion.categid.id == c.id}">
+						<div class="light">
+							<label scope="col"
+								style="width: 100%; font-size: x-large; font-weight: bold; text-align: center;"
+								th:text="*{reponses[__${itemStat.index}__].idQuestion.question}"
+								class="control-label"> </label>
+							<textarea rows="5" type="text" class="form-control" Required
+								th:field="*{reponses[__${itemStat.index}__].rep}"></textarea>
+							<!--remplir les informations de chaque reponses donne
      parce que il v'a etre ecraser lors de la creation
      d'un nouveau instance qui contient la reponse-->
-  <input hidden th:field="*{reponses[__${itemStat.index}__].matriculEt}" />
-  <input hidden th:field="*{reponses[__${itemStat.index}__].idQuestion}" />
-  <input hidden th:field="*{reponses[__${itemStat.index}__].date}" />
-  <input hidden th:field="*{reponses[__${itemStat.index}__].codeEm}" />  
-  <input hidden th:field="*{matricule}"/>  
-  <input hidden th:field="*{codeem}"/>
-</td>
-</div>
-</tr>
-</tbody>
+							<input hidden
+								th:field="*{reponses[__${itemStat.index}__].matriculEt}" /> <input
+								hidden th:field="*{reponses[__${itemStat.index}__].idQuestion}" />
+							<input hidden th:field="*{reponses[__${itemStat.index}__].date}" />
+							<input hidden
+								th:field="*{reponses[__${itemStat.index}__].codeEm}" />
+						</div>
+					</div>
+				</div>
 
 
-</table>
-</div>
-<div th:if="${c.getTitrecatg() == 'ouvert'}">
-
-
-<div th:each="reponse, itemStat : *{reponses}" >
-<div th:if="${reponse.idQuestion.categid.id == c.id}">
-<div class="light" ><label scope="col"  style="width: 100%; font-size: x-large;font-weight: bold;text-align: center;" th:text="*{reponses[__${itemStat.index}__].idQuestion.question}" class="control-label"> </label>
- <textarea  rows="5" type="text" class="form-control" Required  th:field="*{reponses[__${itemStat.index}__].rep}"></textarea>
-  <!--remplir les informations de chaque reponses donne
-     parce que il v'a etre ecraser lors de la creation
-     d'un nouveau instance qui contient la reponse-->
-  <input hidden th:field="*{reponses[__${itemStat.index}__].matriculEt}" />
-  <input hidden th:field="*{reponses[__${itemStat.index}__].idQuestion}" />
-  <input hidden th:field="*{reponses[__${itemStat.index}__].date}" />
-  <input hidden th:field="*{reponses[__${itemStat.index}__].codeEm}" />    
-</div>
-</div>
-</div>
-
-
-</div>
-</div>
+			</div>
+		</div>
 
 
 
 
-<div>
-<button th:if="${eva == false}" type="button" class="btn btn-secondary" disabled="disabled">Enregister</button>
-</div>
+		<div>
+			<button th:if="${eva == false}" type="button"
+				class="btn btn-secondary" disabled="disabled">Enregister</button>
+		</div>
 
 
 
 
-<div th:if="${eva == true}" >
+		<div th:if="${eva == true}">
 
 
-<!-- Button trigger modal -->
-<button type="button" class="btn btn-success" data-toggle="modal" data-target="#exampleModalCenter" style ="width: 100%;">
-  Enregister
-</button>
-</div>
+			<!-- Button trigger modal -->
+			<button type="button" class="btn btn-success" data-toggle="modal"
+				data-target="#exampleModalCenter" style="width: 100%;">
+				Enregister</button>
+		</div>
 
 
 
-<!-- Modal -->
-<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle" style ="text-align: center;width:100%;"> Enregister</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body" style ="text-align: center;">
-        L'Évaluation de l'Enseignement est la seule chose que nous laisserons aux futures générations ,<br>
-        Veuillez le faire de la meilleure façon possible. <br>
-        Si vous l'avez fait rapidement sans être objectif, veuillez le répéter.. <br>
-        Merci. </div>
-      <div class="modal-footer">
-        <button type="submit" class="btn btn-success" style ="text-align: center; width: 100%;">Confirmer</button>
-        <button type="button" class="btn btn-secondary" data-dismiss="modal" style ="text-align: center; width: 100%;">Annuler</button>
+		<!-- Modal -->
+		<div class="modal fade" id="exampleModalCenter" tabindex="-1"
+			role="dialog" aria-labelledby="exampleModalCenterTitle"
+			aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLongTitle"
+							style="text-align: center; width: 100%;">Enregister</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body" style="text-align: center;">
+						L'Évaluation de l'Enseignement est la seule chose que nous
+						laisserons aux futures générations ,<br> Veuillez le faire de
+						la meilleure façon possible. <br> Si vous l'avez fait
+						rapidement sans être objectif, veuillez le répéter.. <br>
+						Merci.
+					</div>
+					<div class="modal-footer">
+						<button type="submit" class="btn btn-success"
+							style="text-align: center; width: 100%;">Confirmer</button>
+						<button type="button" class="btn btn-secondary"
+							data-dismiss="modal" style="text-align: center; width: 100%;">Annuler</button>
 
-      </div>
-    </div>
-  </div>
-</div>
+					</div>
+				</div>
+			</div>
+		</div>
 
-</form>
+	</form>
 
 
 

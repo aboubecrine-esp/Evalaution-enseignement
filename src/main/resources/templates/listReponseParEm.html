@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	layout:decorator="tamplate1">
 <head>
 
@@ -11,65 +12,73 @@
 	th:href="@{/css/bootstrap.min.css}" />
 <link rel="stylesheet" type="text/css" href="../static/css/style.css"
 	th:href="@{/css/style.css}" />
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-	
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
 <style media="all">
- table {
-    background-color: #FFFAFA;
-    background-repeat: no-repeat;
-    background-size: cover;
-    position: relative;
-    overflow-x: hidden;
-} 
+table {
+	background-color: #FFFAFA;
+	background-repeat: no-repeat;
+	background-size: cover;
+	position: relative;
+	overflow-x: hidden;
+}
 </style>
 
 </head>
 <body>
-<div layout:fragment="pageContent">
+	<div layout:fragment="pageContent">
 
-	
-	<div class="container spacer">
-	<div class="alert alert-info">
-		<h2 scope="col" th:text=${titreEM}> </h2>
-	<h3 scope="col" th:text=${codeem} > </h3> 
-  </div>
-	
-	<div>
-	  <button type="button" class="btn btn-success">
-	 <a th:href="@{'/Admin/download/reponsesQuestion.xlsx/'+${codeem}}">Export to Excel</a></button>
-	 
-	 <button type="button" class="btn btn-success">
-	 <a th:href="@{'/Admin/downloadouvert/reponsesOuvert.xlsx/'+${codeem}}">Export reponse ouvert to Excel</a></button>
-	</div>
-	
-	
-		<table class="table table-striped">
-			<thead>
-				<tr class="table-dark text-dark">
-				
-					
-					<!-- <th>MatriculeEt</th>-->
-					<th>CodeEm</th>
-					<th>Questuion</th>
-					<th>Reponse</th>
-					<th>Date</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr th:each=r:${reponses}>
-					
-					
-					<!-- <th th:text=${r.matriculEt}>-->
-					<th th:text=${r.CodeEm}></th>
-					<th th:text=${r.idQuestion}></th>
-					<th th:text=${r.rep}></th>
-					<th th:text=${r.date}></th>
-			</tbody>
-		</table>
-	</div>
+
+		<div class="container spacer">
+			<div class="alert alert-info">
+				<h2 scope="col" th:text=${titreEM}></h2>
+				<h3 scope="col" th:text=${codeem}></h3>
+			</div>
+
+			<div>
+				<button type="button" class="btn btn-success">
+					<a th:href="@{'/Admin/download/reponsesQuestion.xlsx/'+${codeem}}">Export
+						to Excel</a>
+				</button>
+
+				<button type="button" class="btn btn-success">
+					<a
+						th:href="@{'/Admin/downloadouvert/reponsesOuvert.xlsx/'+${codeem}}">Export
+						reponse ouvert to Excel</a>
+				</button>
+			</div>
+
+
+			<table class="table table-striped">
+				<thead>
+					<tr class="table-dark text-dark">
+
+
+						<!-- <th>MatriculeEt</th>-->
+						<th>CodeEm</th>
+						<th>Questuion</th>
+						<th>Reponse</th>
+						<th>Date</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each=r:${reponses}>
+
+
+						<!-- <th th:text=${r.matriculEt}>-->
+						<th th:text=${r.CodeEm}></th>
+						<th th:text=${r.idQuestion}></th>
+						<th th:text=${r.rep}></th>
+						<th th:text=${r.date}></th>
+				</tbody>
+			</table>
+		</div>
 	</div>
 </body>
 </html>

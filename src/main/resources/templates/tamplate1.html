@@ -1,60 +1,68 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" >
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
 <meta charset="UTF-8">
 <title>Evaluation des enseignements</title>
-<link rel="stylesheet" type="text/css" href="/css/style.css"
-	/>
-	
+<link rel="stylesheet" type="text/css" href="/css/style.css" />
 
-	  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script
+	src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
 </head>
 <body>
 
- <nav class="navbar navbar-expand-sm bg-info navbar-dark">
-   
-  
-  <img src="/images/logoesp.jpg" alt="Logo" style="width:40px;">
-  <!-- Brand -->
-  <a  class="navbar-brand" th:href="@{/Admin}"> <span class="glyphicon glyphicon-home"></span> 
+	<nav class="navbar navbar-expand-sm bg-info navbar-dark">
+
+
+		<img src="/images/logoesp.jpg" alt="Logo" style="width: 40px;">
+		<!-- Brand -->
+		<a class="navbar-brand" th:href="@{/Admin}"> <span
+			class="glyphicon glyphicon-home"></span>
+		</a>
+		<!--  <a class="navbar-brand" th:href="@{/Admin/Em/IndexEM}">Bilan Par EM</a>-->
+		<!--  <a  class="navbar-brand" th:href="@{/Admin/Etudiant/form}"> Ajouter un etudiant
  </a>
-  <!--  <a class="navbar-brand" th:href="@{/Admin/Em/IndexEM}">Bilan Par EM</a>-->
- <!--  <a  class="navbar-brand" th:href="@{/Admin/Etudiant/form}"> Ajouter un etudiant
- </a>
-<a class="navbar-brand"  th:href="@{/Admin/Etudiant/Index}">Liste des etudiants</a> --> 
- 
- 
-                    <!--<a class="dropdown-item"  th:href="@{/IndexEM/Bilan/{codedpt}}">IRT</a>
+<a class="navbar-brand"  th:href="@{/Admin/Etudiant/Index}">Liste des etudiants</a> -->
+
+
+		<!--<a class="dropdown-item"  th:href="@{/IndexEM/Bilan/{codedpt}}">IRT</a>
           <a class="dropdown-item"  th:href="@{/IndexEM/Bilan/{codedpt}}">GC</a>
           <a class="dropdown-item"  th:href="@{/IndexEM/Bilan/{codedpt}}">GE</a>
           <a class="dropdown-item"  th:href="@{/IndexEM/Bilan/{codedpt}}">GM</a>
           <a class="dropdown-item" th:href="@{/IndexEM/Bilan/{codedpt}}">HE</a> 
            <a class="dropdown-item" href="#">Something else here</a> -->
-        
- <a class="navbar-brand" th:href="@{/Admin/Em/IndexEmRep}"> Statistique </a>
- <a class="navbar-brand" th:href="@{/Admin/EtudNonEvaluer}"> EtudiantsNonEvaluer </a>
- <a class="navbar-brand" th:href="@{/Admin/ChangePasswordEtudiant}"> changePassWord </a>
- <a class="navbar-brand" th:href="@{/Admin/FrontEndTest}"> FrontEndTest </a>
- <a class="navbar-brand" th:href="@{/Admin/navbar}">navbar </a>
- <ul class="navbar-nav mr-auto">
-      
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-333" data-toggle="dropdown"
-          aria-haspopup="true" aria-expanded="false">Etudiant
-        </a>
-        <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-          <a class="dropdown-item"  th:href="@{/Admin/Etudiant/form}"> Ajouter</a>
-          <a class="dropdown-item" th:href="@{/Admin/Etudiant/Index}">Liste</a>
-<!--           <a class="dropdown-item" href="#">Something else here</a> -->
-        </div>
-      </li>
-    </ul>
-    <!-- 
+
+		<a class="navbar-brand" th:href="@{/Admin/Em/IndexEmRep}">
+			Statistique </a> <a class="navbar-brand"
+			th:href="@{/Admin/EtudNonEvaluer}"> EtudiantsNonEvaluer </a> <a
+			class="navbar-brand" th:href="@{/Admin/ChangePasswordEtudiant}">
+			changePassWord </a> <a class="navbar-brand"
+			th:href="@{/Admin/FrontEndTest}"> FrontEndTest </a> <a
+			class="navbar-brand" th:href="@{/Admin/navbar}">navbar </a>
+		<ul class="navbar-nav mr-auto">
+
+			<li class="nav-item dropdown"><a
+				class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-333"
+				data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Etudiant
+			</a>
+				<div class="dropdown-menu dropdown-default"
+					aria-labelledby="navbarDropdownMenuLink-333">
+					<a class="dropdown-item" th:href="@{/Admin/Etudiant/form}">
+						Ajouter</a> <a class="dropdown-item"
+						th:href="@{/Admin/Etudiant/Index}">Liste</a>
+					<!--           <a class="dropdown-item" href="#">Something else here</a> -->
+				</div></li>
+		</ul>
+		<!-- 
     				<ul class="navbar-nav mr-auto">
     				<button type="button" class="btn btn-warning">
 							<a  style="color:#ffffff;"
@@ -63,7 +71,7 @@
 						</button>
     				</ul>
     			 -->
- <!-- 
+		<!-- 
 					<ul class="navbar-nav mr-auto">
 						<li class="nav-item dropdown"><a
 							class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-333"
@@ -81,9 +89,9 @@
 							</div></li>
 					</ul>
 	
-	 -->			
-  <!-- Links -->
- <!--  <ul class="navbar-nav">
+	 -->
+		<!-- Links -->
+		<!--  <ul class="navbar-nav">
     <li class="nav-item">
      
       <a class="nav-link"  th:href="@{/Admin/Etudiant/form}">Ajouter un Etudiant</a>
@@ -101,30 +109,29 @@
 </ul> -->
 
 
-<ul class="navbar-nav ml-auto">
-    <!-- Dropdown -->
-    <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle"  id="navbardrop" data-toggle="dropdown">
-     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
-fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+		<ul class="navbar-nav ml-auto">
+			<!-- Dropdown -->
+			<li class="nav-item dropdown"><a
+				class="nav-link dropdown-toggle" id="navbardrop"
+				data-toggle="dropdown"> <svg xmlns="http://www.w3.org/2000/svg"
+						width="30" height="30" fill="currentColor"
+						class="bi bi-person-fill" viewBox="0 0 16 16">
   <path
-d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+							d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
 </svg>Compte
-      </a>
-      <div class="dropdown-menu">
-        <a class="dropdown-item" th:href="@{'/logout'}" > <span
-				class="glyphicon glyphicon-log-out"></span> Log out</a>
-       <a class="dropdown-item" th:href="@{'/changePassAdmin'}" > change Password</a>
-        
-      </div>
-    </li>
-  </ul>
-  <div>
-  </div>
-</nav> 
+			</a>
+				<div class="dropdown-menu">
+					<a class="dropdown-item" th:href="@{'/logout'}"> <span
+						class="glyphicon glyphicon-log-out"></span> Log out
+					</a> <a class="dropdown-item" th:href="@{'/changePassAdmin'}">
+						change Password</a>
 
-		
-<section layout:fragment ="pageContent">
-</section>
+				</div></li>
+		</ul>
+		<div></div>
+	</nav>
+
+
+	<section layout:fragment="pageContent"></section>
 </body>
 </html>

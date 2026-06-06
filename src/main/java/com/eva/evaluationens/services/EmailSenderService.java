@@ -22,8 +22,7 @@ public class EmailSenderService {
         message.setTo(to); 
         message.setSubject(subject); 
         message.setText(text);
-        
-       // emailSender.send(message);
-        System.out.println("message transfert avec succes");
+        emailSender.send(message);
+        //System.out.println("message transfert avec succes");
 }
 }

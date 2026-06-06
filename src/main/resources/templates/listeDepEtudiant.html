@@ -1,57 +1,57 @@
 
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	layout:decorator="templateEtudiant">
 <head>
 <meta charset="utf-8" />
-<title>Liste des elements modules </title>
+<title>Liste des elements modules</title>
 <link rel="stylesheet" type="text/css"
 	href="../static/css/bootstrap.min.css"
 	th:href="@{/css/bootstrap.min.css}" />
 <link rel="stylesheet" type="text/css" href="../static/css/style.css"
 	th:href="@{/css/style.css}" />
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 
 <style media="all">
-
 table {
-    background-color: #FFFAFA;
-    background-repeat: no-repeat;
-    background-size: cover;
-    position: relative;
-    overflow-x: hidden;
+	background-color: #FFFAFA;
+	background-repeat: no-repeat;
+	background-size: cover;
+	position: relative;
+	overflow-x: hidden;
 }
 </style>
- <style media="all">
-	h1{ 
-	
-	border-width:5px; 
-		 	/* border-style:solid; 
+<style media="all">
+h1 {
+	border-width: 5px;
+	/* border-style:solid; 
 		 	background-color: #b0e0e6 	;*/
 	color: #00008b;
-	 /* color: #b0e0e6  */
+	/* color: #b0e0e6  */
 	/* background-color:#ffffff; */
 	/* width:600px; */
-	
-	}
-	
+}
 </style>
- 
+
 </head>
 <body>
-<div layout:fragment ="pageContentEtudiant">
-<div class="container spacer" >
-	
-	<div class="alert alert-info">
-	<h1 scope="col" >Plan d'étude</h1>
-  <strong th:text=${Message}></strong> 
-  </div>
-	
-		<table class="table table-striped">
-			<!-- <thead class="thead-dark" >
+	<div layout:fragment="pageContentEtudiant">
+		<div class="container spacer">
+
+			<div class="alert alert-info">
+				<h1 scope="col">Plan d'étude</h1>
+				<strong th:text=${Message}></strong>
+			</div>
+
+			<table class="table table-striped">
+				<!-- <thead class="thead-dark" >
 				<tr>
 					<th scope="col">Code</th>
 					<th>Titre</th>
@@ -59,40 +59,40 @@ table {
 
 				</tr>
 			</thead> -->
-			<tbody>
-			<tr th:each=em:${listeEMtra}>
+				<tbody>
+					<tr th:each=em:${listeEMtra}>
 
 
-					<td th:text=${em.codeEm}></td>
-					<td th:text=${em.titreEM}></td>
-					<td><button type="button" class="btn btn-success">
-							<a style="color:#ffffff;"
-								th:href="@{'/Etudiant/formulaireq/'+${em.codeEm}}">Évaluer</a>
-						</button></td>
-					
-				</tr>
-				<tr  th:each=em:${listeEM}>
+						<td th:text=${em.codeEm}></td>
+						<td th:text=${em.titreEM}></td>
+						<td><button type="button" class="btn btn-success">
+								<a style="color: #ffffff;"
+									th:href="@{'/Etudiant/formulaireq/'+${em.codeEm}}">Évaluer</a>
+							</button></td>
 
-					<td th:text=${em.codeEm}></td>
-					<td th:text=${em.titreEM}></td>
-					<td><button type="button" class="btn btn-success">
-							<a style="color:#ffffff;"
-								th:href="@{'/Etudiant/formulaireq/'+${em.codeEm}}"> Évaluer</a>
-						</button></td>
+					</tr>
+					<tr th:each=em:${listeEM}>
 
-				</tr>
-				
-				
-			</tbody>
-		</table>
-		
-	
+						<td th:text=${em.codeEm}></td>
+						<td th:text=${em.titreEM}></td>
+						<td><button type="button" class="btn btn-success">
+								<a style="color: #ffffff;"
+									th:href="@{'/Etudiant/formulaireq/'+${em.codeEm}}"> Évaluer</a>
+							</button></td>
+
+					</tr>
+
+
+				</tbody>
+			</table>
 
 
 
-	<h2>Elements modules déjà évalués</h2>
-		<table class="table table-striped">
-			<!-- <thead>
+
+
+			<h2>Elements modules déjà évalués</h2>
+			<table class="table table-striped">
+				<!-- <thead>
 				<tr>
 					<th>Code</th>
 					<th>Titre</th>
@@ -100,49 +100,49 @@ table {
 
 				</tr>
 			</thead> -->
-			<tbody>
-			<tr th:each=em:${listeEMtraEva}>
+				<tbody>
+					<tr th:each=em:${listeEMtraEva}>
 
 
-					<td th:text=${em.codeEm}></td>
-					<td th:text=${em.titreEM}></td>
-					<!-- <td>
-						<button type="button" class="btn btn-secondary">Secondary</button></td> -->
-					
-				</tr>
-				<tr th:each=em:${listeEMEva}>
-
-					<td th:text=${em.codeEm}></td>
-					<td th:text=${em.titreEM}></td>
-					<!-- <td>
+						<td th:text=${em.codeEm}></td>
+						<td th:text=${em.titreEM}></td>
+						<!-- <td>
 						<button type="button" class="btn btn-secondary">Secondary</button></td> -->
 
-				</tr>
-				
-				
-			</tbody>
-		</table>
-		
+					</tr>
+					<tr th:each=em:${listeEMEva}>
+
+						<td th:text=${em.codeEm}></td>
+						<td th:text=${em.titreEM}></td>
+						<!-- <td>
+						<button type="button" class="btn btn-secondary">Secondary</button></td> -->
+
+					</tr>
 
 
-</div>
+				</tbody>
+			</table>
+
+
+
+		</div>
 
 
 
 
- 
 
- <!-- <p>
+
+		<!-- <p>
         <a th:href="@{'/logout'}" class="btn btn-info btn-lg">
           <span class="glyphicon glyphicon-log-out"></span> Log out
         </a>
       </p>  -->
 
-<!-- 	<div>
+		<!-- 	<div>
 <button type="button" class="btn btn-success">
 			<a th:href="@{'/logout'}"> <span class="glyphicon glyphicon-off"></span> Off </a></button>
 	</div> -->
 
-</div>
+	</div>
 </body>
 </html>

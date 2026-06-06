@@ -1,61 +1,189 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" >
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta name="viewport"
+	content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" />
 
 <!-- Optional theme -->
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.css" />
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
-	
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
 
 
 
 <style type="text/css" media="all">
-body{
+body {
 	font-family: 'Roboto', sans-serif;
-  	background: #f5f8fd url(/images/intro-bg.jpg) center top no-repeat;
-  	background-size: cover;
+	background: #f5f8fd url(/images/intro-bg.jpg) center top no-repeat;
+	background-size: cover;
 }
 
-*{margin:0;padding:0}
-i{margin-right:10px}
-.navbar-logo{padding:15px;color:#fff}
-.navbar-mainbg{background-color:#5161ce;padding:0}
-#navbarSupportedContent{overflow:hidden;position:relative}
-#navbarSupportedContent ul{padding:0;margin:0}
-#navbarSupportedContent ul li a i{margin-right:10px}
-#navbarSupportedContent li{list-style-type:none;float:left}
-#navbarSupportedContent ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:15px;display:block;padding:20px;transition-duration:.6s;transition-timing-function:cubic-bezier(0.68,-.55,.265,1.55);position:relative}
-#navbarSupportedContent>ul>li.active>a{color:#5161ce;background-color:transparent;transition:all .7s}
-#navbarSupportedContent a:not(:only-child):after{content:"\f105";position:absolute;right:20px;top:10px;font-size:14px;font-family:"Font Awesome 5 Free";display:inline-block;padding-right:3px;vertical-align:middle;font-weight:900;transition:.5s}
-#navbarSupportedContent .active>a:not(:only-child):after{transform:rotate(90deg)}
-.hori-selector{display:inline-block;position:absolute;height:100%;top:0;left:0;transition-duration:.6s;transition-timing-function:cubic-bezier(0.68,-.55,.265,1.55);background-color:#fff;border-top-left-radius:15px;border-top-right-radius:15px;margin-top:10px}
-.hori-selector .left,.hori-selector .right{position:absolute;width:25px;height:25px;background-color:#fff;bottom:10px}
-.hori-selector .right{right:-25px}
-.hori-selector .left{left:-25px}
-.hori-selector .left:before,.hori-selector .right:before{content:'';position:absolute;width:50px;height:50px;border-radius:50%;background-color:#5161ce}
-.hori-selector .right:before{bottom:0;right:-25px}
-.hori-selector .left:before{bottom:0;left:-25px}
-@media (max-width:991px){#navbarSupportedContent ul li a{padding:12px 30px}
-.hori-selector{margin-top:0;margin-left:10px;border-radius:25px 0 0 25px}
-.hori-selector .left,.hori-selector .right{right:10px}
-.hori-selector .left{top:-25px;left:auto}
-.hori-selector .right{bottom:-25px}
-.hori-selector .left:before{left:-25px;top:-25px}
-.hori-selector .right:before{bottom:-25px;left:-25px}}
+* {
+	margin: 0;
+	padding: 0
+}
 
+i {
+	margin-right: 10px
+}
+
+.navbar-logo {
+	padding: 15px;
+	color: #fff
+}
+
+.navbar-mainbg {
+	background-color: #5161ce;
+	padding: 0
+}
+
+#navbarSupportedContent {
+	overflow: hidden;
+	position: relative
+}
+
+#navbarSupportedContent ul {
+	padding: 0;
+	margin: 0
+}
+
+#navbarSupportedContent ul li a i {
+	margin-right: 10px
+}
+
+#navbarSupportedContent li {
+	list-style-type: none;
+	float: left
+}
+
+#navbarSupportedContent ul li a {
+	color: rgba(255, 255, 255, .5);
+	text-decoration: none;
+	font-size: 15px;
+	display: block;
+	padding: 20px;
+	transition-duration: .6s;
+	transition-timing-function: cubic-bezier(0.68, -.55, .265, 1.55);
+	position: relative
+}
+
+#navbarSupportedContent>ul>li.active>a {
+	color: #5161ce;
+	background-color: transparent;
+	transition: all .7s
+}
+
+#navbarSupportedContent a:not(:only-child):after {
+	content: "\f105";
+	position: absolute;
+	right: 20px;
+	top: 10px;
+	font-size: 14px;
+	font-family: "Font Awesome 5 Free";
+	display: inline-block;
+	padding-right: 3px;
+	vertical-align: middle;
+	font-weight: 900;
+	transition: .5s
+}
+
+#navbarSupportedContent .active>a:not(:only-child):after {
+	transform: rotate(90deg)
+}
+
+.hori-selector {
+	display: inline-block;
+	position: absolute;
+	height: 100%;
+	top: 0;
+	left: 0;
+	transition-duration: .6s;
+	transition-timing-function: cubic-bezier(0.68, -.55, .265, 1.55);
+	background-color: #fff;
+	border-top-left-radius: 15px;
+	border-top-right-radius: 15px;
+	margin-top: 10px
+}
+
+.hori-selector .left, .hori-selector .right {
+	position: absolute;
+	width: 25px;
+	height: 25px;
+	background-color: #fff;
+	bottom: 10px
+}
+
+.hori-selector .right {
+	right: -25px
+}
+
+.hori-selector .left {
+	left: -25px
+}
+
+.hori-selector .left:before, .hori-selector .right:before {
+	content: '';
+	position: absolute;
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	background-color: #5161ce
+}
+
+.hori-selector .right:before {
+	bottom: 0;
+	right: -25px
+}
+
+.hori-selector .left:before {
+	bottom: 0;
+	left: -25px
+}
+
+@media ( max-width :991px) {
+	#navbarSupportedContent ul li a {
+		padding: 12px 30px
+	}
+	.hori-selector {
+		margin-top: 0;
+		margin-left: 10px;
+		border-radius: 25px 0 0 25px
+	}
+	.hori-selector .left, .hori-selector .right {
+		right: 10px
+	}
+	.hori-selector .left {
+		top: -25px;
+		left: auto
+	}
+	.hori-selector .right {
+		bottom: -25px
+	}
+	.hori-selector .left:before {
+		left: -25px;
+		top: -25px
+	}
+	.hori-selector .right:before {
+		bottom: -25px;
+		left: -25px
+	}
+}
 </style>
-	
-	
-	
-<script src = "https://code.jquery.com/jquery-3.4.1.min.js"></script>
-<script src = "https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-<script src = "https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
+
+
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
 
 
 
@@ -106,63 +234,79 @@ $(".navbar-toggler").click(function(){
 </head>
 <body>
 	<nav class="navbar navbar-expand-lg navbar-mainbg">
- <a class="navbar-brand navbar-logo" > <img src="/images/logoesp2.png" alt="Logo" style="width:32px ;"><strong>  Évaluation Des Enseignements</strong>   </a>
- <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
- <i class="fa fa-bars text-white"></i>
- </button>
- <div class="collapse navbar-collapse" id="navbarSupportedContent">
- <ul class="navbar-nav ml-auto">
- <div class="hori-selector"><div class="left"></div><div class="right"></div></div>
- <li class="nav-item ">
- <a class="nav-link" href="/Admin/FrontEndTest"><i class="bi bi-house-door"></i>Accueil</a>
- </li>
- <li class="nav-item ">
- <a class="nav-link" href="/Admin/bilan"><i class="fa fa-address-book"></i>Bilan</a>
- </li>
- <li class="nav-item active">
- <a class="nav-link" href="/Admin/statistique"><i class="fas fa-chart-bar"></i>Graphes</a>
- </li>
- <li class="nav-item ">
- <a class="nav-link" href="/Admin/statistic"><i class="bi bi-percent"></i>Statistique</a>
- </li>
- <li class="nav-item">
- <a class="nav-link"  href="/Admin/FrontEndTest/Etudiants"><i class="bi bi-people"></i></i>Etudiants</a>
- </li>
- <li class="nav-item " >
- <a class="nav-link" href="/Admin/testImport"><i class="bi bi-file-earmark-arrow-down"></i>Import</a>
- </li>
- </ul>
- </div>
- 
- <div class="btn-group" style="margin-top:2px;color:#5161ce;margin-right:10px">
-<button  style="color:#fff" type="button" class="btn  dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <i  class="bi bi-person-circle"></i><a >compte</a>
-  </button>
- 	<div style="color:#fff" class="dropdown-menu dropdown-menu-right">
-      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/logout'}"><strong><i class="bi bi-box-arrow-right"></i>LogOut</strong></a>
-      	<div class="dropdown-divider"></div>
-      	<a style="color:#5161ce" class="dropdown-item" th:href="@{'/changePassAdmin'}"><strong>changer mot de passe</strong></a>
-    </div>
-</div>
-</nav>
-	<div class="container">
-	
-		<h2 class=" mt-4 mb-4" align="center">Radars des axes enseignements</h2>
+		<a class="navbar-brand navbar-logo"> <img
+			src="/images/logoesp2.png" alt="Logo" style="width: 32px;"><strong>
+				Évaluation Des Enseignements</strong>
+		</a>
+		<button class="navbar-toggler" type="button" data-toggle="collapse"
+			data-target="#navbarSupportedContent"
+			aria-controls="navbarSupportedContent" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<i class="fa fa-bars text-white"></i>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<ul class="navbar-nav ml-auto">
+				<div class="hori-selector">
+					<div class="left"></div>
+					<div class="right"></div>
+				</div>
+				<li class="nav-item "><a class="nav-link"
+					href="/Admin/FrontEndTest"><i class="bi bi-house-door"></i>Accueil</a>
+				</li>
+				<li class="nav-item "><a class="nav-link" href="/Admin/bilan"><i
+						class="fa fa-address-book"></i>Bilan</a></li>
+				<li class="nav-item active"><a class="nav-link"
+					href="/Admin/statistique"><i class="fas fa-chart-bar"></i>Graphes</a>
+				</li>
+				<li class="nav-item "><a class="nav-link"
+					href="/Admin/statistic"><i class="bi bi-percent"></i>Statistique</a>
+				</li>
+				<li class="nav-item"><a class="nav-link"
+					href="/Admin/FrontEndTest/Etudiants"><i class="bi bi-people"></i></i>Etudiants</a>
+				</li>
+				<li class="nav-item "><a class="nav-link"
+					href="/Admin/testImport"><i
+						class="bi bi-file-earmark-arrow-down"></i>Import</a></li>
+			</ul>
+		</div>
 
-		<div id="container" 
+		<div class="btn-group"
+			style="margin-top: 2px; color: #5161ce; margin-right: 10px">
+			<button style="color: #fff" type="button"
+				class="btn  dropdown-toggle" data-toggle="dropdown"
+				aria-haspopup="true" aria-expanded="false">
+				<i class="bi bi-person-circle"></i><a>compte</a>
+			</button>
+			<div style="color: #fff" class="dropdown-menu dropdown-menu-right">
+				<a style="color: #5161ce" class="dropdown-item"
+					th:href="@{'/logout'}"><strong><i
+						class="bi bi-box-arrow-right"></i>LogOut</strong></a>
+				<div class="dropdown-divider"></div>
+				<a style="color: #5161ce" class="dropdown-item"
+					th:href="@{'/changePassAdmin'}"><strong>changer mot de
+						passe</strong></a>
+			</div>
+		</div>
+	</nav>
+	<div class="container">
+
+		<h2 class=" mt-4 mb-4" align="center">Radars des axes
+			enseignements</h2>
+
+		<div id="container"
 			style="width: 550px; height: 400px; margin: 0 auto"></div>
 	</div>
-	
+
 	<script
 		src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
 	<!-- Latest compiled and minified JavaScript -->
 	<script
 		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/highcharts-more.js"></script>
-<script src="https://code.highcharts.com/modules/exporting.js"></script>
-<script src="https://code.highcharts.com/modules/export-data.js"></script>
-<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+	<script src="https://code.highcharts.com/highcharts-more.js"></script>
+	<script src="https://code.highcharts.com/modules/exporting.js"></script>
+	<script src="https://code.highcharts.com/modules/export-data.js"></script>
+	<script src="https://code.highcharts.com/modules/accessibility.js"></script>
 	<script th:inline="javascript">
 	
     <!-- -->
@@ -246,7 +390,7 @@ $(".navbar-toggler").click(function(){
 		});
     });
 </script>
-<!-- ['Organisation du cours', 'Contenu du cours', 'Supports de cours', 'Interactions',
+	<!-- ['Organisation du cours', 'Contenu du cours', 'Supports de cours', 'Interactions',
 		            'Méthodes d\'enseignement', 'évaluation des connaissance et  compétences']
 		            [[${categories}]]
 		             -->

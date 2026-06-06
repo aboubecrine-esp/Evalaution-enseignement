@@ -1,5 +1,6 @@
 package com.eva.evaluationens.Controller;
 
+import java.lang.Math;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -56,20 +57,21 @@ public class GraphesController {
 	
 	@GetMapping("/Admin/BilanquestionParEm/graphes/{Codedpt}")
 	public String graphe(Model model,@PathVariable(name = "Codedpt") String codedpt) throws IOException{
-		Map<String,Map<String,Float>> qualiteDepSemestre=new LinkedHashMap<String, Map<String,Float>>();
+		Map<String,Map<String,Integer>> qualiteDepSemestre=new LinkedHashMap<String, Map<String,Integer>>();
 		List<Semestre> semestres=new ArrayList<Semestre>();
 		semestres=semestreRepository.findAll();
 		List<Em> listEm = new ArrayList<Em>();
 		Departement dpt = dptR.dptByIdDep(codedpt) ;
 		boolean isSemestre1=false;
+		float score;
 		for(int i=0;i<semestres.size();i++) {
-			Map<String, Float> Score_em = new LinkedHashMap<String, Float>();
+			Map<String, Integer> Score_em = new LinkedHashMap<String, Integer>();
 			listEm=emRepository.ListEmParDepSemestre(dpt,semestres.get(i));
 			String codeSemestre=semestres.get(i).getCodeSemestre();
 			if(codeSemestre.equals("S1")) isSemestre1=true;
 			for(int index=0;index<listEm.size();index++) {
-		 		
-		 		Score_em.put(listEm.get(index).getCodeEm(),grapheservice.calculScoreEm(listEm.get(index)));
+		 		score=grapheservice.calculScoreEm(listEm.get(index));
+		 		Score_em.put(listEm.get(index).getCodeEm(),Math.round(score));
 		 		
 		 	     }
 			qualiteDepSemestre.put(codeSemestre, Score_em);
@@ -220,7 +222,7 @@ public String graphe(Model model,@PathVariable(name = "Codedpt") String codedpt)
 @GetMapping("/Admin/BilanquestionParEm/histo/{semes}")
 public String histogrammeTrans(Model model,@PathVariable(name = "semes") String semes){
 	
-	Map<String, Float> Score_em = new LinkedHashMap<String, Float>();
+	Map<String, Integer> Score_em = new LinkedHashMap<String, Integer>();
 	
 	Semestre sem= new Semestre();
 	sem= semestreRepository.semById(semes);
@@ -325,7 +327,7 @@ public String histogrammeTrans(Model model,@PathVariable(name = "semes") String 
 	score=score/(cfOui*listquestiondto.size()*nbrEleves);
 	score*=100;
 	
-	Score_em.put(codeem, score);
+	Score_em.put(codeem, Math.round(score));
 	
      }
 	

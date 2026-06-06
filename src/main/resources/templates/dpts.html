@@ -1,36 +1,44 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	layout:decorator="tamplate1">
 <head>
 <meta charset="UTF-8">
 <title>Evaluation des enseignements</title>
-<link rel="stylesheet" type="text/css" href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}"/>
-<link rel="stylesheet" type="text/css" href="../static/css/style.css" th:href="@{/css/style.css}"/>
+<link rel="stylesheet" type="text/css"
+	href="../static/css/bootstrap.min.css"
+	th:href="@{/css/bootstrap.min.css}" />
+<link rel="stylesheet" type="text/css" href="../static/css/style.css"
+	th:href="@{/css/style.css}" />
 <style media="all">
- table {
-    background-color: #FFFAFA;
-    background-repeat: no-repeat;
-    background-size: cover;
-    position: relative;
-    overflow-x: hidden;
-} 
+table {
+	background-color: #FFFAFA;
+	background-repeat: no-repeat;
+	background-size: cover;
+	position: relative;
+	overflow-x: hidden;
+}
 </style>
 
 </head>
 <body>
-<div layout:fragment="pageContent">
-<h1>Liste des dpts</h1>
-<div class ="container spacer">
-<table class="table table-striped">
-<thead>
-<tr> <th>code dept </th> <th>titre dpt </th> </tr>
-</thead>
-<tbody><tr th:each=c:${dpts}> 
-<th th:text=${c.Codedpt}> </th> 
-<th th:text=${c.titreDpt}>
-</tbody>
-</table>
-</div>
-</div>
+	<div layout:fragment="pageContent">
+		<h1>Liste des dpts</h1>
+		<div class="container spacer">
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th>code dept</th>
+						<th>titre dpt</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each=c:${dpts}>
+						<th th:text=${c.Codedpt}></th>
+						<th th:text=${c.titreDpt}>
+				</tbody>
+			</table>
+		</div>
+	</div>
 </body>
 </html>

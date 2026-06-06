@@ -213,7 +213,7 @@ public class EtudiantController {
 	
 	
 	
-	//////////////////////return "home" ancien Front testFrontEnd
+	//////////////////////return "home" ancien Front bilan
 	@RequestMapping(value = "/Admin")
 	private String Home(Model model/*, @Param(value = "dpts") List<Departement> dpts*/) {
 		List<Departement> dpts= departementRepository.findAll();
@@ -229,7 +229,7 @@ public class EtudiantController {
 		}
 		//System.out.println(sem);
 		model.addAttribute("semestres", sem);
-		return "home";
+		return "bilan";
 
 	}
 
@@ -600,7 +600,7 @@ public class EtudiantController {
 	
 	
 	
-	//////////////////////////////////////////**********Test Front End
+	//////////////////////////////////////////**********New Front End
 	@GetMapping("/Admin/navbar")
 	public String navbar() throws IOException {	
 		
@@ -694,13 +694,14 @@ public class EtudiantController {
 				            return ((Comparable<Float>) ((Map.Entry<String, Float>) (o2)).getValue()).compareTo(((Map.Entry<String, Float>) (o1)).getValue());
 				        }
 				    });
+				    
 				    Map<String, Integer> result = new LinkedHashMap<>();
 				    for (Iterator<Entry<String, Float>> it = list.iterator(); it.hasNext();) {
 				        Map.Entry<String, Float> entry = (Map.Entry<String, Float>) it.next();
 				        result.put(entry.getKey(), Math.round(entry.getValue()));
 				    }
 				    qualiteSemestre.put(codeSemestre, result);
-				
+				   
 			}
 			
 			int cont=1;
@@ -715,7 +716,7 @@ public class EtudiantController {
 			//////////////////////Qualite Departement
 			
 			
-			Map<String,Map<String,Float>> qualiteDepsSemestre=new LinkedHashMap<String, Map<String,Float>>();
+			Map<String,Map<String,Integer>> qualiteDepsSemestre=new LinkedHashMap<String, Map<String,Integer>>();
 			for(int j=0;j<semestres.size();j++) {
 				Map<String, Float> qualiteDep = new LinkedHashMap<String, Float>();
 				List<Departement> deps=new ArrayList<Departement>();
@@ -737,10 +738,10 @@ public class EtudiantController {
 				            return ((Comparable<Float>) ((Map.Entry<String, Float>) (o2)).getValue()).compareTo(((Map.Entry<String, Float>) (o1)).getValue());
 				        }
 				    });
-				    Map<String, Float> result2 = new LinkedHashMap<>();
+				    Map<String, Integer> result2 = new LinkedHashMap<>();
 				    for (Iterator<Entry<String, Float>> it = list2.iterator(); it.hasNext();) {
 				        Map.Entry<String, Float> entry = (Map.Entry<String, Float>) it.next();
-				        result2.put(entry.getKey(), entry.getValue());
+				        result2.put(entry.getKey(),  Math.round(entry.getValue()));
 				    }
 				    
 				    qualiteDepsSemestre.put(semestres.get(j).getCodeSemestre(), result2);
@@ -755,9 +756,11 @@ public class EtudiantController {
 			}
 			
 				////QualiteGlobale Semestre
-				Map<String, Float> qualiteGlobSem = new LinkedHashMap<String, Float>();							
+				Map<String, Integer> qualiteGlobSem = new LinkedHashMap<String, Integer>();							
 				for(int i=0;i<semestres.size();i++) {
-					qualiteGlobSem.put(semestres.get(i).getCodeSemestre(),grapheservice.qualiteGlobaleSemestre(semestres.get(i)));				
+					float score;
+					score=grapheservice.qualiteGlobaleSemestre(semestres.get(i));
+					qualiteGlobSem.put(semestres.get(i).getCodeSemestre(),Math.round(score));				
 				}
 				model.addAttribute("keysSem", qualiteGlobSem.keySet());
 				model.addAttribute("valuesSem", qualiteGlobSem.values());
@@ -947,56 +950,33 @@ public class EtudiantController {
 			        ///etudiant Non evalues -24h
 			        Em em=new Em();
 					em=emrepository.emByIdEm(codeem);
-					List<Reponse> reps=new ArrayList<Reponse>();
-					reps = reponseRepository.chercherReponseByEm(em);
-					List<Etudiant> ets=new ArrayList<Etudiant>();
-					ets=etudiantRepository.listEtudiantparSem(em.getSemestre());
-					List<Etudiant> etsNoRep=new ArrayList<Etudiant>();
-					List<Etudiant> etsRep=new ArrayList<Etudiant>();
-					List<Etudiant> etsDep=new ArrayList<Etudiant>();
-					
-					for(Reponse r: reps) {
-						if(etsRep.contains(r.getMatriculEt())==false) {
-							etsRep.add(r.getMatriculEt());
-						}
-					}
-					if (em.getDep()!=null) {
-						for(Etudiant e: ets) {
-							if (e.getDep()== em.getDep()) {
-								etsDep.add(e);
-							}
-						}
-						for(Etudiant e: etsDep) {
-								if (etsRep.contains(e)==false) {
-									etsNoRep.add(e);
-								}
-							}
-							
-						}
-					
-					
-					else {
-						for(Etudiant e: ets) {
-							if (etsRep.contains(e)==false) {
-								etsNoRep.add(e);
-							}
-						}
-					}
-					
-					////etu non rep etsNoRep
-
+				
+					List<Etudiant> listEtudParEm;
 					String[] listEmailsEtu;
-					
-				    
-						listEmailsEtu = new String[etsNoRep.size()];
-						for(int i=0;i<etsNoRep.size();i++) {
-							listEmailsEtu[i]=etsNoRep.get(i).getEmail();
+					if(em.getDep()==null) {
+						listEtudParEm = etudiantRepository.listEtudiantparEmTra(codeem);
+						listEmailsEtu = new String[listEtudParEm.size()];
+						for(int i=0;i<listEtudParEm.size();i++) {
+							listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
 						}
-						senderService.sendSimpleMessage(listEmailsEtu, "dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\n Vous avez 24h pour évaluer "
-								+codeem
-								+ "\nMerci de votre contribution à l'amélioration continue de l'enseignement à l'ESP.");
+				    
+
+						senderService.sendSimpleMessage(listEmailsEtu,"dernières 24h pour évaluer "+codeem, "Chers élèves-ingénieurs\nvous avez 24h pour évaluer "
+								+codeem+" \n "
+								+ "Merci pour ceux qui ont déjà évalué.");
+						
+
+					}
+					listEtudParEm = etudiantRepository.listEtudiantparEmSpecia(codeem);
+					listEmailsEtu = new String[listEtudParEm.size()];
+					for(int i=0;i<listEtudParEm.size();i++) {
+						listEmailsEtu[i]=listEtudParEm.get(i).getEmail();
+					}
+					senderService.sendSimpleMessage(listEmailsEtu,"dernières 24h pour évaluer "+codeem,  "Chers élèves-ingénieurs\nvous avez 24h pour évaluer "
+							+codeem+" \n "
+							+ "Merci pour ceux qui ont déjà évalué.");
 					
-					
+				
 					
 				    
 					
@@ -1280,7 +1260,7 @@ String noneva;
 	@RequestMapping(value = "/annulelancementAuto/{codeem}")
 	private String annulelancementAuto(Model model,@PathVariable(name = "codeem") String codeem) {
 		// List<Em> emsparsemestre = semestreRepository.findAll();
-	
+		System.out.println("kill tasks!!!!!!!!!!!!!!!!");
 		// kill the tasks //
 		if(emsThreadMap.containsKey(codeem)) {
 			if(emsThreadMap.get(codeem).containsKey("lance")) 
@@ -1294,7 +1274,8 @@ String noneva;
 
 		 Em em=new Em();
 		 em=emrepository.emByIdEm(codeem);
-		
+		 em.setDate(null);
+		 emrepository.save(em);
 		//model.addAttribute("EM", em);
 		//model.addAttribute("codeEm", codeEm);
     if(em.getDep()==null) {

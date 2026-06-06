@@ -17,9 +17,9 @@
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <script
 	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-	
-	
-	
+
+
+
 <!-- <style media="all">a {
 	padding: 3px;
 	color: #00008b;
@@ -55,53 +55,55 @@
 			<div class="jumbotron">
 				<h1>Bienvenue</h1>
 				<p>Evaluation des Enseignments</p>
-			
 
-		
-				
-				
+
+
+
+
 				<div class="container">
 					<ul class="navbar-nav mr-auto">
 						<li class="nav-item dropdown"><a
 							class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-333"
-							data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bilan par element module transversal</a>
+							data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bilan
+								par element module transversal</a>
 
 							<div class="dropdown-menu dropdown-default"
 								aria-labelledby="navbarDropdownMenuLink-333">
 								<button type="button" class="btn btn-default btn-lg">
 									<div th:each="sem:${semes}">
 										<a class="dropdown-item"
-											 th:href="@{'/Admin/Em/IndexEM/Bilan/trans/'+${sem}}"
-											   th:text="${sem.codeSemestre}"> </a>
+											th:href="@{'/Admin/Em/IndexEM/Bilan/trans/'+${sem}}"
+											th:text="${sem.codeSemestre}"> </a>
 									</div>
 								</button>
 							</div></li>
 					</ul>
 				</div>
-				
-				
-				 
-                 <div class="container">
+
+
+
+				<div class="container">
 					<ul class="navbar-nav mr-auto">
-						<li class="nav-item dropdown">
-						   <a  class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bilan par element module spescialite </a>
-						   							<div class="dropdown-menu dropdown-default"
-							                           	aria-labelledby="navbarDropdownMenuLink-333">
-								                    
-								                       <button type="button" class="btn btn-default btn-lg">
-									                        <div th:each="dpt:${dpts}">
-										                            <a class="dropdown-item"
-									                            		th:href="@{'/Admin/Em/IndexEM/Bilan/'+${dpt.Codedpt}}"
-										                               	th:text="${dpt.Codedpt}"></a>
-								                        	</div>
-								                      </button>
-							                       </div>
-							</li>
- 	  				</ul>
-     				</div> 
+						<li class="nav-item dropdown"><a
+							class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-333"
+							data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bilan
+								par element module spescialite </a>
+							<div class="dropdown-menu dropdown-default"
+								aria-labelledby="navbarDropdownMenuLink-333">
+
+								<button type="button" class="btn btn-default btn-lg">
+									<div th:each="dpt:${dpts}">
+										<a class="dropdown-item"
+											th:href="@{'/Admin/Em/IndexEM/Bilan/'+${dpt.Codedpt}}"
+											th:text="${dpt.Codedpt}"></a>
+									</div>
+								</button>
+							</div></li>
+					</ul>
+				</div>
 
 
-		<!-- <div class="container">
+				<!-- <div class="container">
  
 			<button type="button" class="btn btn-default btn-lg">
 				<a th:href="@{/Admin/Etudiant/Index}">Liste des Etudiants</a>
@@ -120,64 +122,63 @@
 
 
 
-			<div class="col-md-6 col-xs-12 spacer col-md-offset-3">
-				<div  class="panel panel-default">
-					<!-- <div class="panel-heading">Saisie des Etudiants </div> -->
-					<div  class="panel-body">
+				<div class="col-md-6 col-xs-12 spacer col-md-offset-3">
+					<div class="panel panel-default">
+						<!-- <div class="panel-heading">Saisie des Etudiants </div> -->
+						<div class="panel-body">
 
-						<form th:action="@{/Admin/uploadFileEtudiant}" method="post"
-							enctype="multipart/form-data">
+							<form th:action="@{/Admin/uploadFileEtudiant}" method="post"
+								enctype="multipart/form-data">
 
-							<div class="form-group">
+								<div class="form-group">
 
-								<label class="control-label">importer le fichier des
-									etudiants</label> <input type="file" name="file" accept=".xls,.xlsx"
-									class="form-control" />
+									<label class="control-label">importer le fichier des
+										etudiants</label> <input type="file" name="file" accept=".xls,.xlsx"
+										class="form-control" />
 
-								<!-- <input
+									<!-- <input
       type="submit" value="Upload file"  /> -->
-								<!--       <button type="submit" class="btn btn-success">Upload file</button>
+									<!--       <button type="submit" class="btn btn-success">Upload file</button>
  -->
-								<button type="submit" class="btn btn-success">
-									<span class="glyphicon glyphicon-upload"></span> Uploader le fichier
-								</button>
+									<button type="submit" class="btn btn-success">
+										<span class="glyphicon glyphicon-upload"></span> Uploader le
+										fichier
+									</button>
 
-							</div>
+								</div>
 
-						</form>
-					</div>
-				<div  class="panel-body">
-						<form th:action="@{/Admin/uploadFileEm}" method="post"
-							enctype="multipart/form-data">
+							</form>
+						</div>
+						<div class="panel-body">
+							<form th:action="@{/Admin/uploadFileEm}" method="post"
+								enctype="multipart/form-data">
 
-							<div class="form-group">
+								<div class="form-group">
 
-								<label class="control-label">importer le fichier des
-									elements modules </label> <input type="file" name="file"
-									accept=".xls,.xlsx" class="form-control" />
+									<label class="control-label">importer le fichier des
+										elements modules </label> <input type="file" name="file"
+										accept=".xls,.xlsx" class="form-control" />
 
-								<!-- <input
+									<!-- <input
       type="submit" value="Upload file"  /> -->
-								<button type="submit" class="btn btn-success">
-									<span class="glyphicon glyphicon-upload"></span> Uploader le fichier
-								</button>
+									<button type="submit" class="btn btn-success">
+										<span class="glyphicon glyphicon-upload"></span> Uploader le
+										fichier
+									</button>
 
-								<!-- <p>Upload icon on a styled link button:
+									<!-- <p>Upload icon on a styled link button:
         <a href="#" class="btn btn-info btn-lg">
           <span class="glyphicon glyphicon-upload"></span> Upload
         </a>
       </p>  -->
+							</form>
+						</div>
 
-						
-
-						</form>
-</div>
-
-</div>
 					</div>
 				</div>
 			</div>
 		</div>
+	</div>
 
 	<!-- 	<p>
 
@@ -185,7 +186,7 @@
 				class="glyphicon glyphicon-log-out"></span> Log out
 			</a>
 		</p> -->
-</div>
+	</div>
 	</div>
 </body>
 </html>
